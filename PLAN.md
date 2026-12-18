@@ -11,8 +11,7 @@ Package build, example app, docs, CI and release script.
       renamed when it adopts this.
 - [x] `createTheme` with a configurable default: dark (chess), light (cv), follow the OS (mphotos,
       top-athletes). Each app's pre-paint script in `app.html` must use the same default.
-- [ ] `Button`, `IconButton`, `Link`, `Tooltip`, starting from chess's versions, with their tests.
-      mphotos's `Button` also has `href` and start/end icons; decide whether to keep them.
+- [x] `Button`, `IconButton`, `Link`, `Tooltip`.
 - [ ] `Navbar`, from chess's. Needs snippet slots (top-athletes's Tune button), `dense`, sticky or
       fixed, and menu labels as props. Takes the current path as a prop, not from `$app/state`. The
       closed mobile menu must be `inert`.
@@ -20,8 +19,6 @@ Package build, example app, docs, CI and release script.
       switcher for light/dark and for each app's colours.
 - [ ] CI on tags: install the committed package in a tiny app, build it, and check that a class used
       only by a component ends up in the CSS.
-
-`svelte-hero-icons` becomes a peer dependency with `IconButton`.
 
 ## Step 3: adoption, one PR per app
 

@@ -1,9 +1,17 @@
 <script lang="ts">
 	import './layout.css';
 	import { onMount, type Snippet } from 'svelte';
+	import { page } from '$app/state';
+	import { Moon, Sun } from 'svelte-hero-icons';
+	import { IconButton, Link } from '#lib';
 	import { theme } from './example-theme.js';
 
 	let { children }: { children: Snippet } = $props();
+
+	const tabs = [
+		{ href: '/theme', name: 'Theme' },
+		{ href: '/components', name: 'Components' }
+	];
 
 	let palette = $state('default');
 
@@ -15,10 +23,20 @@
 </script>
 
 <header class="border-b border-line">
-	<div class="mx-auto flex max-w-3xl flex-wrap items-center gap-x-6 gap-y-2 px-6 py-3 text-sm">
+	<div class="mx-auto flex max-w-4xl flex-wrap items-center gap-x-6 gap-y-2 px-6 py-3 text-sm">
 		<a href="/" class="font-medium">mellow-ui</a>
-		<nav class="flex gap-4">
-			<a href="/theme" class="text-fg-muted hover:text-fg">Theme</a>
+		<nav class="flex flex-wrap gap-4">
+			{#each tabs as { href, name } (href)}
+				{@const active = page.url.pathname.startsWith(href)}
+				<Link
+					{href}
+					color={active ? 'fg' : 'muted'}
+					underline="never"
+					aria-current={active ? (page.url.pathname === href ? 'page' : 'true') : undefined}
+				>
+					{name}
+				</Link>
+			{/each}
 		</nav>
 		<label class="ml-auto flex items-center gap-2 text-fg-muted">
 			Palette
@@ -27,17 +45,15 @@
 				<option value="neutral">Neutral</option>
 			</select>
 		</label>
-		<button
-			type="button"
-			aria-pressed={theme.current === 'dark'}
+		<IconButton
+			icon={theme.current === 'dark' ? Sun : Moon}
+			title={theme.current === 'dark' ? 'Light mode' : 'Dark mode'}
 			onclick={() => theme.toggle()}
-			class="cursor-pointer rounded border border-line px-2 py-1 hover:bg-surface-hover"
-		>
-			Dark mode
-		</button>
+			size="small"
+		/>
 	</div>
 </header>
 
-<main class="mx-auto max-w-3xl px-6 py-12">
+<main class="mx-auto max-w-4xl px-6 py-12">
 	{@render children()}
 </main>

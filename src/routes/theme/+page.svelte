@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { Link } from '#lib';
+	import Code from '../Code.svelte';
 	import { theme } from '../example-theme.js';
 
 	// Class names are written out in full so Tailwind finds them.
@@ -54,7 +56,7 @@ export const theme = createTheme({ default: 'dark' }); // or 'light' or 'system'
 <div class="mt-4 rounded border border-line p-4">
 	<p>
 		Main text, <span class="text-fg-muted">secondary text</span> and
-		<a href="/theme" class="text-link hover:underline">a link</a>.
+		<Link href="/theme">a link</Link>.
 	</p>
 	<span class="mt-4 inline-block rounded bg-accent px-3 py-1.5 text-sm text-on-accent">
 		Text on accent
@@ -62,10 +64,10 @@ export const theme = createTheme({ default: 'dark' }); // or 'light' or 'system'
 </div>
 
 <h2 class="mt-10 text-lg font-medium">Changing colours in an app</h2>
-<pre class="mt-4 overflow-x-auto rounded border border-line p-4 text-sm"><code>{css}</code></pre>
+<Code code={css} />
 
 <h2 class="mt-10 text-lg font-medium">Light and dark</h2>
 <p class="mt-4 text-fg-muted">
 	Right now: <span class="text-fg">{theme.current}</span>. This app follows the OS until you choose.
 </p>
-<pre class="mt-4 overflow-x-auto rounded border border-line p-4 text-sm"><code>{store}</code></pre>
+<Code code={store} />
