@@ -1,0 +1,44 @@
+<script lang="ts">
+	import { onMount } from 'svelte';
+	import { BookOpen, Calendar, Clock, Cog6Tooth, Trophy, User } from 'svelte-hero-icons';
+	import { IconButton, Navbar, type NavDisplay } from '#lib';
+
+	const items = [
+		{ href: '#today', label: 'Today', icon: Clock, pinned: true },
+		{ href: '#calendar', label: 'Calendar', icon: Calendar },
+		{ href: '#results', label: 'Results', icon: Trophy }
+	];
+	const endItems = [
+		{
+			label: 'More',
+			icon: Cog6Tooth,
+			items: [{ href: '#guide', label: 'Guide', icon: BookOpen }]
+		}
+	];
+
+	let display = $state<NavDisplay>('text');
+	let dense = $state(false);
+	// The hash stands in for the path, so the links work without leaving the demo.
+	let currentPath = $state('#today');
+
+	// The page is prerendered, so the settings in the URL are only known in the browser.
+	onMount(() => {
+		const settings = new URLSearchParams(location.search);
+		display = (settings.get('display') as NavDisplay | null) ?? 'text';
+		dense = settings.has('dense');
+	});
+</script>
+
+<svelte:head><title>Navbar demo · mellow-ui</title></svelte:head>
+
+<svelte:window onhashchange={() => (currentPath = location.hash || '#today')} />
+
+<!-- Targets for the links, at the top so that following one scrolls up like a new page would. -->
+{#each ['today', 'calendar', 'results', 'guide'] as id (id)}<span {id} class="absolute top-0"
+	></span>{/each}
+
+<Navbar href="#today" {currentPath} {items} {endItems} {display} {dense}>
+	{#snippet brand()}<span class="text-sm font-medium">my app</span>{/snippet}
+	{#snippet actions()}<IconButton icon={User} title="Account" />{/snippet}
+</Navbar>
+<div class="h-[150vh] p-6 text-fg-muted">Scroll: the bar stays at the top.</div>

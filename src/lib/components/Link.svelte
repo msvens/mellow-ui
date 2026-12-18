@@ -1,6 +1,6 @@
 <script module lang="ts">
 	import type { Snippet } from 'svelte';
-	import type { HTMLAnchorAttributes } from 'svelte/elements';
+	import type { ClassValue, HTMLAnchorAttributes } from 'svelte/elements';
 
 	export type LinkColor = 'link' | 'fg' | 'muted';
 	export type LinkUnderline = 'always' | 'hover' | 'never';
@@ -10,7 +10,7 @@
 		children: Snippet;
 		color?: LinkColor;
 		underline?: LinkUnderline;
-		class?: string;
+		class?: ClassValue;
 	}
 </script>
 

@@ -12,11 +12,10 @@ Package build, example app, docs, CI and release script.
 - [x] `createTheme` with a configurable default: dark (chess), light (cv), follow the OS (mphotos,
       top-athletes). Each app's pre-paint script in `app.html` must use the same default.
 - [x] `Button`, `IconButton`, `Link`, `Tooltip`.
-- [ ] `Navbar`, from chess's. Needs snippet slots (top-athletes's Tune button), `dense`, sticky or
-      fixed, and menu labels as props. Takes the current path as a prop, not from `$app/state`. The
-      closed mobile menu must be `inert`.
-- [ ] Example app: a page per component with variants, live settings and a code snippet, plus a
-      switcher for light/dark and for each app's colours.
+- [x] `Navbar`. Always sticky, so chess and top-athletes drop their spacers. In chess, "More" moves to
+      the left of the theme and language buttons.
+- [x] Example app: a page per component with variants, live settings and a code snippet, plus a
+      switcher for light/dark and for the palette.
 - [ ] CI on tags: install the committed package in a tiny app, build it, and check that a class used
       only by a component ends up in the CSS.
 
@@ -25,7 +24,7 @@ Package build, example app, docs, CI and release script.
 - [ ] top-athletes
 - [ ] mphotos-svelte
 - [ ] chess
-- [ ] cv, where it fits
+- [ ] cv, where it fits. Not `Navbar`: its bar is see-through, narrower and mostly external links.
 
 Each PR deletes the local copies and adds to the app's CLAUDE.md: "check `COMPONENTS.md` in mellow-ui
 before creating a UI component". Once it is merged, add the app to a "Used by" list in the README here.

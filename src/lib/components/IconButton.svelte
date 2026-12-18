@@ -1,22 +1,20 @@
 <script module lang="ts">
 	import type { Snippet } from 'svelte';
-	import type { HTMLButtonAttributes } from 'svelte/elements';
+	import type { HTMLAnchorAttributes, HTMLButtonAttributes } from 'svelte/elements';
 	import type { IconSource } from 'svelte-hero-icons';
 	import type { TooltipPlacement } from './Tooltip.svelte';
 
 	export type IconButtonSize = 'small' | 'medium' | 'large';
 
-	type Handled = 'onmouseenter' | 'onmouseleave' | 'onfocus' | 'onblur';
-
-	export interface IconButtonProps extends Omit<
-		HTMLButtonAttributes,
-		'children' | 'class' | 'style' | 'title' | Handled
-	> {
+	interface OwnProps {
 		icon?: IconSource;
 		/** Content that is not an icon, such as an emoji flag. */
 		children?: Snippet;
 		/** Tooltip text, and the accessible name unless `aria-label` is given. */
 		title: string;
+		onclick?: (event: MouseEvent) => void;
+		/** For buttons only; a link can't be disabled. */
+		disabled?: boolean;
 		tooltipPlacement?: TooltipPlacement;
 		/** Milliseconds of hover or focus before the tooltip shows. */
 		delay?: number;
@@ -25,6 +23,15 @@
 		background?: string;
 		class?: string;
 	}
+
+	type Taken = keyof OwnProps | 'style' | 'onmouseenter' | 'onmouseleave' | 'onfocus' | 'onblur';
+
+	/** With `href` it is a link that looks like a button. Other attributes go to the element. */
+	export type IconButtonProps = OwnProps &
+		(
+			| (Omit<HTMLButtonAttributes, Taken> & { href?: undefined })
+			| (Omit<HTMLAnchorAttributes, Taken> & { href: string })
+		);
 </script>
 
 <script lang="ts">
@@ -46,6 +53,7 @@
 		class: cls = '',
 		disabled = false,
 		onclick,
+		href,
 		...rest
 	}: IconButtonProps = $props();
 
@@ -55,7 +63,7 @@
 		large: { button: 'h-12 w-12', icon: 'h-8 w-8' }
 	};
 
-	let button = $state<HTMLButtonElement>();
+	let element = $state<HTMLElement>();
 	let open = $state(false);
 	let timer: ReturnType<typeof setTimeout> | undefined;
 
@@ -71,38 +79,59 @@
 	}
 
 	onDestroy(() => clearTimeout(timer));
+
+	let shared = $derived({
+		'aria-label': title,
+		...rest,
+		onclick: (event: MouseEvent) => {
+			hide();
+			onclick?.(event);
+		},
+		onmouseenter: show,
+		onmouseleave: hide,
+		onfocus: show,
+		onblur: hide,
+		class: [
+			'inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full transition',
+			'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
+			'not-disabled:active:scale-90 disabled:cursor-not-allowed disabled:opacity-50',
+			background
+				? 'not-disabled:hover:brightness-150'
+				: 'text-fg-muted not-disabled:hover:bg-surface-hover aria-[current]:text-fg',
+			sizeClasses[size].button,
+			cls
+		]
+	});
 </script>
 
-<button
-	type="button"
-	aria-label={title}
-	{...rest}
-	bind:this={button}
-	{disabled}
-	onclick={(event) => {
-		hide();
-		onclick?.(event);
-	}}
-	onmouseenter={show}
-	onmouseleave={hide}
-	onfocus={show}
-	onblur={hide}
-	style:background-color={background}
-	class={[
-		'inline-flex cursor-pointer items-center justify-center rounded-full transition',
-		'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
-		'enabled:active:scale-90 disabled:cursor-not-allowed disabled:opacity-50',
-		background ? 'enabled:hover:brightness-150' : 'text-fg-muted enabled:hover:bg-surface-hover',
-		sizeClasses[size].button,
-		cls
-	]}
->
+{#snippet content()}
 	{#if icon}
 		<Icon src={icon} class={sizeClasses[size].icon} aria-hidden="true" />
 	{:else}
 		{@render children?.()}
 	{/if}
-</button>
+{/snippet}
+
+{#if href !== undefined}
+	<a
+		{...shared as HTMLAnchorAttributes}
+		{href}
+		bind:this={element}
+		style:background-color={background}
+	>
+		{@render content()}
+	</a>
+{:else}
+	<button
+		type="button"
+		{...shared as HTMLButtonAttributes}
+		{disabled}
+		bind:this={element}
+		style:background-color={background}
+	>
+		{@render content()}
+	</button>
+{/if}
 
 <!-- A disabled button gets no mouseleave, so an open tooltip would stay. -->
-<Tooltip anchor={button} open={open && !disabled} {title} placement={tooltipPlacement} />
+<Tooltip anchor={element} open={open && !disabled} {title} placement={tooltipPlacement} />

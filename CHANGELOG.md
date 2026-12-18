@@ -9,3 +9,4 @@
 - `theme.css`: colour names with light and dark defaults, overridable per app.
 - `createTheme`: light/dark theme with a fixed default or following the OS.
 - `Button`, `IconButton`, `Link` and `Tooltip`. `svelte-hero-icons` is a peer dependency.
+- `Navbar`: brand, links, dropdowns, buttons and a phone menu.
