@@ -6,10 +6,10 @@ Package build, example app, docs, CI and release script.
 
 ## Step 2: first components (v0.1.0)
 
-- [ ] Colour names in `theme.css` (`surface`, `text-muted`, `border`, `accent`) that each app sets.
-      chess and mphotos use `gray` with a `#121212` dark background; top-athletes and cv use `neutral`
-      with `neutral-950`.
-- [ ] Theme store with a configurable default: dark (chess), light (cv), follow the OS (mphotos,
+- [x] Colour names in `theme.css` that each app can override. The defaults are chess's and mphotos's
+      look; cv and top-athletes override them with `neutral`. cv's own `--color-accent` (green) must be
+      renamed when it adopts this.
+- [x] `createTheme` with a configurable default: dark (chess), light (cv), follow the OS (mphotos,
       top-athletes). Each app's pre-paint script in `app.html` must use the same default.
 - [ ] `Button`, `IconButton`, `Link`, `Tooltip`, starting from chess's versions, with their tests.
       mphotos's `Button` also has `href` and start/end icons; decide whether to keep them.
@@ -31,7 +31,7 @@ Package build, example app, docs, CI and release script.
 - [ ] cv, where it fits
 
 Each PR deletes the local copies and adds to the app's CLAUDE.md: "check `COMPONENTS.md` in mellow-ui
-before creating a UI component".
+before creating a UI component". Once it is merged, add the app to a "Used by" list in the README here.
 
 ## Later
 

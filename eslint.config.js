@@ -10,6 +10,8 @@ const gitignorePath = path.resolve(import.meta.dirname, '.gitignore');
 
 export default defineConfig(
 	includeIgnoreFile(gitignorePath),
+	// Built by svelte-package. Not in .gitignore, because releases commit it.
+	{ ignores: ['dist/'] },
 	js.configs.recommended,
 	ts.configs.recommended,
 	svelte.configs.recommended,
