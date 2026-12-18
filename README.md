@@ -1,10 +1,8 @@
 # mellow-ui
 
-Shared Svelte 5 + Tailwind 4 components for [chess](https://github.com/msvens/chess),
-[cv](https://github.com/msvens/cv), mphotos-svelte and
-[top-athletes](https://github.com/msvens/top-athletes).
+Svelte 5 + Tailwind 4 UI components for the msvens apps.
 
-**Status:** scaffold only, no components and no release yet. See [PLAN.md](PLAN.md).
+**Status:** theme only, no components and no release yet. See [PLAN.md](PLAN.md).
 
 ## What belongs here
 
@@ -30,7 +28,68 @@ In the app's stylesheet:
 @import '@msvens/mellow-ui/theme.css';
 ```
 
-`theme.css` also tells Tailwind to scan this package, so the app needs no `@source` line.
+`theme.css` also tells Tailwind to scan this package, so the app needs no `@source` line. It also defines the
+`dark` variant, so remove the app's own.
+
+### Colours
+
+Components use these names, and so can the app (`bg-surface`, `text-fg-muted`, `border-line`):
+
+| Name            | Used for                 | Light      | Dark       |
+| --------------- | ------------------------ | ---------- | ---------- |
+| `surface`       | Page background          | `white`    | `#121212`  |
+| `surface-hover` | Hovered rows and buttons | `gray-100` | `gray-800` |
+| `fg`            | Main text                | `gray-900` | `gray-200` |
+| `fg-muted`      | Secondary text           | `gray-600` | `gray-400` |
+| `line`          | Borders                  | `gray-200` | `gray-700` |
+| `accent`        | Primary buttons, focus   | `blue-600` | `blue-600` |
+| `on-accent`     | Text on `accent`         | `white`    | `white`    |
+| `link`          | Links                    | `blue-600` | `blue-400` |
+
+To change one, set its `--ui-` variable after the imports. Anything not set keeps its default:
+
+```css
+:root {
+	--ui-accent: var(--color-neutral-900);
+}
+:root.dark {
+	--ui-accent: var(--color-neutral-100);
+	--ui-on-accent: var(--color-neutral-900);
+}
+```
+
+`accent` and `on-accent` have no separate dark default, so setting them in `:root` changes both modes.
+
+### Light and dark
+
+Create the theme once, in a module:
+
+```ts
+// src/lib/stores/theme.ts
+import { createTheme } from '@msvens/mellow-ui';
+
+export const theme = createTheme({ default: 'dark' }); // or 'light' or 'system'
+```
+
+Start it in the root layout with `onMount(() => theme.init())`. Then use `theme.current`,
+`theme.toggle()` and `theme.set('light')`. The visitor's choice is kept in localStorage under `theme`.
+
+To avoid a flash on load, `app.html` must set the same default before first paint. Put this in
+`<head>`, above `%sveltekit.head%`:
+
+```html
+<script>
+	var dark = true; // the default; 'light': false
+	try {
+		// 'system' only: dark = matchMedia('(prefers-color-scheme: dark)').matches;
+		var t = localStorage.getItem('theme');
+		if (t === 'light' || t === 'dark') dark = t === 'dark';
+	} catch (e) {
+		/* storage unavailable: keep the default */
+	}
+	document.documentElement.classList.toggle('dark', dark);
+</script>
+```
 
 ## Developing
 

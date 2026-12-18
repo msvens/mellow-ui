@@ -6,3 +6,5 @@
 
 - Project scaffold: package build, example app, CI and release script.
 - The example app runs on SvelteKit 3. Apps using the package are not affected.
+- `theme.css`: colour names with light and dark defaults, overridable per app.
+- `createTheme`: light/dark theme with a fixed default or following the OS.

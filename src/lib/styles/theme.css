@@ -3,11 +3,55 @@
  *
  *   @import 'tailwindcss';
  *   @import '@msvens/mellow-ui/theme.css';
+ *
+ * To change a colour, set its --ui-* variable after the imports. See README.md.
  */
 
 /* Tailwind skips node_modules, so without this the components' classes are never generated.
    The path is relative to this file, i.e. the whole package. */
 @source '..';
 
-/* Class-based dark mode: the app toggles `.dark` on <html>. */
+/* Class-based dark mode: createTheme() and the app's pre-paint script toggle `.dark` on <html>. */
 @custom-variant dark (&:where(.dark, .dark *));
+
+/* `inline` makes the utilities read the --ui-* variables directly, so they follow `.dark` and any
+   override in the app. */
+@theme inline {
+	--color-surface: var(--ui-surface);
+	--color-surface-hover: var(--ui-surface-hover);
+	--color-fg: var(--ui-fg);
+	--color-fg-muted: var(--ui-fg-muted);
+	--color-line: var(--ui-line);
+	--color-accent: var(--ui-accent);
+	--color-on-accent: var(--ui-on-accent);
+	--color-link: var(--ui-link);
+}
+
+/* Not in a cascade layer on purpose: an app that overrides only the light value must keep the
+   default dark one, and unlayered app styles would otherwise beat both. */
+:root {
+	/* Native UI (scrollbars, form controls) follows the theme too. */
+	color-scheme: light;
+
+	--ui-surface: var(--color-white);
+	--ui-surface-hover: var(--color-gray-100);
+	--ui-fg: var(--color-gray-900);
+	--ui-fg-muted: var(--color-gray-600);
+	--ui-line: var(--color-gray-200);
+	--ui-link: var(--color-blue-600);
+
+	/* Same in both modes, so an app that overrides them here changes both. */
+	--ui-accent: var(--color-blue-600);
+	--ui-on-accent: var(--color-white);
+}
+
+:root.dark {
+	color-scheme: dark;
+
+	--ui-surface: #121212;
+	--ui-surface-hover: var(--color-gray-800);
+	--ui-fg: var(--color-gray-200);
+	--ui-fg-muted: var(--color-gray-400);
+	--ui-line: var(--color-gray-700);
+	--ui-link: var(--color-blue-400);
+}
