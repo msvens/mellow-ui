@@ -78,4 +78,14 @@ describe('IconButton', () => {
 		render(IconButton, { ...props, background: 'rgb(0, 0, 0)' });
 		expect(screen.getByRole('button')).toHaveStyle({ backgroundColor: 'rgb(0, 0, 0)' });
 	});
+
+	it('is a link with a tooltip when it has an href', async () => {
+		render(IconButton, { ...props, href: '/photos', 'aria-current': 'page', delay: 0 });
+		const link = screen.getByRole('link', { name: 'Light mode' });
+		expect(link).toHaveAttribute('href', '/photos');
+		expect(link).toHaveAttribute('aria-current', 'page');
+		expect(screen.queryByRole('button')).toBeNull();
+		await fireEvent.mouseEnter(link);
+		expect(screen.getByRole('tooltip')).toBeInTheDocument();
+	});
 });

@@ -7,5 +7,10 @@ export const pages = [
 		use: 'A round icon button with a tooltip'
 	},
 	{ href: '/components/link', name: 'Link', use: "A text link in the theme's colours" },
+	{
+		href: '/components/navbar',
+		name: 'Navbar',
+		use: 'The site bar: brand, links, buttons and a phone menu'
+	},
 	{ href: '/components/tooltip', name: 'Tooltip', use: 'The bubble on its own' }
 ];

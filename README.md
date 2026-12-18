@@ -2,7 +2,7 @@
 
 Svelte 5 + Tailwind 4 UI components for the msvens apps.
 
-**Status:** first components, no release yet. See [PLAN.md](PLAN.md).
+**Status:** the components for v0.1.0 are in place, no release yet. See [PLAN.md](PLAN.md).
 
 ## What belongs here
 
