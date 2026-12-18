@@ -2,7 +2,7 @@
 
 Svelte 5 + Tailwind 4 UI components for the msvens apps.
 
-**Status:** theme only, no components and no release yet. See [PLAN.md](PLAN.md).
+**Status:** first components, no release yet. See [PLAN.md](PLAN.md).
 
 ## What belongs here
 
@@ -18,7 +18,7 @@ Svelte 5 + Tailwind 4 UI components for the msvens apps.
 Installed from a git tag, not npm (from the first release, `v0.1.0`):
 
 ```bash
-pnpm add github:msvens/mellow-ui#v0.1.0
+pnpm add github:msvens/mellow-ui#v0.1.0 svelte-hero-icons
 ```
 
 In the app's stylesheet:

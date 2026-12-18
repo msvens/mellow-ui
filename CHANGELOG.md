@@ -8,3 +8,4 @@
 - The example app runs on SvelteKit 3. Apps using the package are not affected.
 - `theme.css`: colour names with light and dark defaults, overridable per app.
 - `createTheme`: light/dark theme with a fixed default or following the OS.
+- `Button`, `IconButton`, `Link` and `Tooltip`. `svelte-hero-icons` is a peer dependency.
