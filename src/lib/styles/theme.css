@@ -1,0 +1,13 @@
+/*
+ * Import after Tailwind in the app's own stylesheet:
+ *
+ *   @import 'tailwindcss';
+ *   @import '@msvens/mellow-ui/theme.css';
+ */
+
+/* Tailwind skips node_modules, so without this the components' classes are never generated.
+   The path is relative to this file, i.e. the whole package. */
+@source '..';
+
+/* Class-based dark mode: the app toggles `.dark` on <html>. */
+@custom-variant dark (&:where(.dark, .dark *));

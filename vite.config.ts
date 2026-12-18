@@ -1,0 +1,27 @@
+import adapter from '@sveltejs/adapter-static';
+import { sveltekit } from '@sveltejs/kit/vite';
+import tailwindcss from '@tailwindcss/vite';
+import { svelteTesting } from '@testing-library/svelte/vite';
+import { defineConfig } from 'vitest/config';
+
+// `src/lib` is the package; `src/routes` is the example app that shows it.
+export default defineConfig({
+	plugins: [
+		tailwindcss(),
+		sveltekit({
+			compilerOptions: {
+				runes: ({ filename }) =>
+					filename.split(/[/\\]/).includes('node_modules') ? undefined : true
+			},
+			adapter: adapter()
+		}),
+		svelteTesting()
+	],
+	server: { port: 3010, strictPort: true },
+	preview: { port: 3010, strictPort: true },
+	test: {
+		environment: 'jsdom',
+		setupFiles: ['src/setupTests.ts'],
+		include: ['src/**/*.{test,spec}.ts']
+	}
+});

@@ -1,0 +1,6 @@
+@import 'tailwindcss';
+@import '../lib/styles/theme.css';
+
+body {
+	@apply bg-white text-neutral-900 antialiased;
+}

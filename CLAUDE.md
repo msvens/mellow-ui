@@ -1,0 +1,30 @@
+# Project Context
+
+Shared Svelte 5 + Tailwind 4 component library for msvens/chess, cv, mphotos-svelte and
+top-athletes. Installed by git tag, not npm. What's next: PLAN.md. Releases: RELEASE.md.
+
+# Commands
+
+- Gate (run before committing): `pnpm check` # svelte-check + lint + test + build
+- Example app: `pnpm dev` (port 3010)
+- Package only: `pnpm build:package` (writes `dist/`, runs publint)
+- Release: `pnpm release X.Y.Z`
+
+# Rules
+
+- A component belongs here only when a second app needs it.
+- Library code never imports `$app/*` or anything app-specific: no stores, routes, translations or
+  API calls. Take them as props or snippets.
+- No app-specific props on shared components (e.g. a `tune` prop on `Navbar`). Add a snippet slot.
+- Inside `src/lib`, use relative imports. The example app imports from `$lib`, as an app would from
+  the package.
+- Components must render on the server (cv does): no `window`, `document` or `localStorage` outside
+  effects and handlers. The example app is prerendered to catch this.
+- Write Tailwind class names out in full; the scanner can't see composed ones.
+- **Never add a `prepare` script**, including SvelteKit's default `svelte-kit sync` (RELEASE.md).
+- Don't commit a rebuilt `dist/` in a feature PR. Only the release commit changes it.
+
+# Adding or changing a component
+
+Same PR: the component and its `Foo.svelte.test.ts`, the export in `src/lib/index.ts`, its page in
+`src/routes/`, its row in COMPONENTS.md, and a line under `## Unreleased` in CHANGELOG.md.

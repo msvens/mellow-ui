@@ -1,0 +1,4 @@
+# pnpm blocks dependency build scripts by default; these two select a platform binary.
+allowBuilds:
+  '@tailwindcss/oxide': true
+  esbuild: true
