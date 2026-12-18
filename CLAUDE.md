@@ -16,7 +16,7 @@ top-athletes. Installed by git tag, not npm. What's next: PLAN.md. Releases: REL
 - Library code never imports `$app/*` or anything app-specific: no stores, routes, translations or
   API calls. Take them as props or snippets.
 - No app-specific props on shared components (e.g. a `tune` prop on `Navbar`). Add a snippet slot.
-- Inside `src/lib`, use relative imports. The example app imports from `$lib`, as an app would from
+- Inside `src/lib`, use relative imports. The example app imports from `#lib`, as an app would from
   the package.
 - Components must render on the server (cv does): no `window`, `document` or `localStorage` outside
   effects and handlers. The example app is prerendered to catch this.
