@@ -74,6 +74,18 @@ To change the size, for the whole app or inside one element:
 }
 ```
 
+### Shadows
+
+`Select`, `DatePicker` and `Button` are flat. To give them a shadow, in the whole app or inside one
+element:
+
+```css
+:root {
+	--ui-dropdown-shadow: var(--shadow-lg); /* Select and DatePicker */
+	--ui-button-shadow: var(--shadow-lg);
+}
+```
+
 ### Light and dark
 
 Create the theme once, in a module:

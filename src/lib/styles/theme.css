@@ -48,6 +48,10 @@
 	/* Text in form fields below `md`. iPhones zoom into a field under 16px, so call
 	   preventFieldZoom() with it. */
 	--ui-field-text-phone: var(--text-xs);
+
+	/* E.g. var(--shadow-lg). The first is for the closed Select and DatePicker. */
+	--ui-dropdown-shadow: none;
+	--ui-button-shadow: none;
 }
 
 :root.dark {

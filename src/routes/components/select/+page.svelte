@@ -31,6 +31,7 @@
 
 	let compact = $state(false);
 	let disabled = $state(false);
+	let shadow = $state(false);
 
 	let code = $derived(
 		tag('Select', {
@@ -62,6 +63,7 @@
 <div class="mt-4 flex flex-wrap gap-4">
 	<Checkbox label="compact" bind:checked={compact} />
 	<Checkbox label="disabled" bind:checked={disabled} />
+	<Checkbox label="shadow" bind:checked={shadow} />
 </div>
 <div class="mt-4 rounded border border-line p-6">
 	<Select
@@ -70,11 +72,17 @@
 		bind:value={district}
 		{compact}
 		{disabled}
-		class="max-w-xs"
+		class={shadow ? 'max-w-xs [--ui-dropdown-shadow:var(--shadow-lg)]' : 'max-w-xs'}
 	/>
 	<p class="mt-4 text-sm text-fg-muted">value: <code>{district}</code></p>
 </div>
 <Code {code} />
+{#if shadow}
+	<p class="mt-4 text-fg-muted">
+		The shadow is a theme setting, for all dropdowns and date pickers in the app:
+	</p>
+	<Code code={`:root {\n	--ui-dropdown-shadow: var(--shadow-lg);\n}`} />
+{/if}
 <p class="mt-4 text-fg-muted">
 	Options can have a heading, a second line, or be disabled. Headings and second lines are optional.
 </p>
@@ -136,5 +144,5 @@
 >
 	<TextField label="Name" name="name" class="max-w-40" autocomplete="off" />
 	<Select label="Year" name="year" options={years} bind:value={year} class="max-w-24" />
-	<Button type="submit" color="primary" compact class="h-9.5">Search</Button>
+	<Button type="submit" color="primary">Search</Button>
 </form>

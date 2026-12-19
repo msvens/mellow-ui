@@ -12,6 +12,7 @@
 	let compact = $state(false);
 	let fullWidth = $state(false);
 	let disabled = $state(false);
+	let shadow = $state(false);
 
 	let code = $derived(tag('Button', { variant, color, compact, fullWidth, disabled }, 'Save'));
 </script>
@@ -27,11 +28,27 @@
 	<Checkbox label="compact" bind:checked={compact} />
 	<Checkbox label="fullWidth" bind:checked={fullWidth} />
 	<Checkbox label="disabled" bind:checked={disabled} />
+	<Checkbox label="shadow" bind:checked={shadow} />
 </div>
 <div class="mt-4 rounded border border-line p-6">
-	<Button {variant} {color} {compact} {fullWidth} {disabled}>Save</Button>
+	<Button
+		{variant}
+		{color}
+		{compact}
+		{fullWidth}
+		{disabled}
+		class={shadow ? '[--ui-button-shadow:var(--shadow-lg)]' : ''}
+	>
+		Save
+	</Button>
 </div>
 <Code {code} />
+{#if shadow}
+	<p class="mt-4 text-fg-muted">
+		The shadow is a theme setting, for all buttons in the app except the <code>text</code> variant:
+	</p>
+	<Code code={`:root {\n	--ui-button-shadow: var(--shadow-lg);\n}`} />
+{/if}
 
 <h2 class="mt-10 text-lg font-medium">Variants</h2>
 <div class="mt-4 space-y-4">

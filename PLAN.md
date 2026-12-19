@@ -25,7 +25,7 @@ Package build, example app, docs, CI and release script.
 - [x] `TextField`, `Checkbox`, `Toggle` and `RadioGroup`. Text is 12px on phones, as in chess. Apps call
       `preventFieldZoom()` so that iPhones don't zoom in, and chess drops its own script for that.
 - [x] `Select`, one dropdown for chess's two and mphotos's two. chess's always-open list (`vertical`, for
-      sidebars) is not part of it.
+      sidebars) is not part of it. To keep its shadow, chess sets `--ui-dropdown-shadow`.
 - [x] `DatePicker`, from chess's, with keyboard support, limits and an optional clear button.
 - [x] `Dialog`, as in mphotos but with the browser's own `<dialog>`. Apps pass their own buttons.
 - [x] `Footer`, as in chess, mphotos and top-athletes.

@@ -17,3 +17,5 @@
 - `DatePicker`: a day or a month, with limits and in any language.
 - `Dialog`: a window on top of the page, with buttons, a form and a say in closing.
 - `Footer`: a row of links.
+- Buttons and fields have the same height and corners. `--ui-button-shadow` and
+  `--ui-dropdown-shadow` give buttons and dropdowns a shadow.

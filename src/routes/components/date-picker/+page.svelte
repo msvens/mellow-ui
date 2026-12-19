@@ -92,5 +92,5 @@
 >
 	<TextField label="Name" name="name" class="max-w-40" autocomplete="off" />
 	<DatePicker label="Born" name="born" class="max-w-40" />
-	<Button type="submit" color="primary" compact class="h-9.5">Search</Button>
+	<Button type="submit" color="primary">Search</Button>
 </form>
