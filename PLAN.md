@@ -27,7 +27,8 @@ Package build, example app, docs, CI and release script.
 - [x] `Select`, one dropdown for chess's two and mphotos's two. chess's always-open list (`vertical`, for
       sidebars) is not part of it.
 - [x] `DatePicker`, from chess's, with keyboard support, limits and an optional clear button.
-- [ ] `Dialog` and `Footer`.
+- [x] `Dialog`, as in mphotos but with the browser's own `<dialog>`. Apps pass their own buttons.
+- [ ] `Footer`.
 - [ ] CI on tags: install the committed package in a tiny app, build it, and check that a class used
       only by a component ends up in the CSS.
 
