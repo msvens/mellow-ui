@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import { ArrowRight, Heart, PencilSquare, Trash } from 'svelte-hero-icons';
 	import { Checkbox, IconButton, type IconButtonSize } from '#lib';
 	import Code from '../../Code.svelte';
@@ -60,7 +61,7 @@
 <h2 class="mt-10 text-lg font-medium">As a link</h2>
 <p class="mt-4 text-fg-muted">With <code>href</code> it renders an anchor.</p>
 <div class="mt-4">
-	<IconButton href="/components/link" icon={ArrowRight} title="Go to Link" />
+	<IconButton href={resolve('/components/link')} icon={ArrowRight} title="Go to Link" />
 </div>
 <Code
 	code={tag('IconButton', { href: '/components/link', icon: '{ArrowRight}', title: 'Go to Link' })}

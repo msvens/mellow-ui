@@ -3,25 +3,200 @@
 Everything the package exports. Check here before building a UI component in an app, and update this
 file in the same PR that adds or changes one.
 
-| Component          | Use it for                                                      | Example page                 |
-| ------------------ | --------------------------------------------------------------- | ---------------------------- |
-| `Button`           | A button, or with `href` a link that looks like one             | `/components/button`         |
-| `Carousel`         | A turning ring of cards, with anything on them                  | `/components/carousel`       |
-| `Checkbox`         | A box to tick                                                   | `/components/checkbox`       |
-| `DatePicker`       | A calendar for choosing a day or a month                        | `/components/date-picker`    |
-| `Dialog`           | A window on top of the page, also as a form                     | `/components/dialog`         |
-| `Footer`           | A row of links for the bottom of the page                       | `/components/footer`         |
-| `IconButton`       | A round icon button with a tooltip                              | `/components/icon-button`    |
-| `Link`             | A text link in the theme's colours                              | `/components/link`           |
-| `Navbar`           | The site bar: brand, links, dropdowns, buttons and a phone menu | `/components/navbar`         |
-| `PhotoCarousel`    | `Carousel` with photos on the cards                             | `/components/photo-carousel` |
-| `PhotoGrid`        | Thumbnails in a grid, with lazy loading and optional buttons    | `/components/photo-grid`     |
-| `RadioGroup`       | One choice out of a few                                         | `/components/radio-group`    |
-| `Select`           | A dropdown, with optional search and multiple choice            | `/components/select`         |
-| `Table`            | Rows and columns, with sorting, paging and clickable rows       | `/components/table`          |
-| `TextField`        | Text, numbers, search and multi-line text, with hint and error  | `/components/text-field`     |
-| `Toggle`           | An on/off switch                                                | `/components/toggle`         |
-| `Tooltip`          | Only the bubble, when `IconButton` doesn't fit                  | `/components/tooltip`        |
-| `theme.css`        | The colour names every component uses, with light/dark values   | `/theme`                     |
-| `createTheme`      | Light/dark choice: stored, with a fixed default or the OS's     | `/theme`                     |
-| `preventFieldZoom` | Stops iPhones from zooming into small fields                    | `/components/text-field`     |
+The live pages show every component with its settings, at https://msvens.github.io/mellow-ui/. They
+follow `main`, so they can be a little ahead of the latest release.
+
+| Component          | Use it for                                                      | Live page                                                                      |
+| ------------------ | --------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| `Button`           | A button, or with `href` a link that looks like one             | [button](https://msvens.github.io/mellow-ui/components/button)                 |
+| `Carousel`         | A turning ring of cards, with anything on them                  | [carousel](https://msvens.github.io/mellow-ui/components/carousel)             |
+| `Checkbox`         | A box to tick                                                   | [checkbox](https://msvens.github.io/mellow-ui/components/checkbox)             |
+| `DatePicker`       | A calendar for choosing a day or a month                        | [date-picker](https://msvens.github.io/mellow-ui/components/date-picker)       |
+| `Dialog`           | A window on top of the page, also as a form                     | [dialog](https://msvens.github.io/mellow-ui/components/dialog)                 |
+| `Footer`           | A row of links for the bottom of the page                       | [footer](https://msvens.github.io/mellow-ui/components/footer)                 |
+| `IconButton`       | A round icon button with a tooltip                              | [icon-button](https://msvens.github.io/mellow-ui/components/icon-button)       |
+| `Link`             | A text link in the theme's colours                              | [link](https://msvens.github.io/mellow-ui/components/link)                     |
+| `Navbar`           | The site bar: brand, links, dropdowns, buttons and a phone menu | [navbar](https://msvens.github.io/mellow-ui/components/navbar)                 |
+| `PhotoCarousel`    | `Carousel` with photos on the cards                             | [photo-carousel](https://msvens.github.io/mellow-ui/components/photo-carousel) |
+| `PhotoGrid`        | Thumbnails in a grid, with lazy loading and optional buttons    | [photo-grid](https://msvens.github.io/mellow-ui/components/photo-grid)         |
+| `RadioGroup`       | One choice out of a few                                         | [radio-group](https://msvens.github.io/mellow-ui/components/radio-group)       |
+| `Select`           | A dropdown, with optional search and multiple choice            | [select](https://msvens.github.io/mellow-ui/components/select)                 |
+| `Table`            | Rows and columns, with sorting, paging and clickable rows       | [table](https://msvens.github.io/mellow-ui/components/table)                   |
+| `TextField`        | Text, numbers, search and multi-line text, with hint and error  | [text-field](https://msvens.github.io/mellow-ui/components/text-field)         |
+| `Toggle`           | An on/off switch                                                | [toggle](https://msvens.github.io/mellow-ui/components/toggle)                 |
+| `Tooltip`          | Only the bubble, when `IconButton` doesn't fit                  | [tooltip](https://msvens.github.io/mellow-ui/components/tooltip)               |
+| `theme.css`        | The colour names every component uses, with light/dark values   | [theme](https://msvens.github.io/mellow-ui/theme)                              |
+| `createTheme`      | Light/dark choice: stored, with a fixed default or the OS's     | [theme](https://msvens.github.io/mellow-ui/theme)                              |
+| `preventFieldZoom` | Stops iPhones from zooming into small fields                    | [text-field](https://msvens.github.io/mellow-ui/components/text-field)         |
+
+# Examples
+
+The usual way to use each one. Everything is imported from `@msvens/mellow-ui`.
+
+## Button
+
+`variant`: `contained`, `outlined` or `text`. `color`: `default`, `primary`, `warning` or `error`.
+
+```svelte
+<Button color="primary" onclick={save}>Save</Button>
+<Button href="/about" variant="outlined" compact>About</Button>
+```
+
+## IconButton
+
+Icons come from `svelte-hero-icons`. `title` is the tooltip and the accessible name.
+
+```svelte
+<IconButton icon={Cog6Tooth} title="Settings" onclick={save} />
+```
+
+## Link
+
+`color`: `link`, `fg` or `muted`. `underline`: `always`, `hover` or `never`.
+
+```svelte
+<Link href="/about" color="muted">About</Link>
+```
+
+## TextField
+
+Takes the attributes of `<input>`, such as `type` and `required`. With `rows` it has several lines.
+
+```svelte
+<TextField label="Name" bind:value={name} hint="As on your passport" error={nameError} />
+<TextField label="About you" rows={4} bind:value={about} />
+```
+
+## Checkbox, Toggle and RadioGroup
+
+```svelte
+<Checkbox label="Remember me" bind:checked={remember} />
+<Toggle label="Notifications" bind:checked={notify} />
+<RadioGroup
+	label="Order"
+	options={[
+		{ value: 'new', label: 'Newest first' },
+		{ value: 'old', label: 'Oldest first' }
+	]}
+	bind:value={order}
+/>
+```
+
+## Select
+
+With `multiple`, the value is an array.
+
+```svelte
+<Select
+	label="Year"
+	options={[
+		{ value: 2026, label: '2026' },
+		{ value: 2025, label: '2025' }
+	]}
+	bind:value={year}
+/>
+<Select label="Clubs" options={clubs} bind:value={chosenClubs} multiple search />
+```
+
+## DatePicker
+
+The value is text: `2026-12-19`, or `2026-12` with `mode="month"`.
+
+```svelte
+<DatePicker label="From" bind:value={from} max={to} locale="sv" clearable />
+<DatePicker label="Month" bind:value={month} mode="month" />
+```
+
+## Dialog
+
+With `onclose` the app decides whether it closes. With `onsubmit` it is a form.
+
+```svelte
+<Dialog bind:open title="Delete album" size="sm">
+	The photos themselves are kept.
+
+	{#snippet actions()}
+		<Button variant="text" onclick={() => (open = false)}>Cancel</Button>
+		<Button color="error" onclick={remove}>Delete</Button>
+	{/snippet}
+</Dialog>
+```
+
+## Table
+
+`cell` takes a snippet, for links and the like. A column with `sortValue` can be sorted.
+
+```svelte
+<Table
+	data={players}
+	columns={[
+		{ id: 'name', header: 'Name', accessor: 'name', sortValue: (p) => p.name },
+		{ id: 'club', header: 'Club', accessor: 'club', hideOnPhone: true },
+		{
+			id: 'rating',
+			header: 'Rating',
+			accessor: 'rating',
+			align: 'right',
+			sortValue: (p) => p.rating,
+			firstSort: 'desc'
+		}
+	]}
+	getRowKey={(p) => p.id}
+	empty="No players"
+/>
+```
+
+## PhotoGrid, PhotoCarousel and Carousel
+
+A photo has `id`, `href`, `src` and `alt`, and optionally `srcLarge` and `duration`.
+
+```svelte
+<PhotoGrid {photos} columns={4} phoneColumns={3} empty="No photos" />
+<PhotoCarousel {photos} variant="full" empty="No photos" />
+
+<Carousel items={players} getKey={(p) => p.id} empty="No players">
+	{#snippet card(player)}<p class="p-4">{player.name}</p>{/snippet}
+</Carousel>
+```
+
+## Navbar
+
+An item with its own `items` is a dropdown. Every item can have an `icon`.
+
+```svelte
+<Navbar
+	currentPath={page.url.pathname}
+	items={[
+		{ href: '/today', label: 'Today', pinned: true },
+		{ label: 'More', items: [{ href: '/guide', label: 'Guide' }] }
+	]}
+>
+	{#snippet brand()}my app{/snippet}
+	{#snippet actions()}<IconButton icon={User} title="Account" />{/snippet}
+</Navbar>
+```
+
+## Footer
+
+```svelte
+<Footer
+	links={[
+		{ href: '/about', label: 'About' },
+		{ href: '/contact', label: 'Contact' }
+	]}
+/>
+```
+
+## Tooltip
+
+For what `IconButton` can't do. The app decides when it is open.
+
+```svelte
+<button bind:this={anchor} onmouseenter={() => (tip = true)} onmouseleave={() => (tip = false)}>
+	Rating
+</button>
+<Tooltip {anchor} open={tip} title="After the last tournament" />
+```
+
+`theme.css`, `createTheme` and `preventFieldZoom` are set up once per app: see the
+[README](https://github.com/msvens/mellow-ui#readme).

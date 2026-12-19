@@ -1,0 +1,55 @@
+name: Pages
+
+# Publishes the example app to https://msvens.github.io/mellow-ui/
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v6
+        with:
+          version: 11
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: '.nvmrc'
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build example app
+        run: pnpm build:example
+        env:
+          BASE_PATH: /mellow-ui
+
+      - name: Upload
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: build
+
+      - name: Publish
+        id: deploy
+        uses: actions/deploy-pages@v5

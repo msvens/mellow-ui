@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import { Link, type LinkColor, type LinkUnderline } from '#lib';
 	import Code from '../../Code.svelte';
 	import Select from '../../Select.svelte';
@@ -27,13 +28,13 @@
 	<Select label="underline" options={underlines} bind:value={underline} />
 </div>
 <p class="mt-4 rounded border border-line p-6">
-	Read about <Link href="/theme" {color} {underline}>the theme</Link> first.
+	Read about <Link href={resolve('/theme')} {color} {underline}>the theme</Link> first.
 </p>
 <Code {code} />
 
 <h2 class="mt-10 text-lg font-medium">Colours</h2>
 <div class="mt-4 flex gap-6">
 	{#each colors as color (color)}
-		<Link href="/components/link" {color}>{color}</Link>
+		<Link href={resolve('/components/link')} {color}>{color}</Link>
 	{/each}
 </div>

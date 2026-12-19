@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import { Checkbox } from '#lib';
 	import type { NavDisplay } from '#lib';
 	import Code from '../../Code.svelte';
@@ -13,7 +14,9 @@
 
 	let available = $state(0);
 	let scale = $derived(Math.min(1, available / widths[width]));
-	let src = $derived(`/components/navbar/demo?display=${display}${dense ? '&dense' : ''}`);
+	let src = $derived(
+		`${resolve('/components/navbar/demo')}?display=${display}${dense ? '&dense' : ''}`
+	);
 
 	let code = $derived(`<Navbar
 	currentPath={page.url.pathname}
