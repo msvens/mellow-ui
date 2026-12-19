@@ -28,5 +28,5 @@ What's next: PLAN.md. Releases: RELEASE.md.
 # Adding or changing a component
 
 Same PR: the component and its `Foo.svelte.test.ts`, the export in `src/lib/index.ts`, its page in
-`src/routes/components/` (and its entry in `pages.ts` there), its row in COMPONENTS.md, and a line
+`src/routes/components/` (and its entry in `pages.ts` there), its row and code example in COMPONENTS.md, and a line
 under `## Unreleased` in CHANGELOG.md.

@@ -19,3 +19,4 @@
 - `Footer`: a row of links.
 - Buttons and fields have the same height and corners. `--ui-button-shadow` and
   `--ui-dropdown-shadow` give buttons and dropdowns a shadow.
+- The example app is online, and COMPONENTS.md has a code example of each component.

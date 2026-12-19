@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import { Link } from '#lib';
 	import Code from '../Code.svelte';
 	import { theme } from '../example-theme.js';
@@ -56,7 +57,7 @@ export const theme = createTheme({ default: 'dark' }); // or 'light' or 'system'
 <div class="mt-4 rounded border border-line p-4">
 	<p>
 		Main text, <span class="text-fg-muted">secondary text</span> and
-		<Link href="/theme">a link</Link>.
+		<Link href={resolve('/theme')}>a link</Link>.
 	</p>
 	<span class="mt-4 inline-block rounded bg-accent px-3 py-1.5 text-sm text-on-accent">
 		Text on accent

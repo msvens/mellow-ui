@@ -29,6 +29,7 @@ Package build, example app, docs, CI and release script.
 - [x] `DatePicker`, from chess's, with keyboard support, limits and an optional clear button.
 - [x] `Dialog`, as in mphotos but with the browser's own `<dialog>`. Apps pass their own buttons.
 - [x] `Footer`, as in chess, mphotos and top-athletes.
+- [x] The example app on GitHub Pages, published on every merge to `main`.
 - [ ] CI on tags: install the committed package in a tiny app, build it, and check that a class used
       only by a component ends up in the CSS.
 

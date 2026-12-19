@@ -6,7 +6,7 @@
 
 	let { children }: { children: Snippet } = $props();
 
-	let bare = $derived(page.url.pathname === '/components/navbar/demo');
+	let bare = $derived(page.route.id === '/components/navbar/demo');
 </script>
 
 {#if bare}

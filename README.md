@@ -2,6 +2,8 @@
 
 Svelte 5 + Tailwind 4 UI components for the msvens apps.
 
+**See them all, live: https://msvens.github.io/mellow-ui/**
+
 **Status:** the components for v0.1.0 are in place, no release yet. See [PLAN.md](PLAN.md).
 
 ## What belongs here
@@ -12,7 +14,7 @@ Svelte 5 + Tailwind 4 UI components for the msvens apps.
 - Nothing here knows about an app's stores, routes, translations or API. Apps pass those in as
   props or snippets.
 
-[COMPONENTS.md](COMPONENTS.md) lists what exists. Check it before building a UI component.
+[COMPONENTS.md](COMPONENTS.md) lists what exists, with a code example of each. Check it before building a UI component.
 
 ## Using it in an app
 
@@ -125,7 +127,9 @@ pnpm dev     # example app on http://localhost:3010
 pnpm check   # type check, lint, test, build: run before committing
 ```
 
-`src/lib/` is the package and `src/routes/` is the example app. To try local changes in an app, run
+`src/lib/` is the package and `src/routes/` is the example app, which is published to
+https://msvens.github.io/mellow-ui/ on every merge to `main`. Links in it need `resolve()` from `$app/paths`,
+since it isn't at the root there. To try local changes in an app, run
 `pnpm build:package` here and `pnpm link ../mellow-ui` there. Don't commit the link.
 
 Releasing: [RELEASE.md](RELEASE.md).

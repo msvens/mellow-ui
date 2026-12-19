@@ -2,6 +2,7 @@
 	import './layout.css';
 	import { onMount, type Snippet } from 'svelte';
 	import { Moon, Sun } from 'svelte-hero-icons';
+	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import { IconButton, Navbar, preventFieldZoom, Select } from '#lib';
 	import { theme } from './example-theme.js';
@@ -9,14 +10,14 @@
 	let { children }: { children: Snippet } = $props();
 
 	const items = [
-		{ href: '/theme', label: 'Theme' },
-		{ href: '/components', label: 'Components' }
+		{ href: resolve('/theme'), label: 'Theme' },
+		{ href: resolve('/components'), label: 'Components' }
 	];
 
 	let palette = $state('default');
 
 	// Shown in an iframe on the Navbar page, which also gives it the theme and palette.
-	let bare = $derived(page.url.pathname === '/components/navbar/demo');
+	let bare = $derived(page.route.id === '/components/navbar/demo');
 
 	onMount(() => {
 		preventFieldZoom();
@@ -31,7 +32,7 @@
 {#if bare}
 	{@render children()}
 {:else}
-	<Navbar currentPath={page.url.pathname} {items}>
+	<Navbar href={resolve('/')} currentPath={page.url.pathname} {items}>
 		{#snippet brand()}<span class="text-sm font-medium">mellow-ui</span>{/snippet}
 		{#snippet actions()}
 			<Select

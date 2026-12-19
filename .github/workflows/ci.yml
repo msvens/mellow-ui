@@ -49,3 +49,6 @@ jobs:
 
       - name: Build example app
         run: pnpm build:example
+        env:
+          # As on GitHub Pages, so that a link without resolve() fails here.
+          BASE_PATH: /mellow-ui

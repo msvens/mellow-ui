@@ -37,9 +37,8 @@ export default defineConfig(
 	},
 	{
 		rules: {
-			// The app is served at the site root (no `base` path), so wrapping internal
-			// hrefs in resolve() would be an identity no-op. Plain <a href> links are the
-			// convention here.
+			// It looks at every <a>, also in the package, where the app has resolved the href.
+			// In the example app, building with a base path finds links without resolve().
 			'svelte/no-navigation-without-resolve': 'off'
 		}
 	}

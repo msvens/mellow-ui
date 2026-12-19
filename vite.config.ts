@@ -13,7 +13,13 @@ export default defineConfig({
 				runes: ({ filename }) =>
 					filename.split(/[/\\]/).includes('node_modules') ? undefined : true
 			},
-			adapter: adapter()
+			adapter: adapter(),
+			paths: {
+				// GitHub Pages serves the site from /mellow-ui.
+				base: process.env.BASE_PATH as '/mellow-ui' | undefined,
+				// Otherwise resolve() gives other paths in the prerendered pages than in the browser.
+				relative: false
+			}
 		}),
 		svelteTesting()
 	],

@@ -1,10 +1,11 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import { Checkbox, Footer } from '#lib';
 	import Code from '../../Code.svelte';
 
 	const links = [
-		{ href: '/theme', label: 'Theme' },
-		{ href: '/components', label: 'Components' },
+		{ href: resolve('/theme'), label: 'Theme' },
+		{ href: resolve('/components'), label: 'Components' },
 		{ href: 'https://github.com/msvens/mellow-ui', label: 'GitHub' }
 	];
 	let dense = $state(false);

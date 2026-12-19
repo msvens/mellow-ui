@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import { Checkbox, Button, type ButtonColor, type ButtonVariant } from '#lib';
 	import Code from '../../Code.svelte';
 	import Select from '../../Select.svelte';
@@ -64,5 +65,7 @@
 
 <h2 class="mt-10 text-lg font-medium">As a link</h2>
 <p class="mt-4 text-fg-muted">With <code>href</code> it renders an anchor.</p>
-<div class="mt-4"><Button href="/components/link" variant="outlined">Go to Link</Button></div>
+<div class="mt-4">
+	<Button href={resolve('/components/link')} variant="outlined">Go to Link</Button>
+</div>
 <Code code={tag('Button', { href: '/components/link', variant: 'outlined' }, 'Go to Link')} />
