@@ -11,3 +11,4 @@
 - `Button`, `IconButton`, `Link` and `Tooltip`. `svelte-hero-icons` is a peer dependency.
 - `Navbar`: brand, links, dropdowns, buttons and a phone menu.
 - `Table`: sorting, paging, pinned columns and clickable rows.
+- `PhotoGrid` and `PhotoCarousel`, which take the same photos, and `Carousel` for other content.

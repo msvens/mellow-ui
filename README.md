@@ -6,7 +6,8 @@ Svelte 5 + Tailwind 4 UI components for the msvens apps.
 
 ## What belongs here
 
-- A component moves in when a **second app** needs it. Until then it stays in its app.
+- A component moves in when a **second app** needs it, or when we decide it is worth sharing. Until
+  then it stays in its app.
 - Move it here first, then use it from both apps. Never copy.
 - Nothing here knows about an app's stores, routes, translations or API. Apps pass those in as
   props or snippets.

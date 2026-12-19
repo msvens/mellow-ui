@@ -12,7 +12,8 @@ What's next: PLAN.md. Releases: RELEASE.md.
 
 # Rules
 
-- A component belongs here only when a second app needs it.
+- A component belongs here only when a second app needs it, or when we decide it is worth
+  sharing.
 - Library code never imports `$app/*` or anything app-specific: no stores, routes, translations or
   API calls. Take them as props or snippets.
 - No app-specific props on shared components (e.g. a `tune` prop on `Navbar`). Add a snippet slot.
