@@ -24,7 +24,8 @@ Package build, example app, docs, CI and release script.
       `bind:current`.
 - [x] `TextField`, `Checkbox`, `Toggle` and `RadioGroup`. Text is 12px on phones, as in chess. Apps call
       `preventFieldZoom()` so that iPhones don't zoom in, and chess drops its own script for that.
-- [ ] One dropdown, with optional search and multiple choice: chess's look, mphotos's keyboard support.
+- [x] `Select`, one dropdown for chess's two and mphotos's two. chess's always-open list (`vertical`, for
+      sidebars) is not part of it.
 - [ ] `Footer`, a date picker and `Dialog`.
 - [ ] CI on tags: install the committed package in a tiny app, build it, and check that a class used
       only by a component ends up in the CSS.

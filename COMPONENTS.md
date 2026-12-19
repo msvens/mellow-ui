@@ -14,6 +14,7 @@ file in the same PR that adds or changes one.
 | `PhotoCarousel`    | `Carousel` with photos on the cards                             | `/components/photo-carousel` |
 | `PhotoGrid`        | Thumbnails in a grid, with lazy loading and optional buttons    | `/components/photo-grid`     |
 | `RadioGroup`       | One choice out of a few                                         | `/components/radio-group`    |
+| `Select`           | A dropdown, with optional search and multiple choice            | `/components/select`         |
 | `Table`            | Rows and columns, with sorting, paging and clickable rows       | `/components/table`          |
 | `TextField`        | Text, numbers, search and multi-line text, with hint and error  | `/components/text-field`     |
 | `Toggle`           | An on/off switch                                                | `/components/toggle`         |

@@ -29,6 +29,7 @@ export const pages = [
 		use: 'Thumbnails in a grid, loaded as you scroll'
 	},
 	{ href: '/components/radio-group', name: 'RadioGroup', use: 'One choice out of a few' },
+	{ href: '/components/select', name: 'Select', use: 'A dropdown, with search or several choices' },
 	{
 		href: '/components/table',
 		name: 'Table',

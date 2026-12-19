@@ -20,6 +20,9 @@ export type { PhotoGridProps } from './components/PhotoGrid.svelte';
 export type { Photo } from './components/photo.js';
 export { default as RadioGroup } from './components/RadioGroup.svelte';
 export type { RadioGroupProps, RadioOption } from './components/RadioGroup.svelte';
+export { default as Select } from './components/Select.svelte';
+export type { SelectProps } from './components/Select.svelte';
+export type { SelectLabels, SelectOption } from './components/select.js';
 export { default as Table } from './components/Table.svelte';
 export type { TableProps } from './components/Table.svelte';
 export type {

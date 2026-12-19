@@ -3,7 +3,7 @@
 	import { onMount, type Snippet } from 'svelte';
 	import { Moon, Sun } from 'svelte-hero-icons';
 	import { page } from '$app/state';
-	import { IconButton, Navbar, preventFieldZoom } from '#lib';
+	import { IconButton, Navbar, preventFieldZoom, Select } from '#lib';
 	import { theme } from './example-theme.js';
 
 	let { children }: { children: Snippet } = $props();
@@ -34,14 +34,16 @@
 	<Navbar currentPath={page.url.pathname} {items}>
 		{#snippet brand()}<span class="text-sm font-medium">mellow-ui</span>{/snippet}
 		{#snippet actions()}
-			<select
-				bind:value={palette}
+			<Select
 				aria-label="Palette"
-				class="rounded border border-line bg-surface px-2 py-1 text-sm text-fg"
-			>
-				<option value="default">Default</option>
-				<option value="neutral">Neutral</option>
-			</select>
+				options={[
+					{ value: 'default', label: 'Default' },
+					{ value: 'neutral', label: 'Neutral' }
+				]}
+				bind:value={palette}
+				compact
+				class="w-fit"
+			/>
 			<IconButton
 				icon={theme.current === 'dark' ? Sun : Moon}
 				title={theme.current === 'dark' ? 'Light mode' : 'Dark mode'}
