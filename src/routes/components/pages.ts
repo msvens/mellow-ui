@@ -6,6 +6,7 @@ export const pages = [
 		name: 'Carousel',
 		use: 'A turning ring of cards, with anything on them'
 	},
+	{ href: '/components/checkbox', name: 'Checkbox', use: 'A box to tick' },
 	{
 		href: '/components/icon-button',
 		name: 'IconButton',
@@ -27,10 +28,17 @@ export const pages = [
 		name: 'PhotoGrid',
 		use: 'Thumbnails in a grid, loaded as you scroll'
 	},
+	{ href: '/components/radio-group', name: 'RadioGroup', use: 'One choice out of a few' },
 	{
 		href: '/components/table',
 		name: 'Table',
 		use: 'Rows and columns, with sorting, paging and clickable rows'
 	},
+	{
+		href: '/components/text-field',
+		name: 'TextField',
+		use: 'Text, numbers, search and longer texts'
+	},
+	{ href: '/components/toggle', name: 'Toggle', use: 'An on/off switch' },
 	{ href: '/components/tooltip', name: 'Tooltip', use: 'The bubble on its own' }
 ];

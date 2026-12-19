@@ -1,7 +1,6 @@
 <script lang="ts">
 	import { ArrowRight, Heart, PencilSquare, Trash } from 'svelte-hero-icons';
-	import { IconButton, type IconButtonSize } from '#lib';
-	import Check from '../../Check.svelte';
+	import { Checkbox, IconButton, type IconButtonSize } from '#lib';
 	import Code from '../../Code.svelte';
 	import Select from '../../Select.svelte';
 	import { tag } from '../../snippet.js';
@@ -25,7 +24,7 @@
 <h2 class="mt-10 text-lg font-medium">Try it</h2>
 <div class="mt-4 flex flex-wrap gap-4">
 	<Select label="size" options={sizes} bind:value={size} />
-	<Check label="disabled" bind:checked={disabled} />
+	<Checkbox label="disabled" bind:checked={disabled} />
 </div>
 <div class="mt-4 rounded border border-line p-6">
 	<IconButton icon={Heart} title="Like" {size} {disabled} />

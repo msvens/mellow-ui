@@ -22,6 +22,10 @@ Package build, example app, docs, CI and release script.
 - [x] `PhotoGrid` and `PhotoCarousel`, from mphotos's. Both take the same `Photo` type. The ring itself
       is `Carousel`, which takes any content. The app now remembers the carousel's position, with
       `bind:current`.
+- [x] `TextField`, `Checkbox`, `Toggle` and `RadioGroup`. Text is 12px on phones, as in chess. Apps call
+      `preventFieldZoom()` so that iPhones don't zoom in, and chess drops its own script for that.
+- [ ] One dropdown, with optional search and multiple choice: chess's look, mphotos's keyboard support.
+- [ ] `Footer`, a date picker and `Dialog`.
 - [ ] CI on tags: install the committed package in a tiny app, build it, and check that a class used
       only by a component ends up in the CSS.
 
@@ -37,4 +41,4 @@ before creating a UI component". Once it is merged, add the app to a "Used by" l
 
 ## Later
 
-`Toggle`, `TextField`, `Dialog` and `clickOutside`.
+A calendar and a line chart, when a second app needs them. chess has both, tied to its own data.

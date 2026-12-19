@@ -1,6 +1,6 @@
 <script lang="ts">
+	import { Checkbox } from '#lib';
 	import type { NavDisplay } from '#lib';
-	import Check from '../../Check.svelte';
 	import Code from '../../Code.svelte';
 	import Select from '../../Select.svelte';
 
@@ -65,7 +65,7 @@
 <div class="mt-4 flex flex-wrap gap-4">
 	<Select label="width" options={['desktop', 'phone']} bind:value={width} />
 	<Select label="display" options={displays} bind:value={display} />
-	<Check label="dense" bind:checked={dense} />
+	<Checkbox label="dense" bind:checked={dense} />
 </div>
 <div
 	bind:clientWidth={available}

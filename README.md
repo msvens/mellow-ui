@@ -61,6 +61,19 @@ To change one, set its `--ui-` variable after the imports. Anything not set keep
 
 `accent` and `on-accent` have no separate dark default, so setting them in `:root` changes both modes.
 
+### Form fields
+
+Form fields have 12px text on phones. iPhones zoom into fields under 16px, so call `preventFieldZoom()`
+once, in the root layout's `onMount`. People can still pinch to zoom.
+
+To change the size, for the whole app or inside one element:
+
+```css
+:root {
+	--ui-field-text-phone: 1rem;
+}
+```
+
 ### Light and dark
 
 Create the theme once, in a module:
