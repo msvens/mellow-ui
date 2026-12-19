@@ -21,6 +21,9 @@ What's next: PLAN.md. Releases: RELEASE.md.
   the package.
 - Components must render on the server (some apps do): no `window`, `document` or `localStorage`
   outside effects and handlers. The example app is prerendered to catch this.
+- Colours, corners, padding and width on the element that gets `class` take the `soft:` variant
+  (theme.css), last: `hover:soft:bg-accent`. Otherwise an app's class may lose.
+- Event handlers must keep their types in an app: add new ones to `src/type-checks/Handlers.svelte`.
 - Write Tailwind class names out in full; the scanner can't see composed ones.
 - **Never add a `prepare` script**, including SvelteKit's default `svelte-kit sync` (RELEASE.md).
 - Don't commit a rebuilt `dist/` in a feature PR. Only the release commit changes it.

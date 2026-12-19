@@ -14,6 +14,10 @@
 /* Class-based dark mode: createTheme() and the app's pre-paint script toggle `.dark` on <html>. */
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* For what an app may change through a component's `class`: it loses to any ordinary utility.
+   Without it, the order in the generated CSS decides. Goes last, as in `hover:soft:bg-accent`. */
+@custom-variant soft (:where(&));
+
 /* `inline` makes the utilities read the --ui-* variables directly, so they follow `.dark` and any
    override in the app. */
 @theme inline {

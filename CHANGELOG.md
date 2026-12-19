@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- Colours, corners, padding and width in `class` now win over the component's own, without `!`. A
+  colour also replaces the component's hover colour. Remove any `!` you no longer need.
+- Event handlers on `Button`, `IconButton`, `TextField` and `Select` get their types, so
+  `onchange={(value) => …}` no longer needs them written out.
+
 ## 0.2.0
 
 ### Added

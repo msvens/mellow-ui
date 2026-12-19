@@ -1,6 +1,7 @@
 <script module lang="ts">
 	import type { Snippet } from 'svelte';
 	import type { HTMLInputAttributes, HTMLTextareaAttributes } from 'svelte/elements';
+	import type { EitherAttributes } from './attributes.js';
 
 	interface OwnProps {
 		/** A number for `type="number"`. */
@@ -20,15 +21,20 @@
 		class?: string;
 	}
 
-	/** With `rows` it is a multi-line field. Other attributes go to the element. */
-	export type TextFieldProps = OwnProps &
-		(
-			| (Omit<HTMLInputAttributes, keyof OwnProps> & { rows?: undefined })
-			| (Omit<HTMLTextareaAttributes, keyof OwnProps> & { rows: number })
-		);
+	/**
+	 * With `rows` it is a multi-line field. Other attributes go to the element. `R` follows from
+	 * `rows`, as `H` does in `ButtonProps`.
+	 */
+	export type TextFieldProps<R extends number | undefined = number | undefined> = OwnProps & {
+		rows?: R;
+	} & ([R] extends [undefined]
+			? Omit<HTMLInputAttributes, keyof OwnProps> & { rows?: undefined }
+			: number extends R
+				? EitherAttributes<HTMLInputAttributes, HTMLTextareaAttributes, keyof OwnProps | 'rows'>
+				: Omit<HTMLTextareaAttributes, keyof OwnProps | 'rows'>);
 </script>
 
-<script lang="ts">
+<script lang="ts" generics="R extends number | undefined = undefined">
 	import { Icon, MagnifyingGlass, XMark } from 'svelte-hero-icons';
 	import { fieldBorder, fieldText } from './field.js';
 
@@ -44,11 +50,17 @@
 		id,
 		rows,
 		...rest
-	}: TextFieldProps = $props();
+	}: TextFieldProps<R> = $props();
+
+	// A plain `rest as …` is too complex for TypeScript.
+	const loose = (props: object): unknown => props;
+	let attributes = $derived(loose(rest));
 
 	const uid = $props.id();
 	let fieldId = $derived(id ?? uid);
-	let search = $derived(rows === undefined && (rest as HTMLInputAttributes).type === 'search');
+	let search = $derived(
+		rows === undefined && (attributes as HTMLInputAttributes).type === 'search'
+	);
 	let clearable = $derived(search && value !== undefined && value !== null && value !== '');
 
 	let input = $state<HTMLInputElement>();
@@ -62,7 +74,7 @@
 	}
 
 	function onkeydown(event: KeyboardEvent & { currentTarget: EventTarget & HTMLInputElement }) {
-		(rest as HTMLInputAttributes).onkeydown?.(event);
+		(attributes as HTMLInputAttributes).onkeydown?.(event);
 		if (event.key !== 'Escape' || !clearable || event.defaultPrevented) return;
 		// The first Escape clears. Only the next one may close a dialog around the field.
 		event.preventDefault();
@@ -89,16 +101,20 @@
 	]);
 </script>
 
-<!-- `:where` gives way to any width in `class`. -->
-<div class={['[:where(&)]:w-full', cls]}>
+<!-- `soft` gives way to any width in `class`. -->
+<div class={['soft:w-full', cls]}>
 	{#if label}
 		<label for={fieldId} class="mb-1 block text-xs text-fg-muted">{label}</label>
 	{/if}
 	<div class="flex gap-2">
 		<div class="relative grid min-w-0 flex-1">
 			{#if rows !== undefined}
-				<textarea {...rest as HTMLTextareaAttributes} {...shared} {rows} bind:value class={classes}
-				></textarea>
+				<textarea
+					{...attributes as HTMLTextareaAttributes}
+					{...shared}
+					{rows}
+					bind:value
+					class={classes}></textarea>
 			{:else}
 				{#if search}
 					<Icon
@@ -108,7 +124,7 @@
 					/>
 				{/if}
 				<input
-					{...rest as HTMLInputAttributes}
+					{...attributes as HTMLInputAttributes}
 					{...shared}
 					{onkeydown}
 					bind:value

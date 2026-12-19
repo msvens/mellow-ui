@@ -47,10 +47,10 @@
 	const uid = $props.id();
 
 	const widths: Record<DialogSize, string> = {
-		sm: 'max-w-sm',
-		md: 'max-w-md',
-		lg: 'max-w-lg',
-		xl: 'max-w-xl'
+		sm: 'soft:max-w-sm',
+		md: 'soft:max-w-md',
+		lg: 'soft:max-w-lg',
+		xl: 'soft:max-w-xl'
 	};
 
 	function requestClose() {

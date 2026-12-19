@@ -318,7 +318,7 @@
 
 {#if items.length === 0}
 	{#if typeof empty === 'string'}
-		<p class={['py-8 text-center text-fg-muted', cls]}>{empty}</p>
+		<p class={['soft:py-8 soft:text-center soft:text-fg-muted', cls]}>{empty}</p>
 	{:else}
 		{@render empty()}
 	{/if}

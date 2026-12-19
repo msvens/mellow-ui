@@ -73,6 +73,14 @@ node -e "
   fs.writeFileSync('package.json', JSON.stringify(p, null, '\t') + '\n');
 "
 
+# The install command in README names the tag.
+sed -E "s|(msvens/mellow-ui#v)[0-9]+\.[0-9]+\.[0-9]+|\1$VERSION|" README.md > README.md.tmp
+mv README.md.tmp README.md
+if ! grep -qF "msvens/mellow-ui#$TAG" README.md; then
+  echo "ERROR: README.md has no install command to update" >&2
+  exit 1
+fi
+
 # ---------- 5. Promote CHANGELOG ## Unreleased -> ## X.Y.Z ----------
 CHANGELOG="CHANGELOG.md"
 if [ ! -f "$CHANGELOG" ]; then
@@ -103,7 +111,7 @@ fi
 # here — after the bump — is correct. -A so removed build artifacts are staged too.
 echo ""
 echo "Committing as 'Release $VERSION'..."
-git add package.json "$CHANGELOG"
+git add package.json README.md "$CHANGELOG"
 git add -A -- dist
 git commit -m "Release $VERSION"
 

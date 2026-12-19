@@ -115,8 +115,9 @@ describe('Select', () => {
 		render(Select<number>, {
 			label: 'Player',
 			options,
-			multiple: true,
-			value: [3],
+			// `render` can't pass on that this makes `value` an array.
+			multiple: true as never,
+			value: [3] as never,
 			name: 'player',
 			onchange
 		});
