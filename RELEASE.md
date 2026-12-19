@@ -30,4 +30,10 @@ Until 1.0, a breaking change bumps the minor version.
 ## CI
 
 Every PR and push to `main`: type check, lint, test, package build with publint, example app build.
-Tags also check the committed `dist/` before the build overwrites it.
+
+It also installs the package in a new app that shows every example in COMPONENTS.md, and checks that
+the app type checks, builds and has the components' styles. To run that here:
+`pnpm build:package && pnpm check:install`.
+
+Tags also check the committed `dist/` before the build overwrites it, and install the tag from GitHub
+in the same way.

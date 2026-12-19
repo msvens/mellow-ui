@@ -35,6 +35,11 @@ jobs:
           test -s dist/index.js && test -s dist/index.d.ts && test -s dist/styles/theme.css
           pnpm exec publint
 
+      # As an app does, from git.
+      - name: Install the release in a new app (tags only)
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: pnpm check:install "github:$GITHUB_REPOSITORY#$GITHUB_REF_NAME"
+
       - name: Type check
         run: pnpm check:svelte
 
@@ -46,6 +51,9 @@ jobs:
 
       - name: Build package
         run: pnpm build:package
+
+      - name: Install the package in a new app
+        run: pnpm check:install
 
       - name: Build example app
         run: pnpm build:example

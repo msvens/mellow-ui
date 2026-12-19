@@ -46,6 +46,7 @@
 		"format": "prettier --write .",
 		"test": "vitest run",
 		"test:watch": "vitest",
+		"check:install": "node scripts/check-install.mjs",
 		"release": "bash scripts/release.sh"
 	},
 	"peerDependencies": {
