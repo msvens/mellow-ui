@@ -13,6 +13,7 @@ export const pages = [
 		use: 'A calendar for choosing a day or a month'
 	},
 	{ href: '/components/dialog', name: 'Dialog', use: 'A window on top of the page' },
+	{ href: '/components/footer', name: 'Footer', use: 'A row of links for the bottom of the page' },
 	{
 		href: '/components/icon-button',
 		name: 'IconButton',

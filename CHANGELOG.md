@@ -16,3 +16,4 @@
 - `Select`: a dropdown with groups, optional search and multiple choice.
 - `DatePicker`: a day or a month, with limits and in any language.
 - `Dialog`: a window on top of the page, with buttons, a form and a say in closing.
+- `Footer`: a row of links.

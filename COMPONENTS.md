@@ -10,6 +10,7 @@ file in the same PR that adds or changes one.
 | `Checkbox`         | A box to tick                                                   | `/components/checkbox`       |
 | `DatePicker`       | A calendar for choosing a day or a month                        | `/components/date-picker`    |
 | `Dialog`           | A window on top of the page, also as a form                     | `/components/dialog`         |
+| `Footer`           | A row of links for the bottom of the page                       | `/components/footer`         |
 | `IconButton`       | A round icon button with a tooltip                              | `/components/icon-button`    |
 | `Link`             | A text link in the theme's colours                              | `/components/link`           |
 | `Navbar`           | The site bar: brand, links, dropdowns, buttons and a phone menu | `/components/navbar`         |

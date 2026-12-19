@@ -28,7 +28,7 @@ Package build, example app, docs, CI and release script.
       sidebars) is not part of it.
 - [x] `DatePicker`, from chess's, with keyboard support, limits and an optional clear button.
 - [x] `Dialog`, as in mphotos but with the browser's own `<dialog>`. Apps pass their own buttons.
-- [ ] `Footer`.
+- [x] `Footer`, as in chess, mphotos and top-athletes.
 - [ ] CI on tags: install the committed package in a tiny app, build it, and check that a class used
       only by a component ends up in the CSS.
 
