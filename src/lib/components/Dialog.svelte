@@ -30,6 +30,7 @@
 	import { tick } from 'svelte';
 	import { XMark } from 'svelte-hero-icons';
 	import IconButton from './IconButton.svelte';
+	import { openDialogs } from './openDialogs.svelte.js';
 
 	let {
 		open = $bindable(),
@@ -60,7 +61,11 @@
 	function modal(node: HTMLDialogElement) {
 		const opener = document.activeElement as HTMLElement | null;
 		// jsdom has no modal dialogs.
-		const show = () => (node.showModal ? node.showModal() : node.setAttribute('open', ''));
+		const show = () => {
+			if (node.showModal) node.showModal();
+			else node.setAttribute('open', '');
+			openDialogs.add(node);
+		};
 
 		const oncancel = (event: Event) => {
 			// Fields inside have events of this name too, such as a file input's.
@@ -89,6 +94,7 @@
 		show();
 		return () => {
 			node.removeEventListener('close', onclosed);
+			openDialogs.remove(node);
 			node.close?.();
 			// The browser only does this for a dialog that stays on the page.
 			opener?.focus({ preventScroll: true });

@@ -23,6 +23,7 @@ follow `main`, so they can be a little ahead of the latest release.
 | `Select`           | A dropdown, with optional search and multiple choice            | [select](https://msvens.github.io/mellow-ui/components/select)                 |
 | `Table`            | Rows and columns, with sorting, paging and clickable rows       | [table](https://msvens.github.io/mellow-ui/components/table)                   |
 | `TextField`        | Text, numbers, search and multi-line text, with hint and error  | [text-field](https://msvens.github.io/mellow-ui/components/text-field)         |
+| `Toaster`, `toast` | Short messages in the corner, also on top of a `Dialog`         | [toaster](https://msvens.github.io/mellow-ui/components/toaster)               |
 | `Toggle`           | An on/off switch                                                | [toggle](https://msvens.github.io/mellow-ui/components/toggle)                 |
 | `Tooltip`          | Only the bubble, when `IconButton` doesn't fit                  | [tooltip](https://msvens.github.io/mellow-ui/components/tooltip)               |
 | `theme.css`        | The colour names every component uses, with light/dark values   | [theme](https://msvens.github.io/mellow-ui/theme)                              |
@@ -185,6 +186,16 @@ An item with its own `items` is a dropdown. Every item can have an `icon`.
 		{ href: '/contact', label: 'Contact' }
 	]}
 />
+```
+
+## Toaster
+
+Once in the root layout. Then call `toast.success('Saved')`, or `info`, `warning` or `error`, from
+anywhere.
+
+```svelte
+<Toaster />
+<Button onclick={() => toast.success('Saved')}>Save</Button>
 ```
 
 ## Tooltip

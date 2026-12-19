@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- `Toaster` and `toast`: short messages in the corner, also on top of an open `Dialog`.
+
 ## 0.1.0
 
 ### Added

@@ -35,8 +35,8 @@ const script = `<script lang="ts">
 	import { Cog6Tooth, User } from 'svelte-hero-icons';
 	import {
 		Button, Carousel, Checkbox, createTheme, DatePicker, Dialog, Footer, IconButton, Link, Navbar,
-		PhotoCarousel, PhotoGrid, preventFieldZoom, RadioGroup, Select, Table, TextField, Toggle,
-		Tooltip, type Photo, type SelectOption
+		PhotoCarousel, PhotoGrid, preventFieldZoom, RadioGroup, Select, Table, TextField, toast, Toaster,
+		Toggle, Tooltip, type Photo, type SelectOption
 	} from '@msvens/mellow-ui';
 
 	const theme = createTheme({ default: 'dark' });
