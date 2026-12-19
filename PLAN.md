@@ -4,7 +4,7 @@
 
 Package build, example app, docs, CI and release script.
 
-## Step 2: first components (v0.1.0)
+## Step 2: first components (v0.1.0, done)
 
 - [x] Colour names in `theme.css` that each app can override. The defaults are chess's and mphotos's
       look; cv and top-athletes override them with `neutral`. cv's own `--color-accent` (green) must be

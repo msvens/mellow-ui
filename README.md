@@ -4,7 +4,8 @@ Svelte 5 + Tailwind 4 UI components for the msvens apps.
 
 **See them all, live: https://msvens.github.io/mellow-ui/**
 
-**Status:** the components for v0.1.0 are in place, no release yet. See [PLAN.md](PLAN.md).
+**Releases:** see [CHANGELOG.md](CHANGELOG.md). Until 1.0, a new minor version can break things. What's
+next is in [PLAN.md](PLAN.md).
 
 ## What belongs here
 
@@ -18,7 +19,7 @@ Svelte 5 + Tailwind 4 UI components for the msvens apps.
 
 ## Using it in an app
 
-Installed from a git tag, not npm (from the first release, `v0.1.0`):
+Installed from a git tag, not npm:
 
 ```bash
 pnpm add github:msvens/mellow-ui#v0.1.0 svelte-hero-icons

@@ -1,0 +1,57 @@
+import type { Snippet } from 'svelte';
+import type { TableColumn, TableDensity, TablePageLabels, TablePhoneDensity, TablePhoneLayout, TableSort } from './table.js';
+export interface TableProps<T> {
+    data: T[];
+    columns: TableColumn<T>[];
+    getRowKey: (row: T) => string | number;
+    /** Shown instead of the table when there are no rows. */
+    empty: string | Snippet;
+    /** The table's accessible name, where no heading says what it is. */
+    label?: string;
+    /**
+     * Makes rows clickable with the pointer. Clicks on links and buttons in the row are left
+     * alone. Put a real link in one of the cells for the keyboard.
+     */
+    onRowClick?: (row: T) => void;
+    /**
+     * Draws a heavier line under a row, to mark a cut-off. Only in the original order: the line
+     * means nothing once the rows are sorted some other way.
+     */
+    rowDivider?: (row: T, index: number) => boolean;
+    /** The sort to start with. After that it is the visitor's. */
+    defaultSort?: TableSort;
+    /** Rows per page. Without it every row is shown. */
+    pageSize?: number;
+    pageLabels?: TablePageLabels;
+    density?: TableDensity;
+    phoneDensity?: TablePhoneDensity;
+    phoneLayout?: TablePhoneLayout;
+    striped?: boolean;
+    /** Highlight the row under the pointer. */
+    hover?: boolean;
+    class?: string;
+}
+declare function $$render<T>(): {
+    props: TableProps<T>;
+    exports: {};
+    bindings: "";
+    slots: {};
+    events: {};
+};
+declare class __sveltets_Render<T> {
+    props(): ReturnType<typeof $$render<T>>['props'];
+    events(): ReturnType<typeof $$render<T>>['events'];
+    slots(): ReturnType<typeof $$render<T>>['slots'];
+    bindings(): "";
+    exports(): {};
+}
+interface $$IsomorphicComponent {
+    new <T>(options: import('svelte').ComponentConstructorOptions<ReturnType<__sveltets_Render<T>['props']>>): import('svelte').SvelteComponent<ReturnType<__sveltets_Render<T>['props']>, ReturnType<__sveltets_Render<T>['events']>, ReturnType<__sveltets_Render<T>['slots']>> & {
+        $$bindings?: ReturnType<__sveltets_Render<T>['bindings']>;
+    } & ReturnType<__sveltets_Render<T>['exports']>;
+    <T>(internal: unknown, props: ReturnType<__sveltets_Render<T>['props']> & {}): ReturnType<__sveltets_Render<T>['exports']>;
+    z_$$bindings?: ReturnType<__sveltets_Render<any>['bindings']>;
+}
+declare const Table: $$IsomorphicComponent;
+type Table<T> = InstanceType<typeof Table<T>>;
+export default Table;
