@@ -1,0 +1,247 @@
+<script module lang="ts">
+	import type { Snippet } from 'svelte';
+	import type {
+		TableColumn,
+		TableDensity,
+		TablePageLabels,
+		TablePhoneDensity,
+		TablePhoneLayout,
+		TableSort
+	} from './table.js';
+
+	export interface TableProps<T> {
+		data: T[];
+		columns: TableColumn<T>[];
+		getRowKey: (row: T) => string | number;
+		/** Shown instead of the table when there are no rows. */
+		empty: string | Snippet;
+		/** The table's accessible name, where no heading says what it is. */
+		label?: string;
+		/**
+		 * Makes rows clickable with the pointer. Clicks on links and buttons in the row are left
+		 * alone. Put a real link in one of the cells for the keyboard.
+		 */
+		onRowClick?: (row: T) => void;
+		/**
+		 * Draws a heavier line under a row, to mark a cut-off. Only in the original order: the line
+		 * means nothing once the rows are sorted some other way.
+		 */
+		rowDivider?: (row: T, index: number) => boolean;
+		/** The sort to start with. After that it is the visitor's. */
+		defaultSort?: TableSort;
+		/** Rows per page. Without it every row is shown. */
+		pageSize?: number;
+		pageLabels?: TablePageLabels;
+		density?: TableDensity;
+		phoneDensity?: TablePhoneDensity;
+		phoneLayout?: TablePhoneLayout;
+		striped?: boolean;
+		/** Highlight the row under the pointer. */
+		hover?: boolean;
+		class?: string;
+	}
+</script>
+
+<script lang="ts" generics="T">
+	import { untrack } from 'svelte';
+	import Pagination from './Pagination.svelte';
+	import { cellText, clampPage, nextSort, pageCount, sortRows } from './table.js';
+
+	let {
+		data,
+		columns,
+		getRowKey,
+		empty,
+		label,
+		onRowClick,
+		rowDivider,
+		defaultSort,
+		pageSize,
+		pageLabels = {
+			pages: 'Pages',
+			previous: 'Previous page',
+			next: 'Next page',
+			range: (first, last, total) => `${first}–${last} of ${total}`
+		},
+		density = 'normal',
+		phoneDensity = 'compact',
+		phoneLayout = 'auto',
+		striped = true,
+		hover = true,
+		class: cls = ''
+	}: TableProps<T> = $props();
+
+	let sort = $state<TableSort | null>(untrack(() => defaultSort) ?? null);
+	let requestedPage = $state(1);
+
+	let sorted = $derived(sortRows(data, columns, sort));
+	let pages = $derived(pageSize ? pageCount(data.length, pageSize) : 1);
+	let page = $derived(pageSize ? clampPage(requestedPage, data.length, pageSize) : 1);
+	let offset = $derived(pageSize ? (page - 1) * pageSize : 0);
+	let visible = $derived(pageSize ? sorted.slice(offset, offset + pageSize) : sorted);
+
+	const phoneText: Record<TablePhoneDensity, string> = {
+		compact: 'text-xs leading-tight',
+		micro: 'text-[10px] leading-tight'
+	};
+	const phonePadding: Record<TablePhoneDensity, string> = {
+		compact: 'px-1.5 py-1',
+		micro: 'px-0.5 py-0.5'
+	};
+	const text: Record<TableDensity, string> = {
+		compact: 'md:text-xs md:leading-tight',
+		normal: 'md:text-sm md:leading-normal',
+		comfortable: 'md:text-sm md:leading-relaxed'
+	};
+	const padding: Record<TableDensity, string> = {
+		compact: 'md:px-2 md:py-1',
+		normal: 'md:p-2',
+		comfortable: 'md:p-3'
+	};
+	const alignment = { left: 'text-left', center: 'text-center', right: 'text-right' };
+	// The cell takes its row's background, which is solid, to cover what scrolls under it. The line
+	// is a shadow because a border doesn't move with the cell when borders are collapsed.
+	const pinned = {
+		left: 'sticky left-0 z-10 bg-inherit shadow-[inset_-1px_0_0_var(--ui-line)]',
+		right: 'sticky right-0 z-10 bg-inherit shadow-[inset_1px_0_0_var(--ui-line)]'
+	};
+
+	function cellClasses(column: TableColumn<T>) {
+		return [
+			phonePadding[phoneDensity],
+			padding[density],
+			alignment[column.align ?? 'left'],
+			column.noWrap && 'whitespace-nowrap',
+			column.hideOnPhone && 'hidden md:table-cell',
+			column.sticky && pinned[column.sticky]
+		];
+	}
+
+	function ariaSort(column: TableColumn<T>) {
+		if (!column.sortValue) return undefined;
+		if (sort?.columnId !== column.id) return 'none';
+		return sort.direction === 'asc' ? 'ascending' : 'descending';
+	}
+
+	function sortBy(column: TableColumn<T>) {
+		sort = nextSort(sort, column);
+		// The same page number would now show unrelated rows.
+		requestedPage = 1;
+	}
+
+	function rowClick(event: MouseEvent, row: T) {
+		const target = event.target as Element;
+		if (target.closest('a, button, input, select, textarea, label')) return;
+		// The end of selecting text in the row, not a click on it.
+		if (window.getSelection()?.toString()) return;
+		onRowClick?.(row);
+	}
+</script>
+
+{#if data.length === 0}
+	{#if typeof empty === 'string'}
+		<p class={['py-8 text-center text-fg-muted', cls]}>{empty}</p>
+	{:else}
+		{@render empty()}
+	{/if}
+{:else}
+	<div class={cls}>
+		{#snippet headerContent(column: TableColumn<T>)}
+			{#if column.headerSnippet}{@render column.headerSnippet(column)}{:else}{column.header}{/if}
+		{/snippet}
+
+		{#if pageSize && pages > 1}
+			<p class="mb-2 text-sm text-fg-muted">
+				{pageLabels.range(offset + 1, offset + visible.length, data.length)}
+			</p>
+		{/if}
+
+		<!-- A table that is too wide scrolls in here, and never makes the page wider. -->
+		<div class="overflow-x-auto">
+			<table
+				aria-label={label}
+				class={[
+					'w-full text-fg',
+					phoneText[phoneDensity],
+					text[density],
+					phoneLayout === 'fixed' && 'table-fixed md:table-auto'
+				]}
+			>
+				<thead>
+					<tr class="border-b border-line bg-surface">
+						{#each columns as column (column.id)}
+							<th
+								scope="col"
+								style:width={column.width}
+								aria-sort={ariaSort(column)}
+								class={[cellClasses(column), 'font-medium text-fg-muted', column.headerClass]}
+							>
+								{#if column.sortValue}
+									<!-- The arrow's space is always there, so sorting doesn't move anything. It is
+									     on the inside of a right-aligned header, to keep that in line with its column. -->
+									<button
+										type="button"
+										onclick={() => sortBy(column)}
+										class={[
+											'inline-flex cursor-pointer items-center gap-1 rounded-sm align-bottom hover:text-fg focus-visible:outline-2 focus-visible:outline-accent',
+											column.align === 'right' && 'flex-row-reverse'
+										]}
+									>
+										<span>{@render headerContent(column)}</span>
+										<svg
+											aria-hidden="true"
+											viewBox="0 0 10 10"
+											class={[
+												'size-[0.85em] shrink-0 fill-link',
+												sort?.columnId !== column.id && 'invisible',
+												sort?.direction === 'desc' && 'rotate-180'
+											]}
+										>
+											<path d="M5 1 10 9H0Z" />
+										</svg>
+									</button>
+								{:else}
+									{@render headerContent(column)}
+								{/if}
+							</th>
+						{/each}
+					</tr>
+				</thead>
+				<tbody>
+					{#each visible as row, index (getRowKey(row))}
+						<tr
+							onclick={onRowClick ? (event) => rowClick(event, row) : undefined}
+							class={[
+								!sort && rowDivider?.(row, offset + index)
+									? 'border-b-2 border-b-fg-muted'
+									: 'border-b border-line',
+								striped && index % 2 === 1
+									? 'bg-[color-mix(in_oklab,var(--ui-surface),var(--ui-surface-hover)_45%)]'
+									: 'bg-surface',
+								hover && 'transition-colors hover:bg-surface-hover',
+								onRowClick && 'cursor-pointer'
+							]}
+						>
+							{#each columns as column (column.id)}
+								<td class={[cellClasses(column), column.cellClass]}>
+									{#if column.cell}{@render column.cell(row)}{:else}{cellText(row, column)}{/if}
+								</td>
+							{/each}
+						</tr>
+					{/each}
+				</tbody>
+			</table>
+		</div>
+
+		{#if pageSize && pages > 1}
+			<div class="mt-4">
+				<Pagination
+					{page}
+					{pages}
+					labels={pageLabels}
+					onchange={(next) => (requestedPage = next)}
+				/>
+			</div>
+		{/if}
+	</div>
+{/if}
