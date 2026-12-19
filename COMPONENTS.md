@@ -66,6 +66,7 @@ Takes the attributes of `<input>`, such as `type` and `required`. With `rows` it
 ```svelte
 <TextField label="Name" bind:value={name} hint="As on your passport" error={nameError} />
 <TextField label="About you" rows={4} bind:value={about} />
+<TextField label="Search" type="search" oninput={(event) => find(event.currentTarget.value)} />
 ```
 
 ## Checkbox, Toggle and RadioGroup
@@ -95,6 +96,7 @@ With `multiple`, the value is an array.
 		{ value: 2025, label: '2025' }
 	]}
 	bind:value={year}
+	onchange={(value) => loadYear(value)}
 />
 <Select label="Clubs" options={clubs} bind:value={chosenClubs} multiple search />
 ```

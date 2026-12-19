@@ -25,15 +25,15 @@
 	}: LinkProps = $props();
 
 	const colorClasses: Record<LinkColor, string> = {
-		link: 'text-link hover:text-link/80',
-		fg: 'text-fg hover:text-fg/80',
-		muted: 'text-fg-muted hover:text-fg'
+		link: 'soft:text-link hover:soft:text-link/80',
+		fg: 'soft:text-fg hover:soft:text-fg/80',
+		muted: 'soft:text-fg-muted hover:soft:text-fg'
 	};
 
 	const underlineClasses: Record<LinkUnderline, string> = {
-		always: 'underline',
-		hover: 'hover:underline',
-		never: 'no-underline'
+		always: 'soft:underline',
+		hover: 'hover:soft:underline',
+		never: 'soft:no-underline'
 	};
 </script>
 

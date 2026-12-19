@@ -16,7 +16,7 @@
 	let { checked = $bindable(false), label, class: cls = '', ...rest }: ToggleProps = $props();
 </script>
 
-<label class={[choiceLabel, 'text-fg-muted transition-colors has-checked:text-fg', cls]}>
+<label class={[choiceLabel, 'transition-colors soft:text-fg-muted has-checked:soft:text-fg', cls]}>
 	<!-- The knob is the input's own `::before`. -->
 	<input
 		{...rest}

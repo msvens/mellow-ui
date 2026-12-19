@@ -48,6 +48,8 @@ const script = `<script lang="ts">
 	const page = { url: new URL('http://localhost/today') };
 	const save = () => {};
 	const remove = () => {};
+	const find = (text: string) => text;
+	const loadYear = (year: number) => year;
 	const players = [{ id: 1, name: 'Anna', club: 'Norra', rating: 1900 }];
 	const clubs: SelectOption<string>[] = [{ value: 'norra', label: 'Norra' }];
 	const photos: Photo[] = [{ id: '1', href: '#1', src: '/1.jpg', alt: 'One' }];
@@ -143,7 +145,7 @@ mount(App, { target: document.getElementById('app')! });
 		.filter((name) => name.endsWith('.css'))
 		.map((name) => readFileSync(path.join(assets, name), 'utf8'))
 		.join('');
-	for (const part of ['--ui-surface:', '.bg-surface', '.text-field-phone', '.rounded-full']) {
+	for (const part of ['--ui-surface:', '.bg-surface', '.text-field-phone', '.soft\\:bg-accent']) {
 		if (!css.includes(part)) throw new Error(`"${part}" is missing from the app's CSS`);
 	}
 	console.log(`\nInstalled ${spec}: type checks, builds and has its styles.`);

@@ -57,8 +57,8 @@
 		onfocusout={() => (paused = false)}
 		class={[
 			'pointer-events-none fixed z-60 flex w-[min(35.5rem,calc(100%-2rem))] flex-col items-end gap-2 overflow-visible bg-transparent',
-			// `:where` gives way to `class`. All four, as browsers set them on a popover.
-			'[:where(&)]:top-20 [:where(&)]:right-4 [:where(&)]:bottom-auto [:where(&)]:left-auto md:[:where(&)]:right-6',
+			// `soft` gives way to `class`. All four, as browsers set them on a popover.
+			'soft:top-20 soft:right-4 soft:bottom-auto soft:left-auto md:soft:right-6',
 			cls
 		]}
 		{@attach raise}

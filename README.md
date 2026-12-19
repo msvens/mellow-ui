@@ -77,6 +77,16 @@ To change the size, for the whole app or inside one element:
 }
 ```
 
+### One component
+
+Colours, corners, padding and width in a component's `class` win over its own, without `!`:
+
+```svelte
+<IconButton icon={Heart} title="Like" class="text-red-500 hover:bg-white/20" />
+```
+
+A colour also replaces the component's hover colour, so add your own `hover:` as well.
+
 ### Shadows
 
 `Select`, `DatePicker` and `Button` are flat. To give them a shadow, in the whole app or inside one
