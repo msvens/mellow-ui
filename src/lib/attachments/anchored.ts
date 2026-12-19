@@ -8,9 +8,14 @@ const MARGIN = 8;
 /**
  * For a panel that is rendered while it is open. Shows it above everything else on
  * the page, so no scrolling box or dialog cuts it off, and keeps it at its anchor: below it, or
- * above when there is more room there. The panel is at least as wide as the anchor.
+ * above when there is more room there. With
+ * `matchWidth`, the panel is at least as wide as the anchor. When it fits on neither side, it
+ * gets lower and scrolls, or without `shrink` covers the anchor.
  */
-export function anchored(anchor: () => HTMLElement | undefined): Attachment<HTMLElement> {
+export function anchored(
+	anchor: () => HTMLElement | undefined,
+	{ matchWidth = true, shrink = true } = {}
+): Attachment<HTMLElement> {
 	return (node) => {
 		// Without popovers (jsdom), the attribute would only hide it.
 		if ('showPopover' in node) {
@@ -29,15 +34,18 @@ export function anchored(anchor: () => HTMLElement | undefined): Attachment<HTML
 			const above = box.top - GAP - MARGIN;
 			const under = below >= wanted || below >= above;
 
+			const cover = !shrink && wanted > Math.max(below, above);
+			const top = cover ? Math.max(MARGIN, bottom - MARGIN - wanted) : box.bottom + GAP;
+
 			Object.assign(node.style, {
 				position: 'fixed',
 				inset: 'auto',
-				top: under ? `${box.bottom + GAP}px` : 'auto',
+				top: under || cover ? `${top}px` : 'auto',
 				// Held by its bottom edge, so it stays at the anchor when its content shrinks.
-				bottom: under ? 'auto' : `${page.clientHeight - box.top + GAP}px`,
-				minWidth: `${box.width}px`,
+				bottom: under || cover ? 'auto' : `${page.clientHeight - box.top + GAP}px`,
+				minWidth: matchWidth ? `${box.width}px` : '',
 				maxWidth: `${page.clientWidth - 2 * MARGIN}px`,
-				maxHeight: `${Math.max(0, under ? below : above)}px`
+				maxHeight: `${Math.max(0, cover ? bottom - top - MARGIN : under ? below : above)}px`
 			});
 			const rightmost = page.clientWidth - MARGIN - node.offsetWidth;
 			node.style.left = `${Math.max(MARGIN, Math.min(box.left, rightmost))}px`;

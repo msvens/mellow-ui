@@ -43,7 +43,7 @@
 	import { Check, ChevronDown, Icon } from 'svelte-hero-icons';
 	import { anchored } from '../attachments/anchored.js';
 	import { dismiss } from '../attachments/dismiss.js';
-	import { fieldBorder, fieldText } from './field.js';
+	import { dropdownButton, fieldBorder, fieldText } from './field.js';
 	import { findByTyping, findEnabled, groupOptions, searchOptions } from './select.js';
 
 	let {
@@ -263,14 +263,7 @@
 		bind:this={button}
 		onclick={() => (open ? close() : show())}
 		{onkeydown}
-		class={[
-			'flex w-full cursor-pointer items-center gap-2 rounded-lg border bg-surface pr-2 pl-3 text-left shadow-lg transition-colors',
-			'hover:border-fg-muted focus-visible:border-accent focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-accent',
-			'disabled:pointer-events-none disabled:opacity-50',
-			compact ? 'py-1.5' : 'py-2',
-			fieldText,
-			fieldBorder
-		]}
+		class={[dropdownButton, compact ? 'py-1.5' : 'py-2']}
 	>
 		<span class={['min-w-0 flex-1 truncate', text ? 'text-fg' : 'text-fg-muted']}>
 			{text || placeholder}

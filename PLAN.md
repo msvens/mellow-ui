@@ -26,7 +26,8 @@ Package build, example app, docs, CI and release script.
       `preventFieldZoom()` so that iPhones don't zoom in, and chess drops its own script for that.
 - [x] `Select`, one dropdown for chess's two and mphotos's two. chess's always-open list (`vertical`, for
       sidebars) is not part of it.
-- [ ] `Footer`, a date picker and `Dialog`.
+- [x] `DatePicker`, from chess's, with keyboard support, limits and an optional clear button.
+- [ ] `Dialog` and `Footer`.
 - [ ] CI on tags: install the committed package in a tiny app, build it, and check that a class used
       only by a component ends up in the CSS.
 

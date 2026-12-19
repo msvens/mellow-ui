@@ -6,6 +6,8 @@ export { default as Carousel } from './components/Carousel.svelte';
 export type { CarouselLabels, CarouselProps, CarouselVariant } from './components/Carousel.svelte';
 export { default as Checkbox } from './components/Checkbox.svelte';
 export type { CheckboxProps } from './components/Checkbox.svelte';
+export { default as DatePicker } from './components/DatePicker.svelte';
+export type { DatePickerLabels, DatePickerProps } from './components/DatePicker.svelte';
 export { default as IconButton } from './components/IconButton.svelte';
 export type { IconButtonProps, IconButtonSize } from './components/IconButton.svelte';
 export { default as Link } from './components/Link.svelte';

@@ -8,6 +8,7 @@ file in the same PR that adds or changes one.
 | `Button`           | A button, or with `href` a link that looks like one             | `/components/button`         |
 | `Carousel`         | A turning ring of cards, with anything on them                  | `/components/carousel`       |
 | `Checkbox`         | A box to tick                                                   | `/components/checkbox`       |
+| `DatePicker`       | A calendar for choosing a day or a month                        | `/components/date-picker`    |
 | `IconButton`       | A round icon button with a tooltip                              | `/components/icon-button`    |
 | `Link`             | A text link in the theme's colours                              | `/components/link`           |
 | `Navbar`           | The site bar: brand, links, dropdowns, buttons and a phone menu | `/components/navbar`         |

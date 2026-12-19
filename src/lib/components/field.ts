@@ -15,3 +15,12 @@ export const choiceLabel = [
 	'has-disabled:cursor-not-allowed has-disabled:opacity-50',
 	fieldText
 ];
+
+/** The button that opens a list or a calendar. */
+export const dropdownButton = [
+	'flex w-full cursor-pointer items-center gap-2 rounded-lg border bg-surface pr-2 pl-3 text-left shadow-lg transition-colors',
+	'hover:border-fg-muted focus-visible:border-accent focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-accent',
+	'disabled:pointer-events-none disabled:opacity-50',
+	fieldText,
+	fieldBorder
+];

@@ -8,6 +8,11 @@ export const pages = [
 	},
 	{ href: '/components/checkbox', name: 'Checkbox', use: 'A box to tick' },
 	{
+		href: '/components/date-picker',
+		name: 'DatePicker',
+		use: 'A calendar for choosing a day or a month'
+	},
+	{
 		href: '/components/icon-button',
 		name: 'IconButton',
 		use: 'A round icon button with a tooltip'
