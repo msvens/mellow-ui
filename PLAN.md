@@ -30,8 +30,8 @@ Package build, example app, docs, CI and release script.
 - [x] `Dialog`, as in mphotos but with the browser's own `<dialog>`. Apps pass their own buttons.
 - [x] `Footer`, as in chess, mphotos and top-athletes.
 - [x] The example app on GitHub Pages, published on every merge to `main`.
-- [ ] CI on tags: install the committed package in a tiny app, build it, and check that a class used
-      only by a component ends up in the CSS.
+- [x] CI, on pull requests and tags: install the package in a small new app that shows every example
+      in COMPONENTS.md, type check and build it, and check that the components' styles are in the CSS.
 
 ## Step 3: adoption, one PR per app
 

@@ -1,0 +1,152 @@
+/**
+ * Installs the package in a new app, as a real app would, then type checks and builds it. The app
+ * shows every example in COMPONENTS.md. It has no SvelteKit, since the package must not need it.
+ *
+ *   node scripts/check-install.mjs                                    what `dist/` holds now
+ *   node scripts/check-install.mjs github:msvens/mellow-ui#v0.1.0     a release
+ */
+import { execFileSync } from 'node:child_process';
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+
+const root = path.resolve(import.meta.dirname, '..');
+// Outside the repo, so that nothing is found in its node_modules.
+const app = mkdtempSync(path.join(tmpdir(), 'mellow-ui-install-'));
+const run = (cwd, ...args) => execFileSync('pnpm', args, { cwd, stdio: 'inherit' });
+const write = (file, text) => writeFileSync(path.join(app, file), text);
+
+function packed() {
+	run(root, 'pack', '--pack-destination', app);
+	const file = readdirSync(app).find((name) => name.endsWith('.tgz'));
+	return `file:${path.join(app, file)}`;
+}
+
+/** The app's markup: every example as it stands in COMPONENTS.md. */
+function examples() {
+	const text = readFileSync(path.join(root, 'COMPONENTS.md'), 'utf8');
+	const found = [...text.matchAll(/```svelte\n(.*?)```/gs)].map((match) => match[1]);
+	if (found.length === 0) throw new Error('No examples found in COMPONENTS.md');
+	return found.join('\n');
+}
+
+// What the examples leave out.
+const script = `<script lang="ts">
+	import { Cog6Tooth, User } from 'svelte-hero-icons';
+	import {
+		Button, Carousel, Checkbox, createTheme, DatePicker, Dialog, Footer, IconButton, Link, Navbar,
+		PhotoCarousel, PhotoGrid, preventFieldZoom, RadioGroup, Select, Table, TextField, Toggle,
+		Tooltip, type Photo, type SelectOption
+	} from '@msvens/mellow-ui';
+
+	const theme = createTheme({ default: 'dark' });
+	$effect(() => {
+		preventFieldZoom();
+		return theme.init();
+	});
+
+	const page = { url: new URL('http://localhost/today') };
+	const save = () => {};
+	const remove = () => {};
+	const players = [{ id: 1, name: 'Anna', club: 'Norra', rating: 1900 }];
+	const clubs: SelectOption<string>[] = [{ value: 'norra', label: 'Norra' }];
+	const photos: Photo[] = [{ id: '1', href: '#1', src: '/1.jpg', alt: 'One' }];
+	const nameError: string | undefined = undefined;
+	const to = '2026-12-31';
+
+	let name = $state('');
+	let about = $state('');
+	let remember = $state(false);
+	let notify = $state(false);
+	let order = $state('new');
+	let year = $state(2026);
+	let chosenClubs = $state<string[]>([]);
+	let from = $state('');
+	let month = $state('');
+	let open = $state(false);
+	let tip = $state(false);
+	let anchor = $state<HTMLElement>();
+</script>
+`;
+
+try {
+	const spec = process.argv[2] ?? packed();
+	const own = JSON.parse(readFileSync(path.join(root, 'package.json'), 'utf8')).devDependencies;
+	const tools = [
+		'@sveltejs/vite-plugin-svelte',
+		'@tailwindcss/vite',
+		'svelte',
+		'svelte-check',
+		'svelte-hero-icons',
+		'tailwindcss',
+		'typescript',
+		'vite'
+	];
+
+	mkdirSync(path.join(app, 'src'));
+	write(
+		'package.json',
+		JSON.stringify({
+			name: 'install-check',
+			private: true,
+			type: 'module',
+			dependencies: {
+				'@msvens/mellow-ui': spec,
+				...Object.fromEntries(tools.map((tool) => [tool, own[tool]]))
+			}
+		})
+	);
+	write('pnpm-workspace.yaml', readFileSync(path.join(root, 'pnpm-workspace.yaml')));
+	write(
+		'vite.config.js',
+		`import { svelte } from '@sveltejs/vite-plugin-svelte';
+import tailwindcss from '@tailwindcss/vite';
+export default { plugins: [tailwindcss(), svelte()] };
+`
+	);
+	write(
+		'tsconfig.json',
+		JSON.stringify({
+			compilerOptions: {
+				strict: true,
+				module: 'esnext',
+				moduleResolution: 'bundler',
+				target: 'esnext',
+				verbatimModuleSyntax: true,
+				noEmit: true,
+				// As in SvelteKit's template. svelte-hero-icons has an error in its types.
+				skipLibCheck: true,
+				types: ['svelte', 'vite/client']
+			},
+			include: ['src']
+		})
+	);
+	write('index.html', '<div id="app"></div><script type="module" src="/src/main.ts"></script>');
+	write(
+		'src/main.ts',
+		`import { mount } from 'svelte';
+import './app.css';
+import App from './App.svelte';
+mount(App, { target: document.getElementById('app')! });
+`
+	);
+	write('src/app.css', "@import 'tailwindcss';\n@import '@msvens/mellow-ui/theme.css';\n");
+	write('src/App.svelte', script + examples());
+
+	run(app, 'install', '--no-frozen-lockfile');
+	run(app, 'exec', 'svelte-check', '--tsconfig', './tsconfig.json', '--fail-on-warnings');
+	run(app, 'exec', 'vite', 'build', '--logLevel', 'warn');
+
+	// The classes are only in the package, so they are missing if Tailwind didn't scan it.
+	const assets = path.join(app, 'dist/assets');
+	const css = readdirSync(assets)
+		.filter((name) => name.endsWith('.css'))
+		.map((name) => readFileSync(path.join(assets, name), 'utf8'))
+		.join('');
+	for (const part of ['--ui-surface:', '.bg-surface', '.text-field-phone', '.rounded-full']) {
+		if (!css.includes(part)) throw new Error(`"${part}" is missing from the app's CSS`);
+	}
+	console.log(`\nInstalled ${spec}: type checks, builds and has its styles.`);
+} finally {
+	rmSync(app, { recursive: true, force: true });
+}
