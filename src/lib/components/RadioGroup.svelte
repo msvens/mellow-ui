@@ -22,7 +22,7 @@
 </script>
 
 <script lang="ts" generics="T extends string | number">
-	import { choiceLabel, fieldBorder, focusOutline } from './field.js';
+	import { choiceLabel, focusOutline } from './field.js';
 
 	const uid = $props.id();
 
@@ -53,7 +53,7 @@
 	<div class={['flex gap-2', direction === 'column' ? 'flex-col' : 'flex-wrap gap-x-5']}>
 		{#each options as option (option.value)}
 			<label class={[choiceLabel, 'text-fg']}>
-				<!-- A thick border leaves the dot in the middle. -->
+				<!-- The dot is the input's own `::before`. -->
 				<input
 					type="radio"
 					{name}
@@ -62,9 +62,8 @@
 					disabled={disabled || option.disabled}
 					bind:group={value}
 					class={[
-						'size-4 shrink-0 cursor-[inherit] appearance-none rounded-full border bg-transparent',
-						'checked:border-5 checked:border-accent checked:bg-on-accent',
-						fieldBorder,
+						'grid size-5 shrink-0 cursor-[inherit] appearance-none place-content-center rounded-full border-2 border-fg-muted transition-colors checked:border-accent',
+						'before:size-2.5 before:rounded-full before:bg-accent before:opacity-0 checked:before:opacity-100',
 						focusOutline
 					]}
 				/>
