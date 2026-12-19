@@ -12,5 +12,10 @@ export const pages = [
 		name: 'Navbar',
 		use: 'The site bar: brand, links, buttons and a phone menu'
 	},
+	{
+		href: '/components/table',
+		name: 'Table',
+		use: 'Rows and columns, with sorting, paging and clickable rows'
+	},
 	{ href: '/components/tooltip', name: 'Tooltip', use: 'The bubble on its own' }
 ];

@@ -16,6 +16,10 @@ Package build, example app, docs, CI and release script.
       the left of the theme and language buttons.
 - [x] Example app: a page per component with variants, live settings and a code snippet, plus a
       switcher for light/dark and for the palette.
+- [x] `Table`, from chess's and top-athletes's. Row height is set in CSS and no longer follows the row
+      count, loading and errors are left to the app, and phones get 12px text unless the table asks
+      for `phoneDensity="micro"`, which both apps need to keep today's look.
+- [ ] `PhotoGrid` and `PhotoCarousel`, from mphotos's. Both take the same `Photo` type.
 - [ ] CI on tags: install the committed package in a tiny app, build it, and check that a class used
       only by a component ends up in the CSS.
 
@@ -31,5 +35,5 @@ before creating a UI component". Once it is merged, add the app to a "Used by" l
 
 ## Later
 
-`Toggle`, `TextField`, `Dialog`, `Table` and `clickOutside`. mphotos's `PhotoGrid` stays there until
+`Toggle`, `TextField`, `Dialog` and `clickOutside`. mphotos's `PhotoGrid` stays there until
 another app needs it.
