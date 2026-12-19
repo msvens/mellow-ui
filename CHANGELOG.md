@@ -13,3 +13,7 @@
 - `Table`: sorting, paging, pinned columns and clickable rows.
 - `PhotoGrid` and `PhotoCarousel`, which take the same photos, and `Carousel` for other content.
 - `TextField`, `Checkbox`, `Toggle` and `RadioGroup`, and `preventFieldZoom` for iPhones.
+- `Select`: a dropdown with groups, optional search and multiple choice.
+- `DatePicker`: a day or a month, with limits and in any language.
+- `Dialog`: a window on top of the page, with buttons, a form and a say in closing.
+- `Footer`: a row of links.

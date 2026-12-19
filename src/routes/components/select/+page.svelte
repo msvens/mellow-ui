@@ -1,0 +1,140 @@
+<script lang="ts">
+	import { Button, Checkbox, Select, TextField, type SelectOption } from '#lib';
+	import Code from '../../Code.svelte';
+	import { tag } from '../../snippet.js';
+	import { players } from '../table/players.js';
+
+	const districts: SelectOption<string>[] = [
+		{ value: 'all', label: 'All districts' },
+		{ value: 'norra', label: 'Norra', group: 'North' },
+		{ value: 'ovre', label: 'Övre', group: 'North' },
+		{ value: 'stockholm', label: 'Stockholm', group: 'Middle', subtitle: 'Most clubs' },
+		{ value: 'uppland', label: 'Uppland', group: 'Middle' },
+		{ value: 'orebro', label: 'Örebro', group: 'Middle', disabled: true },
+		{ value: 'skane', label: 'Skåne', group: 'South' },
+		{ value: 'smaland', label: 'Småland', group: 'South' }
+	];
+
+	// Long enough for a search to be useful.
+	const clubs: SelectOption<number>[] = Array.from({ length: 1000 }, (_, i) => ({
+		value: i,
+		label: `${players[i % players.length].name.split(' ')[1]} Chess Club ${i + 1}`,
+		subtitle: players[(i * 5) % players.length].club
+	}));
+
+	const years = Array.from({ length: 30 }, (_, i) => ({ value: 2026 - i, label: `${2026 - i}` }));
+
+	let district = $state('all');
+	let club = $state<number>();
+	let picked = $state(['norra', 'skane']);
+	let year = $state(2026);
+
+	let compact = $state(false);
+	let disabled = $state(false);
+
+	let code = $derived(
+		tag('Select', {
+			label: 'District',
+			options: '{districts}',
+			'bind:value': true,
+			compact,
+			disabled
+		})
+	);
+
+	const optionsCode = `const districts = [
+	{ value: 'all', label: 'All districts' },
+	{ value: 'norra', label: 'Norra', group: 'North' },
+	{ value: 'stockholm', label: 'Stockholm', group: 'Middle', subtitle: 'Most clubs' },
+	{ value: 'orebro', label: 'Örebro', group: 'Middle', disabled: true }
+];`;
+</script>
+
+<svelte:head><title>Select · mellow-ui</title></svelte:head>
+
+<h1 class="text-2xl font-light tracking-wide">Select</h1>
+<p class="mt-4 text-fg-muted">
+	A dropdown. From the keyboard: arrows, Home, End and Enter, or type the first letters of an
+	option.
+</p>
+
+<h2 class="mt-10 text-lg font-medium">Try it</h2>
+<div class="mt-4 flex flex-wrap gap-4">
+	<Checkbox label="compact" bind:checked={compact} />
+	<Checkbox label="disabled" bind:checked={disabled} />
+</div>
+<div class="mt-4 rounded border border-line p-6">
+	<Select
+		label="District"
+		options={districts}
+		bind:value={district}
+		{compact}
+		{disabled}
+		class="max-w-xs"
+	/>
+	<p class="mt-4 text-sm text-fg-muted">value: <code>{district}</code></p>
+</div>
+<Code {code} />
+<p class="mt-4 text-fg-muted">
+	Options can have a heading, a second line, or be disabled. Headings and second lines are optional.
+</p>
+<Code code={optionsCode} />
+
+<h2 class="mt-10 text-lg font-medium">With search</h2>
+<p class="mt-4 text-fg-muted">
+	For long lists. This one has 1,000 clubs. It searches the second line too.
+</p>
+<div class="mt-4 rounded border border-line p-6">
+	<Select
+		label="Club"
+		options={clubs}
+		bind:value={club}
+		search
+		placeholder="Choose a club"
+		class="max-w-xs"
+	/>
+</div>
+<Code
+	code={tag('Select', {
+		label: 'Club',
+		options: '{clubs}',
+		'bind:value': true,
+		search: true,
+		placeholder: 'Choose a club'
+	})}
+/>
+
+<h2 class="mt-10 text-lg font-medium">Several at once</h2>
+<p class="mt-4 text-fg-muted">
+	With <code>multiple</code> the value is an array, and the list stays open. It also works with
+	<code>search</code>.
+</p>
+<div class="mt-4 rounded border border-line p-6">
+	<Select
+		label="Districts"
+		options={districts.slice(1)}
+		bind:value={picked}
+		multiple
+		placeholder="None"
+		class="max-w-xs"
+	/>
+	<p class="mt-4 text-sm text-fg-muted">value: <code>{JSON.stringify(picked)}</code></p>
+</div>
+<Code
+	code={tag('Select', {
+		label: 'Districts',
+		options: '{districts}',
+		'bind:value': true,
+		multiple: true
+	})}
+/>
+
+<h2 class="mt-10 text-lg font-medium">Beside other fields</h2>
+<form
+	class="mt-4 flex flex-wrap items-end gap-3 rounded border border-line p-6"
+	onsubmit={(event) => event.preventDefault()}
+>
+	<TextField label="Name" name="name" class="max-w-40" autocomplete="off" />
+	<Select label="Year" name="year" options={years} bind:value={year} class="max-w-24" />
+	<Button type="submit" color="primary" compact class="h-9.5">Search</Button>
+</form>

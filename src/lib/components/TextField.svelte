@@ -89,7 +89,8 @@
 	]);
 </script>
 
-<div class={['w-full', cls]}>
+<!-- `:where` gives way to any width in `class`. -->
+<div class={['[:where(&)]:w-full', cls]}>
 	{#if label}
 		<label for={fieldId} class="mb-1 block text-xs text-fg-muted">{label}</label>
 	{/if}

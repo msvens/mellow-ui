@@ -8,6 +8,13 @@ export const pages = [
 	},
 	{ href: '/components/checkbox', name: 'Checkbox', use: 'A box to tick' },
 	{
+		href: '/components/date-picker',
+		name: 'DatePicker',
+		use: 'A calendar for choosing a day or a month'
+	},
+	{ href: '/components/dialog', name: 'Dialog', use: 'A window on top of the page' },
+	{ href: '/components/footer', name: 'Footer', use: 'A row of links for the bottom of the page' },
+	{
 		href: '/components/icon-button',
 		name: 'IconButton',
 		use: 'A round icon button with a tooltip'
@@ -29,6 +36,7 @@ export const pages = [
 		use: 'Thumbnails in a grid, loaded as you scroll'
 	},
 	{ href: '/components/radio-group', name: 'RadioGroup', use: 'One choice out of a few' },
+	{ href: '/components/select', name: 'Select', use: 'A dropdown, with search or several choices' },
 	{
 		href: '/components/table',
 		name: 'Table',
