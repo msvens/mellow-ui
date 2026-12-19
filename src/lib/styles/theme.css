@@ -25,6 +25,7 @@
 	--color-accent: var(--ui-accent);
 	--color-on-accent: var(--ui-on-accent);
 	--color-link: var(--ui-link);
+	--text-field-phone: var(--ui-field-text-phone);
 }
 
 /* Not in a cascade layer on purpose: an app that overrides only the light value must keep the
@@ -43,6 +44,10 @@
 	/* Same in both modes, so an app that overrides them here changes both. */
 	--ui-accent: var(--color-blue-600);
 	--ui-on-accent: var(--color-white);
+
+	/* Text in form fields below `md`. iPhones zoom into a field under 16px, so call
+	   preventFieldZoom() with it. */
+	--ui-field-text-phone: var(--text-xs);
 }
 
 :root.dark {

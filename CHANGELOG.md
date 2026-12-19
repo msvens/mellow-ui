@@ -12,3 +12,4 @@
 - `Navbar`: brand, links, dropdowns, buttons and a phone menu.
 - `Table`: sorting, paging, pinned columns and clickable rows.
 - `PhotoGrid` and `PhotoCarousel`, which take the same photos, and `Carousel` for other content.
+- `TextField`, `Checkbox`, `Toggle` and `RadioGroup`, and `preventFieldZoom` for iPhones.

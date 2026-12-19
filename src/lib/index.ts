@@ -4,6 +4,8 @@ export { default as Button } from './components/Button.svelte';
 export type { ButtonColor, ButtonProps, ButtonVariant } from './components/Button.svelte';
 export { default as Carousel } from './components/Carousel.svelte';
 export type { CarouselLabels, CarouselProps, CarouselVariant } from './components/Carousel.svelte';
+export { default as Checkbox } from './components/Checkbox.svelte';
+export type { CheckboxProps } from './components/Checkbox.svelte';
 export { default as IconButton } from './components/IconButton.svelte';
 export type { IconButtonProps, IconButtonSize } from './components/IconButton.svelte';
 export { default as Link } from './components/Link.svelte';
@@ -16,6 +18,8 @@ export type { PhotoCarouselProps } from './components/PhotoCarousel.svelte';
 export { default as PhotoGrid } from './components/PhotoGrid.svelte';
 export type { PhotoGridProps } from './components/PhotoGrid.svelte';
 export type { Photo } from './components/photo.js';
+export { default as RadioGroup } from './components/RadioGroup.svelte';
+export type { RadioGroupProps, RadioOption } from './components/RadioGroup.svelte';
 export { default as Table } from './components/Table.svelte';
 export type { TableProps } from './components/Table.svelte';
 export type {
@@ -27,7 +31,12 @@ export type {
 	TablePhoneLayout,
 	TableSort
 } from './components/table.js';
+export { default as TextField } from './components/TextField.svelte';
+export type { TextFieldProps } from './components/TextField.svelte';
+export { default as Toggle } from './components/Toggle.svelte';
+export type { ToggleProps } from './components/Toggle.svelte';
 export { default as Tooltip } from './components/Tooltip.svelte';
 export type { TooltipPlacement, TooltipProps } from './components/Tooltip.svelte';
+export { preventFieldZoom } from './preventFieldZoom.js';
 export { createTheme } from './stores/theme.svelte.js';
 export type { Theme, ThemeOptions, ThemeStore } from './stores/theme.svelte.js';

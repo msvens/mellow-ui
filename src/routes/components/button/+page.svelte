@@ -1,6 +1,5 @@
 <script lang="ts">
-	import { Button, type ButtonColor, type ButtonVariant } from '#lib';
-	import Check from '../../Check.svelte';
+	import { Checkbox, Button, type ButtonColor, type ButtonVariant } from '#lib';
 	import Code from '../../Code.svelte';
 	import Select from '../../Select.svelte';
 	import { tag } from '../../snippet.js';
@@ -25,9 +24,9 @@
 <div class="mt-4 flex flex-wrap gap-4">
 	<Select label="variant" options={variants} bind:value={variant} />
 	<Select label="color" options={colors} bind:value={color} />
-	<Check label="compact" bind:checked={compact} />
-	<Check label="fullWidth" bind:checked={fullWidth} />
-	<Check label="disabled" bind:checked={disabled} />
+	<Checkbox label="compact" bind:checked={compact} />
+	<Checkbox label="fullWidth" bind:checked={fullWidth} />
+	<Checkbox label="disabled" bind:checked={disabled} />
 </div>
 <div class="mt-4 rounded border border-line p-6">
 	<Button {variant} {color} {compact} {fullWidth} {disabled}>Save</Button>

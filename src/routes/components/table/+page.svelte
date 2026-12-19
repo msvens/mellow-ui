@@ -1,6 +1,12 @@
 <script lang="ts">
-	import { Link, Table, type TableColumn, type TableDensity, type TablePhoneDensity } from '#lib';
-	import Check from '../../Check.svelte';
+	import {
+		Checkbox,
+		Link,
+		Table,
+		type TableColumn,
+		type TableDensity,
+		type TablePhoneDensity
+	} from '#lib';
 	import Code from '../../Code.svelte';
 	import Select from '../../Select.svelte';
 	import { players, type Player } from './players.js';
@@ -98,9 +104,9 @@
 <div class="mt-4 flex flex-wrap gap-4">
 	<Select label="density" options={densities} bind:value={density} />
 	<Select label="phoneDensity" options={phoneDensities} bind:value={phoneDensity} />
-	<Check label="striped" bind:checked={striped} />
-	<Check label="paging" bind:checked={paging} />
-	<Check label="no rows" bind:checked={empty} />
+	<Checkbox label="striped" bind:checked={striped} />
+	<Checkbox label="paging" bind:checked={paging} />
+	<Checkbox label="no rows" bind:checked={empty} />
 </div>
 <Table
 	data={empty ? [] : players}

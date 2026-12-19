@@ -1,8 +1,7 @@
 <script lang="ts">
 	import { Heart } from 'svelte-hero-icons';
 	import { SvelteSet } from 'svelte/reactivity';
-	import { IconButton, PhotoGrid, type Photo } from '#lib';
-	import Check from '../../Check.svelte';
+	import { Checkbox, IconButton, PhotoGrid, type Photo } from '#lib';
 	import Code from '../../Code.svelte';
 	import Opened from '../../Opened.svelte';
 	import Range from '../../Range.svelte';
@@ -72,9 +71,9 @@
 	<Range label="phoneColumns" bind:value={phoneColumns} min={1} max={4} />
 	<Range label="gap" bind:value={gap} min={0} max={24} />
 	<Select label="aspectRatio" options={ratios} bind:value={aspectRatio} />
-	<Check label="dim videos" bind:checked={dim} />
-	<Check label="buttons" bind:checked={buttons} />
-	<Check label="no photos" bind:checked={empty} />
+	<Checkbox label="dim videos" bind:checked={dim} />
+	<Checkbox label="buttons" bind:checked={buttons} />
+	<Checkbox label="no photos" bind:checked={empty} />
 </div>
 <Opened {photos} />
 <PhotoGrid

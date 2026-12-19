@@ -3,7 +3,7 @@
 	import { onMount, type Snippet } from 'svelte';
 	import { Moon, Sun } from 'svelte-hero-icons';
 	import { page } from '$app/state';
-	import { IconButton, Navbar } from '#lib';
+	import { IconButton, Navbar, preventFieldZoom } from '#lib';
 	import { theme } from './example-theme.js';
 
 	let { children }: { children: Snippet } = $props();
@@ -19,6 +19,7 @@
 	let bare = $derived(page.url.pathname === '/components/navbar/demo');
 
 	onMount(() => {
+		preventFieldZoom();
 		if (!bare) return theme.init();
 	});
 
