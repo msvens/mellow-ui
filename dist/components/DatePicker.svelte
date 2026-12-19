@@ -220,8 +220,8 @@
 	];
 </script>
 
-<!-- `:where` gives way to any width in `class`. -->
-<div class={['[:where(&)]:w-full', cls]} {@attach dismiss(close)}>
+<!-- `soft` gives way to any width in `class`. -->
+<div class={['soft:w-full', cls]} {@attach dismiss(close)}>
 	{#if label}
 		<label for={buttonId} id="{uid}-label" class="mb-1 block text-xs text-fg-muted">{label}</label>
 	{/if}

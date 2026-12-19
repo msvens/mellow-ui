@@ -16,39 +16,44 @@ interface OwnProps<T> {
     /** For the whole field, label included. It fills its container unless this says otherwise. */
     class?: string;
 }
-/** Other attributes go to the button. Without a `label`, give an `aria-label`. */
-export type SelectProps<T> = OwnProps<T> & Omit<HTMLButtonAttributes, keyof OwnProps<T> | 'value' | 'onchange' | 'children' | 'type'> & ({
+/**
+ * Other attributes go to the button. Without a `label`, give an `aria-label`. `M` follows from
+ * `multiple`, as `H` does from `href` in `ButtonProps`.
+ */
+export type SelectProps<T, M extends boolean = boolean> = OwnProps<T> & Omit<HTMLButtonAttributes, keyof OwnProps<T> | 'value' | 'onchange' | 'children' | 'type'> & {
+    /** Lets the visitor pick several. `value` is then an array. */
+    multiple?: M;
+} & (M extends true ? {
+    multiple: true;
+    value?: T[];
+    onchange?: (value: T[]) => void;
+} : {
     multiple?: false;
     value?: T;
     /** Called when the visitor chooses something, with the new value. */
     onchange?: (value: T) => void;
-} | {
-    /** Lets the visitor pick several. `value` is then an array. */
-    multiple: true;
-    value?: T[];
-    onchange?: (value: T[]) => void;
 });
-declare function $$render<T extends string | number>(): {
-    props: SelectProps<T>;
+declare function $$render<T extends string | number, M extends boolean = false>(): {
+    props: SelectProps<T, M>;
     exports: {};
     bindings: "value";
     slots: {};
     events: {};
 };
-declare class __sveltets_Render<T extends string | number> {
-    props(): ReturnType<typeof $$render<T>>['props'];
-    events(): ReturnType<typeof $$render<T>>['events'];
-    slots(): ReturnType<typeof $$render<T>>['slots'];
+declare class __sveltets_Render<T extends string | number, M extends boolean = false> {
+    props(): ReturnType<typeof $$render<T, M>>['props'];
+    events(): ReturnType<typeof $$render<T, M>>['events'];
+    slots(): ReturnType<typeof $$render<T, M>>['slots'];
     bindings(): "value";
     exports(): {};
 }
 interface $$IsomorphicComponent {
-    new <T extends string | number>(options: import('svelte').ComponentConstructorOptions<ReturnType<__sveltets_Render<T>['props']>>): import('svelte').SvelteComponent<ReturnType<__sveltets_Render<T>['props']>, ReturnType<__sveltets_Render<T>['events']>, ReturnType<__sveltets_Render<T>['slots']>> & {
-        $$bindings?: ReturnType<__sveltets_Render<T>['bindings']>;
-    } & ReturnType<__sveltets_Render<T>['exports']>;
-    <T extends string | number>(internal: unknown, props: ReturnType<__sveltets_Render<T>['props']> & {}): ReturnType<__sveltets_Render<T>['exports']>;
-    z_$$bindings?: ReturnType<__sveltets_Render<any>['bindings']>;
+    new <T extends string | number, M extends boolean = false>(options: import('svelte').ComponentConstructorOptions<ReturnType<__sveltets_Render<T, M>['props']>>): import('svelte').SvelteComponent<ReturnType<__sveltets_Render<T, M>['props']>, ReturnType<__sveltets_Render<T, M>['events']>, ReturnType<__sveltets_Render<T, M>['slots']>> & {
+        $$bindings?: ReturnType<__sveltets_Render<T, M>['bindings']>;
+    } & ReturnType<__sveltets_Render<T, M>['exports']>;
+    <T extends string | number, M extends boolean = false>(internal: unknown, props: ReturnType<__sveltets_Render<T, M>['props']> & {}): ReturnType<__sveltets_Render<T, M>['exports']>;
+    z_$$bindings?: ReturnType<__sveltets_Render<any, any>['bindings']>;
 }
 declare const Select: $$IsomorphicComponent;
-type Select<T extends string | number> = InstanceType<typeof Select<T>>;
+type Select<T extends string | number, M extends boolean = false> = InstanceType<typeof Select<T, M>>;
 export default Select;

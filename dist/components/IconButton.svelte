@@ -1,6 +1,7 @@
 <script module lang="ts">
 	import type { Snippet } from 'svelte';
 	import type { HTMLAnchorAttributes, HTMLButtonAttributes } from 'svelte/elements';
+	import type { EitherAttributes } from './attributes.js';
 	import type { IconSource } from 'svelte-hero-icons';
 	import type { TooltipPlacement } from './Tooltip.svelte';
 
@@ -26,15 +27,20 @@
 
 	type Taken = keyof OwnProps | 'style' | 'onmouseenter' | 'onmouseleave' | 'onfocus' | 'onblur';
 
-	/** With `href` it is a link that looks like a button. Other attributes go to the element. */
-	export type IconButtonProps = OwnProps &
-		(
-			| (Omit<HTMLButtonAttributes, Taken> & { href?: undefined })
-			| (Omit<HTMLAnchorAttributes, Taken> & { href: string })
-		);
+	/**
+	 * With `href` it is a link that looks like a button. Other attributes go to the element. `H`
+	 * follows from `href`, as in `ButtonProps`.
+	 */
+	export type IconButtonProps<H extends string | undefined = string | undefined> = OwnProps & {
+		href?: H;
+	} & ([H] extends [undefined]
+			? Omit<HTMLButtonAttributes, Taken> & { href?: undefined }
+			: string extends H
+				? EitherAttributes<HTMLButtonAttributes, HTMLAnchorAttributes, Taken | 'href'>
+				: Omit<HTMLAnchorAttributes, Taken | 'href'>);
 </script>
 
-<script lang="ts">
+<script lang="ts" generics="H extends string | undefined = undefined">
 	/**
 	 * The tooltip is ours rather than a native `title`, which never shows for keyboard users.
 	 */
@@ -55,13 +61,17 @@
 		onclick,
 		href,
 		...rest
-	}: IconButtonProps = $props();
+	}: IconButtonProps<H> = $props();
 
 	const sizeClasses: Record<IconButtonSize, { button: string; icon: string }> = {
-		small: { button: 'h-8 w-8', icon: 'h-5 w-5' },
-		medium: { button: 'h-10 w-10', icon: 'h-6 w-6' },
-		large: { button: 'h-12 w-12', icon: 'h-8 w-8' }
+		small: { button: 'soft:size-8', icon: 'h-5 w-5' },
+		medium: { button: 'soft:size-10', icon: 'h-6 w-6' },
+		large: { button: 'soft:size-12', icon: 'h-8 w-8' }
 	};
+
+	// A plain `rest as …` is too complex for TypeScript.
+	const loose = (props: object): unknown => props;
+	let attributes = $derived(loose(rest));
 
 	let element = $state<HTMLElement>();
 	let open = $state(false);
@@ -82,7 +92,7 @@
 
 	let shared = $derived({
 		'aria-label': title,
-		...rest,
+		...(attributes as object),
 		onclick: (event: MouseEvent) => {
 			hide();
 			onclick?.(event);
@@ -92,12 +102,12 @@
 		onfocus: show,
 		onblur: hide,
 		class: [
-			'inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full transition',
+			'inline-flex shrink-0 cursor-pointer items-center justify-center soft:rounded-full transition',
 			'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
 			'not-disabled:active:scale-90 disabled:cursor-not-allowed disabled:opacity-50',
 			background
 				? 'not-disabled:hover:brightness-150'
-				: 'text-fg-muted not-disabled:hover:bg-surface-hover aria-[current]:text-fg',
+				: 'soft:text-fg-muted not-disabled:hover:soft:bg-surface-hover aria-[current]:soft:text-fg',
 			sizeClasses[size].button,
 			cls
 		]

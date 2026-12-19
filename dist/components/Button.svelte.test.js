@@ -30,6 +30,6 @@ describe('Button', () => {
     });
     it('applies the variant, the colour and extra classes', () => {
         render(Button, { children, variant: 'outlined', color: 'error', class: 'mt-4' });
-        expect(screen.getByRole('button')).toHaveClass('border', 'border-red-500', 'mt-4');
+        expect(screen.getByRole('button')).toHaveClass('border', 'soft:border-red-500', 'mt-4');
     });
 });
