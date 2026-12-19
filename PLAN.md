@@ -33,6 +33,10 @@ Package build, example app, docs, CI and release script.
 - [x] CI, on pull requests and tags: install the package in a small new app that shows every example
       in COMPONENTS.md, type check and build it, and check that the components' styles are in the CSS.
 
+After v0.1.0:
+
+- [x] `Toaster`, from mphotos's. cv has a simpler copy in its admin pages.
+
 ## Step 3: adoption, one PR per app
 
 - [ ] top-athletes

@@ -61,6 +61,7 @@ export const pages = [
 		name: 'TextField',
 		use: 'Text, numbers, search and longer texts'
 	},
+	{ href: resolve('/components/toaster'), name: 'Toaster', use: 'Short messages in the corner' },
 	{ href: resolve('/components/toggle'), name: 'Toggle', use: 'An on/off switch' },
 	{ href: resolve('/components/tooltip'), name: 'Tooltip', use: 'The bubble on its own' }
 ];
