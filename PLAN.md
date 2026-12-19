@@ -19,7 +19,9 @@ Package build, example app, docs, CI and release script.
 - [x] `Table`, from chess's and top-athletes's. Row height is set in CSS and no longer follows the row
       count, loading and errors are left to the app, and phones get 12px text unless the table asks
       for `phoneDensity="micro"`, which both apps need to keep today's look.
-- [ ] `PhotoGrid` and `PhotoCarousel`, from mphotos's. Both take the same `Photo` type.
+- [x] `PhotoGrid` and `PhotoCarousel`, from mphotos's. Both take the same `Photo` type. The ring itself
+      is `Carousel`, which takes any content. The app now remembers the carousel's position, with
+      `bind:current`.
 - [ ] CI on tags: install the committed package in a tiny app, build it, and check that a class used
       only by a component ends up in the CSS.
 
@@ -35,5 +37,4 @@ before creating a UI component". Once it is merged, add the app to a "Used by" l
 
 ## Later
 
-`Toggle`, `TextField`, `Dialog` and `clickOutside`. mphotos's `PhotoGrid` stays there until
-another app needs it.
+`Toggle`, `TextField`, `Dialog` and `clickOutside`.
