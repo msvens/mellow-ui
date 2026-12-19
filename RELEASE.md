@@ -22,7 +22,7 @@ From a clean `main` in sync with origin:
 pnpm release X.Y.Z
 ```
 
-It runs `pnpm check`, sets the version, renames `## Unreleased`, commits with `dist/`, and tags. It
+It runs `pnpm check`, sets the version (also in README's install command), renames `## Unreleased`, commits with `dist/`, and tags. It
 does not push: review with `git show`, then run the push command it prints.
 
 Until 1.0, a breaking change bumps the minor version.
