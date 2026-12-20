@@ -5,7 +5,9 @@
 	import { pages } from '../pages.js';
 
 	const variants = ['full', 'flip'] as const;
+	const ratios = ['1', '4 / 5', '3 / 2'] as const;
 	let variant = $state<CarouselVariant>('full');
+	let aspectRatio = $state<(typeof ratios)[number]>('1');
 
 	let code = $derived(`<Carousel
 	items={pages}
@@ -13,6 +15,7 @@
 	href={(page) => page.href}
 	empty="No components"
 	variant="${variant}"
+	aspectRatio="${aspectRatio}"
 	cardSize={200}
 >
 	{#snippet card(page)}
@@ -28,13 +31,14 @@
 
 <h1 class="text-2xl font-light tracking-wide">Carousel</h1>
 <p class="mt-4 text-fg-muted">
-	The ring from <code>PhotoCarousel</code>, with anything on the cards. They are square and all the
-	same size, so it suits covers and short texts.
+	The ring from <code>PhotoCarousel</code>, with anything on the cards. They are all the same size,
+	so it suits covers and short texts.
 </p>
 
 <h2 class="mt-10 text-lg font-medium">Try it</h2>
 <div class="mt-4 flex flex-wrap gap-4">
 	<Select label="variant" options={variants} bind:value={variant} />
+	<Select label="aspectRatio" options={ratios} bind:value={aspectRatio} />
 </div>
 <Carousel
 	items={pages}
@@ -43,6 +47,7 @@
 	empty="No components"
 	labels={{ name: 'Components', start: 'Start rotation', pause: 'Pause rotation' }}
 	{variant}
+	{aspectRatio}
 	cardSize={200}
 	class="mt-4"
 >

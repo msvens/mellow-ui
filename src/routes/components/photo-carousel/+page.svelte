@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Button, PhotoCarousel, type CarouselVariant } from '#lib';
+	import { Button, Checkbox, PhotoCarousel, type CarouselVariant } from '#lib';
 	import Code from '../../Code.svelte';
 	import Opened from '../../Opened.svelte';
 	import Range from '../../Range.svelte';
@@ -7,21 +7,25 @@
 	import { photos } from '../../photos/photos.js';
 
 	const variants = ['flip', 'full'] as const;
+	const ratios = ['1', '4 / 5', '3 / 2'] as const;
 
 	let variant = $state<CarouselVariant>('flip');
+	let aspectRatio = $state<(typeof ratios)[number]>('1');
 	let cardSize = $state(220);
+	let limit = $state(false);
 	let maxCards = $state(20);
+	let count = $state(40);
 	let speed = $state(0.4);
 	let current = $state<string>();
 
-	const shown = photos.slice(0, 40);
+	let shown = $derived(photos.slice(0, count));
 
 	let code = $derived(`<PhotoCarousel
 	{photos}
 	empty="No photos"
 	variant="${variant}"
-	cardSize={${cardSize}}
-	maxCards={${maxCards}}
+	aspectRatio="${aspectRatio}"
+	cardSize={${cardSize}}${limit ? `\n	maxCards={${maxCards}}` : ''}
 	speed={${speed}}
 	bind:current
 />`);
@@ -38,8 +42,11 @@
 <h2 class="mt-10 text-lg font-medium">Try it</h2>
 <div class="mt-4 flex flex-wrap gap-4">
 	<Select label="variant" options={variants} bind:value={variant} />
+	<Select label="aspectRatio" options={ratios} bind:value={aspectRatio} />
 	<Range label="cardSize" bind:value={cardSize} min={80} max={320} step={10} />
-	<Range label="maxCards" bind:value={maxCards} min={3} max={30} />
+	<Range label="photos" bind:value={count} min={1} max={40} />
+	<Checkbox label="limit cards" bind:checked={limit} />
+	{#if limit}<Range label="maxCards" bind:value={maxCards} min={3} max={30} />{/if}
 	<Range label="speed" bind:value={speed} min={0} max={2} step={0.1} />
 </div>
 <Opened photos={shown} />
@@ -47,8 +54,9 @@
 	photos={shown}
 	empty="No photos"
 	{variant}
+	{aspectRatio}
 	{cardSize}
-	{maxCards}
+	maxCards={limit ? maxCards : undefined}
 	{speed}
 	bind:current
 	class="mt-4"
@@ -58,6 +66,10 @@
 	<Button variant="outlined" onclick={() => (current = 'photo-1')}>Go to photo 1</Button>
 </div>
 <Code {code} />
+<p class="mt-4 text-fg-muted">
+	<code>cardSize</code> is the height. With narrow cards, <code>full</code> fits more of them in and stays
+	as wide. Give it photos in the same shape, or they are cropped.
+</p>
 <p class="mt-4 text-fg-muted">
 	Keep <code>current</code> in the app to return to the same photo later. On phones the cards are
 	smaller, which <code>phoneCardSize</code> changes.
