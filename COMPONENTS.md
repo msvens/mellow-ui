@@ -152,10 +152,11 @@ With `onclose` the app decides whether it closes. With `onsubmit` it is a form.
 ## PhotoGrid, PhotoCarousel and Carousel
 
 A photo has `id`, `href`, `src` and `alt`, and optionally `srcLarge` and `duration`.
+`aspectRatio` sets the shape of the tiles or cards, as `4 / 5` or `0.8`. They are square by default.
 
 ```svelte
 <PhotoGrid {photos} columns={4} phoneColumns={3} empty="No photos" />
-<PhotoCarousel {photos} variant="full" empty="No photos" />
+<PhotoCarousel {photos} variant="full" aspectRatio="4 / 5" empty="No photos" />
 
 <Carousel items={players} getKey={(p) => p.id} empty="No players">
 	{#snippet card(player)}<p class="p-4">{player.name}</p>{/snippet}

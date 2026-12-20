@@ -1,5 +1,13 @@
 import { describe, it, expect } from 'vitest';
-import { approach, ringRadius, slotItem, stepAngle, wrapIndex } from './ring.js';
+import {
+	approach,
+	fittingCards,
+	parseRatio,
+	ringRadius,
+	slotItem,
+	stepAngle,
+	wrapIndex
+} from './ring.js';
 
 describe('ring', () => {
 	it('spaces the cards evenly', () => {
@@ -15,6 +23,35 @@ describe('ring', () => {
 	it('has no radius for one or two cards, which have no neighbours at an angle', () => {
 		expect(ringRadius(100, 10, 1)).toBe(0);
 		expect(ringRadius(100, 10, 2)).toBe(0);
+	});
+
+	it.each([
+		[260, 260, 14, 14],
+		[190, 190, 10, 10],
+		[208, 260, 14, 17],
+		[152, 190, 10, 12],
+		[390, 260, 14, 10]
+	])('fits cards of %i × %i where %i square ones were: %i', (width, height, cards, expected) => {
+		expect(fittingCards(width, height, 16, cards)).toBe(expected);
+	});
+
+	it('keeps the ring about as wide when the cards get narrower', () => {
+		const square = ringRadius(260, 16, 14);
+		const portrait = ringRadius(208, 16, fittingCards(208, 260, 16, 14));
+		expect(Math.abs(portrait / square - 1)).toBeLessThan(0.03);
+	});
+
+	it.each([
+		[0.8, 0.8],
+		['4 / 5', 0.8],
+		['4/5', 0.8],
+		['1.5', 1.5],
+		['auto', 1],
+		['4 / 0', 1],
+		['', 1],
+		[-1, 1]
+	])('reads the ratio %j as %d', (ratio, expected) => {
+		expect(parseRatio(ratio)).toBe(expected);
 	});
 
 	it.each([0, 7, -13, 1000])('fills the ring with consecutive items around %i', (front) => {

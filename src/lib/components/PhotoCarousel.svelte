@@ -22,7 +22,7 @@
 		...rest
 	}: PhotoCarouselProps = $props();
 
-	/** Card size from which a thumbnail looks soft. In `flip`, cards are never seen straight on. */
+	/** Card width from which a thumbnail looks soft. In `flip`, cards are never seen straight on. */
 	const LARGE = 200;
 </script>
 
@@ -35,9 +35,9 @@
 	bind:current
 	{...rest}
 >
-	{#snippet card(photo, size)}
+	{#snippet card(photo, width)}
 		<img
-			src={variant === 'full' && size > LARGE ? (photo.srcLarge ?? photo.src) : photo.src}
+			src={variant === 'full' && width > LARGE ? (photo.srcLarge ?? photo.src) : photo.src}
 			alt={photo.alt}
 			draggable="false"
 			decoding="async"

@@ -18,19 +18,24 @@
 		items: T[];
 		getKey: (item: T) => K;
 		/**
-		 * What is on a card, given the item and the card's side in pixels. It is drawn on both sides
+		 * What is on a card, given the item and the card's width and height in pixels. It is drawn on both sides
 		 * of the card, so use `href` rather than links or buttons in here.
 		 */
-		card: Snippet<[T, number]>;
+		card: Snippet<[T, width: number, height: number]>;
 		/** Makes the whole card a link. */
 		href?: (item: T) => string;
 		/** Shown instead of the carousel when there are no items. */
 		empty: string | Snippet;
 		variant?: CarouselVariant;
-		/** Side of the square cards in pixels. */
+		/** Width by height of the cards, such as `4 / 5` or `0.8`. Square when left out. */
+		aspectRatio?: number | string;
+		/** Height of the cards in pixels. */
 		cardSize?: number;
 		phoneCardSize?: number;
-		/** The most cards in the ring at once. A longer list passes through them. */
+		/**
+		 * The most cards in the ring at once. A longer list passes through them. When left out, `full`
+		 * fits more cards in if they are narrow, so that the ring stays as wide.
+		 */
 		maxCards?: number;
 		/** Cards passing the front per second when left alone. 0 stands still. */
 		speed?: number;
@@ -47,14 +52,22 @@
 	import { Pause, Play } from 'svelte-hero-icons';
 	import { spin } from '../attachments/spin.js';
 	import IconButton from './IconButton.svelte';
-	import { approach, ringRadius, slotItem, stepAngle, wrapIndex } from './ring.js';
+	import {
+		approach,
+		fittingCards,
+		parseRatio,
+		ringRadius,
+		slotItem,
+		stepAngle,
+		wrapIndex
+	} from './ring.js';
 
 	// The look of each variant, tuned by eye.
 	const LOOK = {
 		flip: { size: 260, phoneSize: 120, cards: 24, phoneCards: 24, speed: 0.4 },
 		full: { size: 260, phoneSize: 190, cards: 14, phoneCards: 10, speed: 0.25 }
 	};
-	/** `flip`: ring radius, as a multiple of the card size. */
+	/** `flip`: ring radius, as a multiple of the card height. */
 	const FLIP_RADIUS = 1.2;
 	/** `full`: pixels between cards. */
 	const FULL_GAP = 16;
@@ -80,6 +93,7 @@
 		href,
 		empty,
 		variant = 'flip',
+		aspectRatio = 1,
 		cardSize = LOOK[variant].size,
 		phoneCardSize = Math.min(cardSize, LOOK[variant].phoneSize),
 		maxCards,
@@ -94,13 +108,18 @@
 	const phone = new MediaQuery('(max-width: 767.98px), (max-height: 499.98px)');
 
 	let flip = $derived(variant === 'flip');
-	let size = $derived(phone.current ? phoneCardSize : cardSize);
-	let most = $derived(maxCards ?? LOOK[variant][phone.current ? 'phoneCards' : 'cards']);
+	let cardHeight = $derived(phone.current ? phoneCardSize : cardSize);
+	let cardWidth = $derived(cardHeight * parseRatio(aspectRatio));
+	let most = $derived.by(() => {
+		if (maxCards !== undefined) return maxCards;
+		const cards = LOOK[variant][phone.current ? 'phoneCards' : 'cards'];
+		return flip ? cards : fittingCards(cardWidth, cardHeight, FULL_GAP, cards);
+	});
 	// No duplicates: a short list gets fewer cards.
 	let slots = $derived(Math.max(1, Math.min(most, items.length)));
-	let radius = $derived(flip ? size * FLIP_RADIUS : ringRadius(size, FULL_GAP, slots));
+	let radius = $derived(flip ? cardHeight * FLIP_RADIUS : ringRadius(cardWidth, FULL_GAP, slots));
 	/** Viewing distance in pixels: smaller exaggerates the depth. */
-	let perspective = $derived(flip ? size * 11 : 1100);
+	let perspective = $derived(flip ? cardHeight * 11 : 1100);
 
 	// `full` pushes the ring back by its radius, so the front card is at its real size, and lifts
 	// it so that leaning doesn't move that card off centre. `flip` has its clearest cards at the
@@ -110,9 +129,10 @@
 	let height = $derived.by(() => {
 		// How far a card reaches from the middle, at a point `z` in front of the ring's centre.
 		const reach = (z: number) =>
-			((Math.abs(z * LEAN - offset.y) + size / 2) * perspective) / (perspective - z - offset.z);
-		const edge = flip ? radius + size / 2 : radius;
-		return 2 * Math.max(reach(edge), reach(-edge)) + size * 0.15;
+			((Math.abs(z * LEAN - offset.y) + cardHeight / 2) * perspective) /
+			(perspective - z - offset.z);
+		const edge = flip ? radius + cardWidth / 2 : radius;
+		return 2 * Math.max(reach(edge), reach(-edge)) + cardHeight * 0.15;
 	});
 
 	/** Items between the front and the card that takes keyboard focus. */
@@ -256,7 +276,7 @@
 	}
 
 	/** Cards per pixel of drag, so that the cards follow the finger. */
-	const perPixel = () => (flip ? slots / (2 * Math.PI * radius) : 1 / (size + FULL_GAP));
+	const perPixel = () => (flip ? slots / (2 * Math.PI * radius) : 1 / (cardWidth + FULL_GAP));
 
 	const drag = spin({
 		onStart: () => {
@@ -301,9 +321,12 @@
 			const el = event.target as HTMLElement;
 			keyboardFocus = el.dataset.slot !== undefined && el.matches(':focus-visible');
 		};
-		const focusout = (event: FocusEvent) => {
-			const next = event.relatedTarget as HTMLElement | null;
-			if (next?.dataset?.slot === undefined) keyboardFocus = false;
+		const focusout = () => {
+			// Not at once: it also fires while Svelte removes a focused card, when state can't change.
+			queueMicrotask(() => {
+				const focused = document.activeElement as HTMLElement | null;
+				if (focused?.dataset.slot === undefined || !node.contains(focused)) keyboardFocus = false;
+			});
 		};
 		node.addEventListener('keydown', keydown);
 		node.addEventListener('focusin', focusin);
@@ -353,16 +376,16 @@
 							data-slot={slot}
 							tabindex={index === front + focusOffset ? 0 : -1}
 							class="absolute block rounded-xl transform-3d focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-accent"
-							style:width="{size}px"
-							style:height="{size}px"
-							style:left="{-size / 2}px"
-							style:top="{-size / 2}px"
+							style:width="{cardWidth}px"
+							style:height="{cardHeight}px"
+							style:left="{-cardWidth / 2}px"
+							style:top="{-cardHeight / 2}px"
 							style:transform="rotateY({slot * stepAngle(slots)}deg) translateZ({radius}px){flip
 								? ' rotateY(90deg)'
 								: ''}"
 						>
 							<div class="absolute inset-0 overflow-hidden rounded-xl backface-hidden">
-								{@render card(item, size)}
+								{@render card(item, cardWidth, cardHeight)}
 							</div>
 							<!-- Turning the second side round keeps it unmirrored. In `full` it is only seen
 							     across the ring, and is dimmed to stay in the background. -->
@@ -373,7 +396,7 @@
 									!flip && 'brightness-50'
 								]}
 							>
-								{@render card(item, size)}
+								{@render card(item, cardWidth, cardHeight)}
 							</div>
 						</svelte:element>
 					{/each}

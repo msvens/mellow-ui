@@ -1,5 +1,19 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- `aspectRatio` on `Carousel` and `PhotoCarousel`, for cards that aren't square. `cardSize` is then the
+  height, and `full` fits more narrow cards into a ring of the same width. The `card` snippet also
+  gets the height.
+- `PhotoGrid` takes its `aspectRatio` as a number too.
+
+### Fixed
+
+- `Carousel` no longer throws an error and stops when the card with keyboard focus disappears, as when
+  a phone is turned.
+
 ## 0.2.1
 
 ### Fixed
