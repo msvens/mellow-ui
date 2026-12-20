@@ -14,19 +14,24 @@ export interface CarouselProps<T, K extends string | number> {
     items: T[];
     getKey: (item: T) => K;
     /**
-     * What is on a card, given the item and the card's side in pixels. It is drawn on both sides
+     * What is on a card, given the item and the card's width and height in pixels. It is drawn on both sides
      * of the card, so use `href` rather than links or buttons in here.
      */
-    card: Snippet<[T, number]>;
+    card: Snippet<[T, width: number, height: number]>;
     /** Makes the whole card a link. */
     href?: (item: T) => string;
     /** Shown instead of the carousel when there are no items. */
     empty: string | Snippet;
     variant?: CarouselVariant;
-    /** Side of the square cards in pixels. */
+    /** Width by height of the cards, such as `4 / 5` or `0.8`. Square when left out. */
+    aspectRatio?: number | string;
+    /** Height of the cards in pixels. */
     cardSize?: number;
     phoneCardSize?: number;
-    /** The most cards in the ring at once. A longer list passes through them. */
+    /**
+     * The most cards in the ring at once. A longer list passes through them. When left out, `full`
+     * fits more cards in if they are narrow, so that the ring stays as wide.
+     */
     maxCards?: number;
     /** Cards passing the front per second when left alone. 0 stands still. */
     speed?: number;

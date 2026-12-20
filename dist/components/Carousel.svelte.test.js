@@ -131,6 +131,23 @@ describe('Carousel', () => {
         show({ cardSize: 100 }, { phone: true });
         expect(width()).toBe('100px');
     });
+    it('fits more cards in when they are narrow, at the same height', () => {
+        const size = () => [cards()[0].style.width, cards()[0].style.height, cards().length];
+        const desktop = show({ variant: 'full', aspectRatio: '4 / 5' });
+        expect(size()).toEqual(['208px', '260px', 17]);
+        desktop.unmount();
+        const phone = show({ variant: 'full', aspectRatio: 0.8 }, { phone: true });
+        expect(size()).toEqual(['152px', '190px', 12]);
+        phone.unmount();
+        const limited = show({ variant: 'full', aspectRatio: 0.8, maxCards: 8 });
+        expect(cards()).toHaveLength(8);
+        limited.unmount();
+        const short = show({ variant: 'full', aspectRatio: 0.8, items: makeItems(5) });
+        expect(cards()).toHaveLength(5);
+        short.unmount();
+        show({ aspectRatio: 0.8 });
+        expect(size()).toEqual(['208px', '260px', 24]);
+    });
     it('stands cards on edge in flip, and faces them outward in full', () => {
         const flip = show();
         expect(cards()[0].style.transform).toContain('rotateY(90deg)');

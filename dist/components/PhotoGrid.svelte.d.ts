@@ -9,8 +9,8 @@ export interface PhotoGridProps<T extends Photo> {
     phoneColumns?: number;
     /** Pixels between photos. */
     gap?: number;
-    /** CSS aspect ratio of the tiles, e.g. `3 / 2`. Photos are cropped to fit. */
-    aspectRatio?: string;
+    /** Width by height of the tiles, such as `3 / 2` or `1.5`. Photos are cropped to fit. */
+    aspectRatio?: number | string;
     isDimmed?: (photo: T) => boolean;
     /** A bar along the bottom of each photo, outside its link. Put buttons in here. */
     overlay?: Snippet<[photo: T, index: number]>;

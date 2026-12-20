@@ -10,11 +10,25 @@
 export function stepAngle(slots) {
     return 360 / slots;
 }
-/** Ring radius in pixels at which cards of `size` sit edge to edge, `gap` pixels apart. */
-export function ringRadius(size, gap, slots) {
+/** Ring radius in pixels at which cards `width` pixels wide sit edge to edge, `gap` pixels apart. */
+export function ringRadius(width, gap, slots) {
     if (slots <= 2)
         return 0;
-    return (size + gap) / (2 * Math.tan(Math.PI / slots));
+    return (width + gap) / (2 * Math.tan(Math.PI / slots));
+}
+/**
+ * How many cards of `width` fill a ring as wide as one of `cards` square cards of `height`. Narrow
+ * cards leave room for more, so the ring keeps its size and only the cards change shape.
+ */
+export function fittingCards(width, height, gap, cards) {
+    const radius = ringRadius(height, gap, cards);
+    return Math.max(3, Math.round(Math.PI / Math.atan((width + gap) / (2 * radius))));
+}
+/** Width divided by height, from a number or CSS text such as `4 / 5`. Square if it is neither. */
+export function parseRatio(ratio) {
+    const [width, height = 1] = String(ratio).split('/').map(Number);
+    const value = width / height;
+    return value > 0 && Number.isFinite(value) ? value : 1;
 }
 /**
  * The item a slot shows while `front` faces the viewer: the one nearest to `front` among those
