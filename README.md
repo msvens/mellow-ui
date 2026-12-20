@@ -7,6 +7,10 @@ Svelte 5 + Tailwind 4 UI components for the msvens apps.
 **Releases:** see [CHANGELOG.md](CHANGELOG.md). Until 1.0, a new minor version can break things. What's
 next is in [PLAN.md](PLAN.md).
 
+## Used by
+
+- [mphotos-svelte](https://github.com/msvens/mphotos-svelte), a photo site
+
 ## What belongs here
 
 - A component moves in when a **second app** needs it, or when we decide it is worth sharing. Until

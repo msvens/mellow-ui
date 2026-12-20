@@ -40,7 +40,7 @@ After v0.1.0:
 ## Step 3: adoption, one PR per app
 
 - [ ] top-athletes
-- [ ] mphotos-svelte
+- [x] mphotos-svelte
 - [ ] chess
 - [ ] cv, where it fits. Not `Navbar`: its bar is see-through, narrower and mostly external links.
 
