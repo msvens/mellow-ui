@@ -165,7 +165,8 @@ A photo has `id`, `href`, `src` and `alt`, and optionally `srcLarge` and `durati
 
 ## Navbar
 
-An item with its own `items` is a dropdown. Every item can have an `icon`.
+An item with its own `items` is a dropdown. Every item can have an `icon`. On the right:
+`leadingActions`, then `endItems`, then `actions`.
 
 ```svelte
 <Navbar

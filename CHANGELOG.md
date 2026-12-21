@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- `Navbar`: `leadingActions`, buttons before `endItems`. Chess uses it to keep "More" at the far
+  right.
+
 ## 0.3.0
 
 ### Added

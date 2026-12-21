@@ -12,8 +12,8 @@ Package build, example app, docs, CI and release script.
 - [x] `createTheme` with a configurable default: dark (chess), light (cv), follow the OS (mphotos,
       top-athletes). Each app's pre-paint script in `app.html` must use the same default.
 - [x] `Button`, `IconButton`, `Link`, `Tooltip`.
-- [x] `Navbar`. Always sticky, so chess and top-athletes drop their spacers. In chess, "More" moves to
-      the left of the theme and language buttons.
+- [x] `Navbar`. Always sticky, so chess and top-athletes drop their spacers. Chess keeps "More" to the
+      right of the theme and language buttons, with `leadingActions`.
 - [x] Example app: a page per component with variants, live settings and a code snippet, plus a
       switcher for light/dark and for the palette.
 - [x] `Table`, from chess's and top-athletes's. Row height is set in CSS and no longer follows the row

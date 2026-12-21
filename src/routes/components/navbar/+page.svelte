@@ -10,12 +10,13 @@
 
 	let display = $state<NavDisplay>('text');
 	let dense = $state(false);
+	let leading = $state(false);
 	let width = $state<keyof typeof widths>('desktop');
 
 	let available = $state(0);
 	let scale = $derived(Math.min(1, available / widths[width]));
 	let src = $derived(
-		`${resolve('/components/navbar/demo')}?display=${display}${dense ? '&dense' : ''}`
+		`${resolve('/components/navbar/demo')}?display=${display}${dense ? '&dense' : ''}${leading ? '&leading' : ''}`
 	);
 
 	let code = $derived(`<Navbar
@@ -35,7 +36,7 @@
 	display="${display}"${dense ? '\n	dense' : ''}
 >
 	{#snippet brand()}my app{/snippet}
-	{#snippet actions()}<IconButton icon={User} title="Account" />{/snippet}
+	{#snippet ${leading ? 'leadingActions' : 'actions'}()}<IconButton icon={User} title="Account" />{/snippet}
 </Navbar>`);
 
 	/** Keep the demo in this page's theme and palette. */
@@ -69,6 +70,7 @@
 	<Select label="width" options={['desktop', 'phone']} bind:value={width} />
 	<Select label="display" options={displays} bind:value={display} />
 	<Checkbox label="dense" bind:checked={dense} />
+	<Checkbox label="leadingActions" bind:checked={leading} />
 </div>
 <div
 	bind:clientWidth={available}
