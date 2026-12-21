@@ -18,6 +18,7 @@
 
 	let display = $state<NavDisplay>('text');
 	let dense = $state(false);
+	let leading = $state(false);
 	// The hash stands in for the path, so the links work without leaving the demo.
 	let currentPath = $state('#today');
 
@@ -26,6 +27,7 @@
 		const settings = new URLSearchParams(location.search);
 		display = (settings.get('display') as NavDisplay | null) ?? 'text';
 		dense = settings.has('dense');
+		leading = settings.has('leading');
 	});
 </script>
 
@@ -39,6 +41,8 @@
 
 <Navbar href="#today" {currentPath} {items} {endItems} {display} {dense}>
 	{#snippet brand()}<span class="text-sm font-medium">my app</span>{/snippet}
-	{#snippet actions()}<IconButton icon={User} title="Account" />{/snippet}
+	{#snippet leadingActions()}{#if leading}{@render account()}{/if}{/snippet}
+	{#snippet actions()}{#if !leading}{@render account()}{/if}{/snippet}
 </Navbar>
+{#snippet account()}<IconButton icon={User} title="Account" />{/snippet}
 <div class="h-[150vh] p-6 text-fg-muted">Scroll: the bar stays at the top.</div>

@@ -65,9 +65,21 @@ describe('Navbar', () => {
 		expect(screen.queryByRole('button', { name: 'Menu' })).toBeNull();
 	});
 
+	it('puts leadingActions before the end items and actions after them', () => {
+		render(Navbar, { ...props, leadingActions: text('theme'), actions: text('account') });
+		const [theme, more, account] = [
+			screen.getByText('theme'),
+			groupButton(),
+			screen.getByText('account')
+		];
+		expect(theme.compareDocumentPosition(more) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+		expect(more.compareDocumentPosition(account) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+	});
+
 	it('renders the actions once', () => {
-		render(Navbar, { ...props, actions: text('theme button') });
+		render(Navbar, { ...props, actions: text('theme button'), leadingActions: text('language') });
 		expect(screen.getAllByText('theme button')).toHaveLength(1);
+		expect(screen.getAllByText('language')).toHaveLength(1);
 	});
 
 	it('names icon links, and has no button inside a link', () => {
