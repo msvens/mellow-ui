@@ -12,10 +12,12 @@
 		currentPath: string;
 		/** In the middle of the bar. */
 		items?: NavItem[];
-		/** On the right, before `actions`. */
+		/** On the right, between `leadingActions` and `actions`. */
 		endItems?: NavItem[];
 		/** Buttons at the far right, on phones too. */
 		actions?: Snippet;
+		/** Buttons before `endItems`, on phones too: there they sit just before `actions`. */
+		leadingActions?: Snippet;
 		/** How links look in the bar. An item without an icon always shows its label. */
 		display?: NavDisplay;
 		/** A lower bar. */
@@ -43,6 +45,7 @@
 		items = [],
 		endItems = [],
 		actions,
+		leadingActions,
 		display = 'text',
 		dense = false,
 		menuLabel = 'Menu'
@@ -85,14 +88,16 @@
 		</div>
 
 		<div class="flex items-center justify-end gap-1">
-			<div class="hidden items-center gap-1 md:flex">
-				{#each endItems as item (itemKey(item))}{@render barItem(item)}{/each}
-			</div>
+			<!-- Phones only, so first: there the buttons follow the pinned links. -->
 			{#if pinned.length > 0}
 				<div class="flex items-center gap-1 md:hidden">
 					{#each pinned as item (item.href)}{@render barItem(item)}{/each}
 				</div>
 			{/if}
+			{@render leadingActions?.()}
+			<div class="hidden items-center gap-1 md:flex">
+				{#each endItems as item (itemKey(item))}{@render barItem(item)}{/each}
+			</div>
 			{@render actions?.()}
 			{#if menuItems.length > 0}
 				<NavbarMenu items={menuItems} {currentPath} label={menuLabel} {dense} />

@@ -10,10 +10,12 @@ export interface NavbarProps {
     currentPath: string;
     /** In the middle of the bar. */
     items?: NavItem[];
-    /** On the right, before `actions`. */
+    /** On the right, between `leadingActions` and `actions`. */
     endItems?: NavItem[];
     /** Buttons at the far right, on phones too. */
     actions?: Snippet;
+    /** Buttons before `endItems`, on phones too: there they sit just before `actions`. */
+    leadingActions?: Snippet;
     /** How links look in the bar. An item without an icon always shows its label. */
     display?: NavDisplay;
     /** A lower bar. */
