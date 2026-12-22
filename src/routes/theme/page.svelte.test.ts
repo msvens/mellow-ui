@@ -5,5 +5,5 @@ import Page from './+page.svelte';
 it('lists the theme colours', () => {
 	render(Page);
 	expect(screen.getByRole('heading', { name: 'Theme' })).toBeInTheDocument();
-	expect(screen.getAllByRole('listitem')).toHaveLength(8);
+	expect(screen.getAllByRole('listitem')).toHaveLength(14);
 });

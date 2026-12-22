@@ -110,6 +110,9 @@ onMount(preventFieldZoom); // once, in the root layout`;
 	<TextField label="Notes" rows={4} bind:value={notes} hint="{notes.length} characters" />
 </div>
 <Code code={tag('TextField', { label: 'Notes', rows: '{4}', 'bind:value': true })} />
+<p class="mt-4 text-sm text-fg-muted">
+	It can be made taller by dragging its corner. <code>resize="none"</code> turns that off.
+</p>
 
 <h2 class="mt-10 text-lg font-medium">All the form fields together</h2>
 <form

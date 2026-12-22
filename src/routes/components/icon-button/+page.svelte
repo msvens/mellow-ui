@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import { ArrowRight, Heart, PencilSquare, Trash } from 'svelte-hero-icons';
+	import { ArrowPath, ArrowRight, PencilSquare, Trash } from 'svelte-hero-icons';
 	import { Checkbox, IconButton, type IconButtonSize } from '#lib';
 	import Code from '../../Code.svelte';
 	import Select from '../../Select.svelte';
@@ -10,8 +10,11 @@
 
 	let size = $state<IconButtonSize>('medium');
 	let disabled = $state(false);
+	let busy = $state(false);
 
-	let code = $derived(tag('IconButton', { icon: '{Heart}', title: 'Like', size, disabled }));
+	let code = $derived(
+		tag('IconButton', { icon: '{ArrowPath}', title: 'Refresh', size, disabled, busy })
+	);
 </script>
 
 <svelte:head><title>IconButton · mellow-ui</title></svelte:head>
@@ -26,9 +29,10 @@
 <div class="mt-4 flex flex-wrap gap-4">
 	<Select label="size" options={sizes} bind:value={size} />
 	<Checkbox label="disabled" bind:checked={disabled} />
+	<Checkbox label="busy" bind:checked={busy} />
 </div>
 <div class="mt-4 rounded border border-line p-6">
-	<IconButton icon={Heart} title="Like" {size} {disabled} />
+	<IconButton icon={ArrowPath} title="Refresh" {size} {disabled} {busy} />
 </div>
 <Code {code} />
 

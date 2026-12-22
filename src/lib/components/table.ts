@@ -26,7 +26,10 @@ export interface TableColumn<T> {
 
 	align?: TableAlign;
 	noWrap?: boolean;
+	/** Hides the column below `md`. The same as `hideBelow: 'md'`. */
 	hideOnPhone?: boolean;
+	/** Hides the column on screens narrower than this breakpoint. */
+	hideBelow?: 'sm' | 'md';
 	/** Keeps the column in view while the table scrolls sideways. */
 	sticky?: 'left' | 'right';
 	/** CSS width, e.g. `28%`. */

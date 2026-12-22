@@ -20,6 +20,8 @@
 		/** Milliseconds of hover or focus before the tooltip shows. */
 		delay?: number;
 		size?: IconButtonSize;
+		/** Turns the icon while something runs, e.g. a refresh, and tells screen readers it is busy. */
+		busy?: boolean;
 		/** Any CSS colour, for a button on top of an image. The icon then inherits its colour. */
 		background?: string;
 		class?: string;
@@ -55,6 +57,7 @@
 		tooltipPlacement = 'bottom',
 		delay = 1000,
 		size = 'medium',
+		busy = false,
 		background,
 		class: cls = '',
 		disabled = false,
@@ -92,6 +95,7 @@
 
 	let shared = $derived({
 		'aria-label': title,
+		'aria-busy': busy || undefined,
 		...(attributes as object),
 		onclick: (event: MouseEvent) => {
 			hide();
@@ -114,11 +118,19 @@
 	});
 </script>
 
-{#snippet content()}
+{#snippet glyph()}
 	{#if icon}
 		<Icon src={icon} class={sizeClasses[size].icon} aria-hidden="true" />
 	{:else}
 		{@render children?.()}
+	{/if}
+{/snippet}
+
+{#snippet content()}
+	{#if busy}
+		<span class="flex motion-safe:animate-spin">{@render glyph()}</span>
+	{:else}
+		{@render glyph()}
 	{/if}
 {/snippet}
 
