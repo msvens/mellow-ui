@@ -130,7 +130,9 @@
 
 <h2 class="mt-10 text-lg font-medium">Wide tables</h2>
 <p class="mt-4 text-fg-muted">
-	A table that doesn't fit scrolls on its own. Columns with <code>sticky</code> stay in view.
+	A table that doesn't fit scrolls on its own. Columns with <code>sticky</code> stay in view, and
+	columns with <code>hideBelow: 'sm'</code> or <code>'md'</code> are left out on narrow screens.
+	<code>getRowKey</code> also gets the row's place in <code>data</code>, for rows without an id.
 </p>
 <Table
 	data={players.slice(0, 8)}

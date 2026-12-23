@@ -24,8 +24,8 @@
 		success: { icon: CheckCircle, colors: 'bg-accent text-on-accent' },
 		info: { icon: InformationCircle, colors: 'bg-accent text-on-accent' },
 		// As on `Button`.
-		warning: { icon: ExclamationTriangle, colors: 'bg-amber-400 text-black' },
-		error: { icon: ExclamationCircle, colors: 'bg-red-600 text-white' }
+		warning: { icon: ExclamationTriangle, colors: 'bg-warning text-on-warning' },
+		error: { icon: ExclamationCircle, colors: 'bg-danger text-on-danger' }
 	};
 	let look = $derived(looks[item.severity]);
 

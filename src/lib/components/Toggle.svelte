@@ -5,6 +5,8 @@
 	export interface ToggleProps extends Omit<HTMLInputAttributes, 'type' | 'class' | 'checked'> {
 		checked?: boolean;
 		label?: string;
+		/** Where the label goes: after the switch, or before it. */
+		labelPosition?: 'end' | 'start';
 		class?: string;
 	}
 </script>
@@ -13,10 +15,17 @@
 	/** An on/off switch, for a setting that takes effect at once. */
 	import { choiceLabel, focusOutline } from './field.js';
 
-	let { checked = $bindable(false), label, class: cls = '', ...rest }: ToggleProps = $props();
+	let {
+		checked = $bindable(false),
+		label,
+		labelPosition = 'end',
+		class: cls = '',
+		...rest
+	}: ToggleProps = $props();
 </script>
 
 <label class={[choiceLabel, 'transition-colors soft:text-fg-muted has-checked:soft:text-fg', cls]}>
+	{#if labelPosition === 'start'}{label}{/if}
 	<!-- The knob is the input's own `::before`. -->
 	<input
 		{...rest}
@@ -31,5 +40,5 @@
 			focusOutline
 		]}
 	/>
-	{label}
+	{#if labelPosition === 'end'}{label}{/if}
 </label>

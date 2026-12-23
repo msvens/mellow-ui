@@ -5,13 +5,17 @@
 	import Select from '../../Select.svelte';
 	import { tag } from '../../snippet.js';
 
-	const colors = ['link', 'fg', 'muted'] as const;
+	const colors = ['link', 'fg', 'muted', 'inherit'] as const;
 	const underlines = ['hover', 'always', 'never'] as const;
 
 	let color = $state<LinkColor>('link');
 	let underline = $state<LinkUnderline>('hover');
+	let more = $state(false);
 
 	let code = $derived(tag('Link', { href: '/theme', color, underline }, 'the theme'));
+	const buttonCode = `<Link onclick={() => (more = !more)} aria-expanded={more}>
+	{more ? 'Show less' : 'Show more'}
+</Link>`;
 </script>
 
 <svelte:head><title>Link · mellow-ui</title></svelte:head>
@@ -38,3 +42,22 @@
 		<Link href={resolve('/components/link')} {color}>{color}</Link>
 	{/each}
 </div>
+<p class="mt-4 text-sm text-fg-muted">
+	<code>inherit</code> takes the colour of the text around it, as in
+	<span class="text-fg-muted">
+		a <Link href={resolve('/components/link')} color="inherit">muted</Link> line
+	</span>.
+</p>
+
+<h2 class="mt-10 text-lg font-medium">Without href</h2>
+<p class="mt-4 text-fg-muted">
+	With <code>onclick</code> and no <code>href</code> it is a button that looks like a link, for an action
+	in running text that doesn't go anywhere.
+</p>
+<p class="mt-4 rounded border border-line p-6">
+	Two rounds are hidden.
+	<Link onclick={() => (more = !more)} aria-expanded={more}>
+		{more ? 'Show less' : 'Show more'}
+	</Link>
+</p>
+<Code code={buttonCode} />

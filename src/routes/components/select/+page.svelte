@@ -146,3 +146,17 @@
 	<Select label="Year" name="year" options={years} bind:value={year} class="max-w-24" />
 	<Button type="submit" color="primary">Search</Button>
 </form>
+<ul class="mt-4 list-disc space-y-2 pl-5 text-sm text-fg-muted">
+	<li>
+		It fills its container. <code>class="w-auto"</code> makes it as wide as its content, e.g. in a row
+		of filters.
+	</li>
+	<li>
+		<code>value</code> may be <code>null</code> for nothing chosen. Without a <code>label</code> or
+		<code>aria-label</code>, the placeholder names the list.
+	</li>
+	<li>
+		An option's <code>title</code> shows on hover, e.g. the whole of a long name. Any
+		<code>labels</code> left out keep their English default.
+	</li>
+</ul>

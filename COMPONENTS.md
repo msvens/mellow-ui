@@ -45,23 +45,28 @@ The usual way to use each one. Everything is imported from `@msvens/mellow-ui`.
 
 ## IconButton
 
-Icons come from `svelte-hero-icons`. `title` is the tooltip and the accessible name.
+Icons come from `svelte-hero-icons`. `title` is the tooltip and the accessible name. `busy` turns
+the icon, e.g. while a refresh runs.
 
 ```svelte
 <IconButton icon={Cog6Tooth} title="Settings" onclick={save} />
+<IconButton icon={ArrowPath} title="Refresh" busy={refreshing} onclick={refresh} />
 ```
 
 ## Link
 
-`color`: `link`, `fg` or `muted`. `underline`: `always`, `hover` or `never`.
+`color`: `link`, `fg`, `muted` or `inherit` (the colour of the text around it). `underline`:
+`always`, `hover` or `never`. Without `href` it is a button that looks like a link.
 
 ```svelte
 <Link href="/about" color="muted">About</Link>
+<Link onclick={() => (more = !more)} aria-expanded={more}>Show more</Link>
 ```
 
 ## TextField
 
-Takes the attributes of `<input>`, such as `type` and `required`. With `rows` it has several lines.
+Takes the attributes of `<input>`, such as `type` and `required`. With `rows` it has several lines;
+`resize="none"` keeps their height fixed.
 
 ```svelte
 <TextField label="Name" bind:value={name} hint="As on your passport" error={nameError} />
@@ -74,6 +79,7 @@ Takes the attributes of `<input>`, such as `type` and `required`. With `rows` it
 ```svelte
 <Checkbox label="Remember me" bind:checked={remember} />
 <Toggle label="Notifications" bind:checked={notify} />
+<Toggle label="Live" labelPosition="start" bind:checked={live} />
 <RadioGroup
 	label="Order"
 	options={[
@@ -86,7 +92,10 @@ Takes the attributes of `<input>`, such as `type` and `required`. With `rows` it
 
 ## Select
 
-With `multiple`, the value is an array.
+With `multiple`, the value is an array. `null` means nothing is chosen. It fills its container;
+`class="w-auto"` makes it as wide as its content. Without a `label` or `aria-label`, the placeholder
+names the list. An option's `title` shows on hover. Any `labels` left out keep their English
+default, here and in DatePicker.
 
 ```svelte
 <Select
@@ -128,6 +137,8 @@ With `onclose` the app decides whether it closes. With `onsubmit` it is a form.
 ## Table
 
 `cell` takes a snippet, for links and the like. A column with `sortValue` can be sorted.
+`hideBelow: 'sm' | 'md'` hides a column on narrow screens (`hideOnPhone` is `md`). `getRowKey` also
+gets the row's place in `data`.
 
 ```svelte
 <Table
@@ -166,7 +177,7 @@ A photo has `id`, `href`, `src` and `alt`, and optionally `srcLarge` and `durati
 ## Navbar
 
 An item with its own `items` is a dropdown. Every item can have an `icon`. On the right:
-`leadingActions`, then `endItems`, then `actions`.
+`leadingActions`, then `endItems`, then `actions`. `aria-label` names the bar; `class` goes on it.
 
 ```svelte
 <Navbar

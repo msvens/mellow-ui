@@ -13,7 +13,13 @@
 		{ name: 'line', swatch: 'bg-line', use: 'Borders' },
 		{ name: 'accent', swatch: 'bg-accent', use: 'Primary buttons, focus' },
 		{ name: 'on-accent', swatch: 'bg-on-accent', use: 'Text on accent' },
-		{ name: 'link', swatch: 'bg-link', use: 'Links' }
+		{ name: 'link', swatch: 'bg-link', use: 'Links' },
+		{ name: 'danger', swatch: 'bg-danger', use: 'Errors and deleting' },
+		{ name: 'danger-text', swatch: 'bg-danger-text', use: 'Error text' },
+		{ name: 'warning', swatch: 'bg-warning', use: 'Warnings' },
+		{ name: 'warning-text', swatch: 'bg-warning-text', use: 'Warning text' },
+		{ name: 'success', swatch: 'bg-success', use: 'Success' },
+		{ name: 'success-text', swatch: 'bg-success-text', use: 'Success text' }
 	];
 
 	const css = `@import 'tailwindcss';

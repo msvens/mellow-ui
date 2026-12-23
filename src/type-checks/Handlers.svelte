@@ -8,11 +8,13 @@
 		Button,
 		DatePicker,
 		IconButton,
+		Link,
 		RadioGroup,
 		Select,
 		TextField,
 		type ButtonProps,
 		type IconButtonProps,
+		type LinkProps,
 		type SelectProps,
 		type TextFieldProps
 	} from '#lib';
@@ -34,6 +36,7 @@
 	const options = [{ value: 'a', label: 'A' }];
 	const years = [{ value: 2026, label: '2026' }];
 	let one = $state('a');
+	let none = $state<string | null>(null);
 	let several = $state<string[]>([]);
 
 	const text = (value: string) => value;
@@ -46,6 +49,8 @@
 	export const link: ButtonProps<'/'> = { children, href: '/', disabled: true };
 	// @ts-expect-error Only a link has a target.
 	export const plain: ButtonProps<undefined> = { children, target: '_blank' };
+	// @ts-expect-error A link without an href is a button, which has no target.
+	export const action: LinkProps<undefined> = { children, target: '_blank' };
 	// @ts-expect-error A multi-line field has no type.
 	export const multiline: TextFieldProps<3> = { rows: 3, type: 'email' };
 	// @ts-expect-error With `multiple` the value is an array.
@@ -57,6 +62,7 @@
 <Select {options} value={one} onchange={(value) => text(value)} />
 <Select {options} value={String(one)} onchange={(value) => text(value)} />
 <Select {options} bind:value={one} onchange={(value) => text(value)} />
+<Select {options} bind:value={none} onchange={(value) => text(value)} />
 <Select options={years} value={2026} onchange={(value) => number(value)} />
 <Select {options} multiple bind:value={several} onchange={(value) => texts(value)} />
 
@@ -78,3 +84,7 @@
 
 <RadioGroup {options} bind:value={one} onchange={(e) => text(e.type)} />
 <DatePicker bind:value={one} onchange={(value) => text(value)} onkeydown={(e) => text(e.key)} />
+
+<Link onclick={(e) => number(e.clientX)}>{@render children()}</Link>
+<Link href="/" onclick={(e) => number(e.clientX)}>{@render children()}</Link>
+<Link {href} onkeydown={(e) => text(e.key)}>{@render children()}</Link>

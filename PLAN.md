@@ -50,3 +50,6 @@ before creating a UI component". Once it is merged, add the app to a "Used by" l
 ## Later
 
 A calendar and a line chart, when a second app needs them. chess has both, tied to its own data.
+
+A props reference for each component, generated from the `…Props` types and their comments (so it
+can't drift), shown as a table on each page of the example site. After 0.5.0.

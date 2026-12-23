@@ -6,6 +6,8 @@ export interface SelectOption<T> {
 	/** Heading to show it under. Options with the same group must follow each other. */
 	group?: string;
 	disabled?: boolean;
+	/** Shown on hover, e.g. the whole of a label that gets cut off. */
+	title?: string;
 }
 
 export interface SelectLabels {

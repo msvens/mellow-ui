@@ -91,6 +91,10 @@
 <h2 class="mt-10 text-lg font-medium">Good to know</h2>
 <ul class="mt-4 list-disc space-y-2 pl-5 text-fg-muted">
 	<li>
+		<code>aria-label</code> names the bar, e.g. "Main", and <code>class</code> goes on it. Its colours
+		and padding give way to yours.
+	</li>
+	<li>
 		<code>currentPath</code> marks the link to the current page, and to the section a page is in.
 	</li>
 	<li>

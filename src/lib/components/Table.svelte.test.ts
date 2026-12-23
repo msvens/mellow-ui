@@ -53,6 +53,35 @@ describe('Table', () => {
 		expect(shown()).toEqual(['Carl', 'Anna', 'Bo']);
 	});
 
+	it('shades a sortable header cell as a whole', () => {
+		render(Table<Row>, props);
+		expect(header('Name')).toHaveClass('hover:bg-surface-hover', 'relative');
+		expect(screen.getByRole('button', { name: 'Name' })).toHaveClass('after:inset-0');
+		expect(header('No')).not.toHaveClass('hover:bg-surface-hover');
+	});
+
+	it('keys rows by their place in the data, which sorting keeps', async () => {
+		const places: number[] = [];
+		render(Table<Row>, {
+			...props,
+			getRowKey: (row: Row, place: number) => (places.push(place), `${row.name}-${place}`)
+		});
+		await fireEvent.click(screen.getByRole('button', { name: 'Name' }));
+		expect(places.slice(-3)).toEqual([1, 2, 0]);
+	});
+
+	it('hides columns below a breakpoint', () => {
+		render(Table<Row>, {
+			...props,
+			columns: [
+				{ ...columns[0], hideBelow: 'sm' },
+				{ ...columns[1], hideOnPhone: true }
+			]
+		});
+		expect(header('No')).toHaveClass('hidden', 'sm:table-cell');
+		expect(header('Name')).toHaveClass('hidden', 'md:table-cell');
+	});
+
 	it('starts with the default sort', () => {
 		render(Table<Row>, { ...props, defaultSort: { columnId: 'name', direction: 'asc' } });
 		expect(shown()).toEqual(['Anna', 'Bo', 'Carl']);

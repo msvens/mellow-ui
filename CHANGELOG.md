@@ -1,5 +1,25 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- Colours `danger`, `warning` and `success`, each with `on-`, `-hover`, `-text` and `-line`. Button,
+  TextField and Toast use them instead of fixed reds and ambers, with the same values as before.
+- `Link`: `color="inherit"`, and without `href` a button that looks like a link.
+- `IconButton`: `busy` turns the icon.
+- `Select`: `title` on an option, and `null` as nothing chosen.
+- `Toggle`: `labelPosition="start"`.
+- `TextField`: `resize="none"` for a multi-line field.
+- `Table`: `hideBelow` on a column, and `getRowKey` gets the row's place in `data`.
+- `Navbar`: `aria-label` and `class`.
+
+### Changed
+
+- Fields no longer darken their border on hover. Select and DatePicker shade instead, as buttons do.
+- A sortable table header shades on hover, and all of the cell sorts on a click.
+- `labels` of Select and DatePicker may leave keys out; those keep their English default.
+
 ## 0.4.0
 
 ### Added

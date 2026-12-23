@@ -32,7 +32,7 @@ function examples() {
 
 // What the examples leave out.
 const script = `<script lang="ts">
-	import { Cog6Tooth, User } from 'svelte-hero-icons';
+	import { ArrowPath, Cog6Tooth, User } from 'svelte-hero-icons';
 	import {
 		Button, Carousel, Checkbox, createTheme, DatePicker, Dialog, Footer, IconButton, Link, Navbar,
 		PhotoCarousel, PhotoGrid, preventFieldZoom, RadioGroup, Select, Table, TextField, toast, Toaster,
@@ -60,6 +60,10 @@ const script = `<script lang="ts">
 	let about = $state('');
 	let remember = $state(false);
 	let notify = $state(false);
+	let live = $state(false);
+	let more = $state(false);
+	let refreshing = $state(false);
+	const refresh = () => {};
 	let order = $state('new');
 	let year = $state(2026);
 	let chosenClubs = $state<string[]>([]);

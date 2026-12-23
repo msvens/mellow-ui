@@ -43,16 +43,22 @@ In the app's stylesheet:
 
 Components use these names, and so can the app (`bg-surface`, `text-fg-muted`, `border-line`):
 
-| Name            | Used for                 | Light      | Dark       |
-| --------------- | ------------------------ | ---------- | ---------- |
-| `surface`       | Page background          | `white`    | `#121212`  |
-| `surface-hover` | Hovered rows and buttons | `gray-100` | `gray-800` |
-| `fg`            | Main text                | `gray-900` | `gray-200` |
-| `fg-muted`      | Secondary text           | `gray-600` | `gray-400` |
-| `line`          | Borders                  | `gray-200` | `gray-700` |
-| `accent`        | Primary buttons, focus   | `blue-600` | `blue-600` |
-| `on-accent`     | Text on `accent`         | `white`    | `white`    |
-| `link`          | Links                    | `blue-600` | `blue-400` |
+| Name            | Used for                 | Light       | Dark        |
+| --------------- | ------------------------ | ----------- | ----------- |
+| `surface`       | Page background          | `white`     | `#121212`   |
+| `surface-hover` | Hovered rows and buttons | `gray-100`  | `gray-800`  |
+| `fg`            | Main text                | `gray-900`  | `gray-200`  |
+| `fg-muted`      | Secondary text           | `gray-600`  | `gray-400`  |
+| `line`          | Borders                  | `gray-200`  | `gray-700`  |
+| `accent`        | Primary buttons, focus   | `blue-600`  | `blue-600`  |
+| `on-accent`     | Text on `accent`         | `white`     | `white`     |
+| `link`          | Links                    | `blue-600`  | `blue-400`  |
+| `danger`        | Errors and deleting      | `red-600`   | `red-600`   |
+| `danger-text`   | Error text               | `red-600`   | `red-400`   |
+| `warning`       | Warnings                 | `amber-400` | `amber-400` |
+| `warning-text`  | Warning text             | `amber-700` | `amber-400` |
+| `success`       | Success                  | `green-600` | `green-600` |
+| `success-text`  | Success text             | `green-700` | `green-400` |
 
 To change one, set its `--ui-` variable after the imports. Anything not set keeps its default:
 
@@ -67,6 +73,8 @@ To change one, set its `--ui-` variable after the imports. Anything not set keep
 ```
 
 `accent` and `on-accent` have no separate dark default, so setting them in `:root` changes both modes.
+Nor have `danger`, `warning` and `success`, which also come with `on-`, `-hover` and `-line`
+(theme.css). Their `-text` has a dark default.
 
 ### Form fields
 
