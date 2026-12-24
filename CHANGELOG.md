@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- `SegmentedControl`: an `option` snippet for what an option shows, e.g. an "A" per text size.
+
+### Changed
+
+- `Table`: with rows on screen, `loading` dims them and marks the table busy, for a new list on its
+  way. Leave it out for a refresh that should go unnoticed.
+- `SearchPicker`: a `·` between a result's name and its detail.
+
 ## 0.5.0
 
 ### Added

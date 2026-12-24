@@ -14,6 +14,7 @@
 	let variant = $state<SegmentedVariant>('joined');
 	let size = $state('medium');
 	let view = $state('grid');
+	let textSize = $state('14px');
 
 	let code = $derived(`<SegmentedControl
 	label="Text size"
@@ -24,6 +25,17 @@
 	]}
 	bind:value={size}${variant === 'chips' ? '\n	variant="chips"' : ''}
 />`);
+	const optionCode = `<SegmentedControl
+	label="Text size"
+	options={[
+		{ value: '11px', label: 'Small text' },
+		{ value: '14px', label: 'Medium text' },
+		{ value: '17px', label: 'Large text' }
+	]}
+	bind:value={textSize}
+>
+	{#snippet option(o)}<span style:font-size={o.value}>A</span>{/snippet}
+</SegmentedControl>`;
 	const iconCode = `<SegmentedControl
 	label="View"
 	options={[
@@ -67,3 +79,24 @@
 	/>
 </div>
 <Code code={iconCode} />
+
+<h2 class="mt-10 text-lg font-medium">Your own content</h2>
+<p class="mt-4 text-fg-muted">
+	The <code>option</code> snippet shows what you like in each option, here an "A" in the size it stands
+	for. Screen readers still read the label.
+</p>
+<div class="mt-4 rounded border border-line p-6">
+	<SegmentedControl
+		label="Text size"
+		options={[
+			{ value: '11px', label: 'Small text' },
+			{ value: '14px', label: 'Medium text' },
+			{ value: '17px', label: 'Large text' }
+		]}
+		bind:value={textSize}
+	>
+		{#snippet option(o)}<span class="leading-none" style:font-size={o.value}>A</span>{/snippet}
+	</SegmentedControl>
+	<p class="mt-4 text-fg-muted" style:font-size={textSize}>The text at that size.</p>
+</div>
+<Code code={optionCode} />

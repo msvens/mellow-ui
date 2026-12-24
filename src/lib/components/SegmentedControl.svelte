@@ -1,4 +1,5 @@
 <script module lang="ts">
+	import type { Snippet } from 'svelte';
 	import type { IconSource } from 'svelte-hero-icons';
 
 	export interface SegmentedOption<T> {
@@ -22,6 +23,11 @@
 		onchange?: (value: T) => void;
 		/** Names the group for screen readers, e.g. "Font size". */
 		label: string;
+		/**
+		 * What an option shows, in place of its label or icon, e.g. an "A" in the size it stands for.
+		 * Screen readers still read the label.
+		 */
+		option?: Snippet<[SegmentedOption<T>]>;
 		variant?: SegmentedVariant;
 		/** Name in a form. */
 		name?: string;
@@ -44,6 +50,7 @@
 		value = $bindable(),
 		onchange,
 		label,
+		option: content,
 		variant = 'joined',
 		// The browser groups by name, so two groups must not share one by accident.
 		name = uid,
@@ -91,7 +98,10 @@
 				onchange={() => onchange?.(option.value)}
 				class="sr-only"
 			/>
-			{#if option.icon}
+			{#if content}
+				<span aria-hidden="true" class="flex items-center">{@render content(option)}</span>
+				<span class="sr-only">{option.label}</span>
+			{:else if option.icon}
 				<Icon src={option.icon} class="size-4" aria-hidden="true" />
 				<span class="sr-only">{option.label}</span>
 			{:else}

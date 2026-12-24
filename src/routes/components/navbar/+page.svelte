@@ -95,6 +95,10 @@
 		and padding give way to yours.
 	</li>
 	<li>
+		The size of the buttons in <code>actions</code> is yours. For bigger ones on phones:
+		<code>&lt;IconButton size="small" class="max-md:size-10" …/&gt;</code>.
+	</li>
+	<li>
 		<code>currentPath</code> marks the link to the current page, and to the section a page is in.
 	</li>
 	<li>

@@ -169,7 +169,8 @@ gets the row's place in `data`.
 ## Notice
 
 `tone`: `info`, `success`, `warning`, `error` or `muted`. `variant="line"` is a quiet line, e.g. for
-loading or nothing found. `live` has it read out when it appears. Table takes `loading` and `error`.
+loading or nothing found. `live` has it read out when it appears. Table takes `loading` and `error`;
+with rows on screen, `loading` dims them until the new list is there.
 
 ```svelte
 <Notice tone="error">Could not load the results.</Notice>
@@ -209,6 +210,9 @@ Buttons that switch what the page shows; with `href` on the items, links to page
 ```svelte
 <SegmentedControl label="Text size" options={sizes} bind:value={size} />
 <SegmentedControl label="Rating" options={kinds} bind:value={kind} variant="chips" />
+<SegmentedControl label="Text size" options={sizes} bind:value={size}>
+	{#snippet option(o)}<span style:font-size={o.value}>A</span>{/snippet}
+</SegmentedControl>
 
 <Collapsible bind:open>
 	{#snippet summary()}Norra – Wasa{/snippet}
@@ -236,7 +240,7 @@ exported for an app's own panels.
 
 Searches when the visitor presses Enter or the button, or with `searchOn="input"` as they type
 (after a pause, `delay`, from `minLength` characters). `search` gets a `signal` that a newer search
-aborts. A failed search shows `labels.error`.
+aborts. A failed search shows `labels.error`. A detail follows the name after a `·`.
 
 ```svelte
 <SearchPicker
@@ -268,6 +272,8 @@ A photo has `id`, `href`, `src` and `alt`, and optionally `srcLarge` and `durati
 
 An item with its own `items` is a dropdown. Every item can have an `icon`. On the right:
 `leadingActions`, then `endItems`, then `actions`. `aria-label` names the bar; `class` goes on it.
+The bar leaves the size of your action buttons to you: for bigger ones on phones, give an
+`IconButton` `size="small"` and `class="max-md:size-10"`.
 
 ```svelte
 <Navbar
