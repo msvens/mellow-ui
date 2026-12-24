@@ -10,11 +10,16 @@ const MARGIN = 8;
  * the page, so no scrolling box or dialog cuts it off, and keeps it at its anchor: below it, or
  * above when there is more room there. With
  * `matchWidth`, the panel is at least as wide as the anchor. When it fits on neither side, it
- * gets lower and scrolls, or without `shrink` covers the anchor.
+ * gets lower and scrolls, or without `shrink` covers the anchor. `align: 'end'` lines up its right
+ * edge with the anchor's instead of its left. It never goes off the screen sideways.
  */
 export function anchored(
 	anchor: () => HTMLElement | undefined,
-	{ matchWidth = true, shrink = true } = {}
+	{
+		matchWidth = true,
+		shrink = true,
+		align = 'start'
+	}: { matchWidth?: boolean; shrink?: boolean; align?: 'start' | 'end' } = {}
 ): Attachment<HTMLElement> {
 	return (node) => {
 		// Without popovers (jsdom), the attribute would only hide it.
@@ -48,7 +53,8 @@ export function anchored(
 				maxHeight: `${Math.max(0, cover ? bottom - top - MARGIN : under ? below : above)}px`
 			});
 			const rightmost = page.clientWidth - MARGIN - node.offsetWidth;
-			node.style.left = `${Math.max(MARGIN, Math.min(box.left, rightmost))}px`;
+			const left = align === 'end' ? box.right - node.offsetWidth : box.left;
+			node.style.left = `${Math.max(MARGIN, Math.min(left, rightmost))}px`;
 		};
 
 		place();

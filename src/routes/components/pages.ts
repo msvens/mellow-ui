@@ -55,7 +55,17 @@ export const pages = [
 		name: 'PhotoGrid',
 		use: 'Thumbnails in a grid, loaded as you scroll'
 	},
+	{
+		href: resolve('/components/popover'),
+		name: 'Popover',
+		use: 'A panel at a button or at any element'
+	},
 	{ href: resolve('/components/radio-group'), name: 'RadioGroup', use: 'One choice out of a few' },
+	{
+		href: resolve('/components/search-picker'),
+		name: 'SearchPicker',
+		use: 'Search on Enter, then pick from the results'
+	},
 	{
 		href: resolve('/components/segmented-control'),
 		name: 'SegmentedControl',

@@ -35,8 +35,8 @@ const script = `<script lang="ts">
 	import { ArrowPath, Cog6Tooth, User } from 'svelte-hero-icons';
 	import {
 		Button, Carousel, Checkbox, Collapsible, createTheme, DatePicker, Dialog, Footer, IconButton,
-		Link, Navbar, Notice, PhotoCarousel, PhotoGrid, preventFieldZoom, RadioGroup, SegmentedControl,
-		Select, Table, Tabs, TextField, toast, Toaster, Toggle, Tooltip, type Photo, type SelectOption,
+		Link, Navbar, Notice, PhotoCarousel, PhotoGrid, Popover, preventFieldZoom, RadioGroup,
+		SearchPicker, SegmentedControl, Select, Table, Tabs, TextField, toast, Toaster, Toggle, Tooltip, type Photo, type SelectOption,
 		type TableColumn
 	} from '@msvens/mellow-ui';
 
@@ -74,6 +74,11 @@ const script = `<script lang="ts">
 	let kind = $state('elo');
 	const kinds = [{ value: 'elo', label: 'Elo' }];
 	let busy = $state(false);
+	let day = $state(1);
+	let cell = $state<HTMLElement>();
+	let dayOpen = $state(false);
+	let chosen = $state<(typeof players)[number]>();
+	const findPlayers = async (text: string) => players.filter((p) => p.name.includes(text));
 	let more = $state(false);
 	let refreshing = $state(false);
 	const refresh = () => {};

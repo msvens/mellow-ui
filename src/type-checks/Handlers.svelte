@@ -9,6 +9,8 @@
 		DatePicker,
 		IconButton,
 		Link,
+		Popover,
+		SearchPicker,
 		SegmentedControl,
 		Tabs,
 		Collapsible,
@@ -98,3 +100,13 @@
 <Collapsible summary={children} ontoggle={(open) => (open ? 1 : 0)}>
 	{@render children()}
 </Collapsible>
+<Popover label="Panel" onclose={() => text('closed')}>
+	{#snippet trigger(props)}<button {...props}>Open</button>{/snippet}
+	{@render children()}
+</Popover>
+<SearchPicker
+	search={async (value) => years.filter((y) => String(y.value).includes(value))}
+	getKey={(item) => number(item.value)}
+	optionLabel={(item) => item.label}
+	onselect={(item) => number(item.value)}
+/>

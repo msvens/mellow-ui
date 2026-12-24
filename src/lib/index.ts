@@ -23,6 +23,8 @@ export type { NavbarProps } from './components/Navbar.svelte';
 export type { NavDisplay, NavGroup, NavItem, NavLink } from './components/navbar.js';
 export { default as Notice } from './components/Notice.svelte';
 export type { NoticeProps, NoticeTone, NoticeVariant } from './components/Notice.svelte';
+export { default as Popover } from './components/Popover.svelte';
+export type { PopoverProps, PopoverTriggerProps } from './components/Popover.svelte';
 export { default as PhotoCarousel } from './components/PhotoCarousel.svelte';
 export type { PhotoCarouselProps } from './components/PhotoCarousel.svelte';
 export { default as PhotoGrid } from './components/PhotoGrid.svelte';
@@ -30,6 +32,8 @@ export type { PhotoGridProps } from './components/PhotoGrid.svelte';
 export type { Photo } from './components/photo.js';
 export { default as RadioGroup } from './components/RadioGroup.svelte';
 export type { RadioGroupProps, RadioOption } from './components/RadioGroup.svelte';
+export { default as SearchPicker } from './components/SearchPicker.svelte';
+export type { SearchPickerLabels, SearchPickerProps } from './components/SearchPicker.svelte';
 export { default as SegmentedControl } from './components/SegmentedControl.svelte';
 export type {
 	SegmentedControlProps,
@@ -65,3 +69,7 @@ export { toast } from './stores/toast.svelte.js';
 export type { ToastItem, ToastOptions, ToastSeverity } from './stores/toast.svelte.js';
 export { createTheme } from './stores/theme.svelte.js';
 export type { Theme, ThemeOptions, ThemeStore } from './stores/theme.svelte.js';
+
+// For an app's own dropdowns and panels.
+export { anchored } from './attachments/anchored.js';
+export { dismiss } from './attachments/dismiss.js';
