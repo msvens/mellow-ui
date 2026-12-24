@@ -9,6 +9,9 @@
 		DatePicker,
 		IconButton,
 		Link,
+		SegmentedControl,
+		Tabs,
+		Collapsible,
 		RadioGroup,
 		Select,
 		TextField,
@@ -88,3 +91,10 @@
 <Link onclick={(e) => number(e.clientX)}>{@render children()}</Link>
 <Link href="/" onclick={(e) => number(e.clientX)}>{@render children()}</Link>
 <Link {href} onkeydown={(e) => text(e.key)}>{@render children()}</Link>
+
+<Tabs label="Tabs" items={options} value={one} onchange={(value) => text(value)} />
+<Tabs label="Years" items={years} value={2026} onchange={(value) => number(value)} />
+<SegmentedControl label="Pick" {options} bind:value={one} onchange={(value) => text(value)} />
+<Collapsible summary={children} ontoggle={(open) => (open ? 1 : 0)}>
+	{@render children()}
+</Collapsible>

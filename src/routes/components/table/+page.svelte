@@ -19,6 +19,7 @@
 	let striped = $state(true);
 	let paging = $state(true);
 	let empty = $state(false);
+	let status = $state<'rows' | 'loading' | 'error'>('rows');
 	let clicked = $state<Player>();
 
 	const columns: TableColumn<Player>[] = [
@@ -78,7 +79,7 @@
 		}
 	]}
 	getRowKey={(p) => p.id}
-	empty="No players"
+	empty="No players"${status === 'loading' ? '\n	loading="Loading players…"' : ''}${status === 'error' ? '\n	error="Could not load the players."' : ''}
 	onRowClick={(p) => (clicked = p)}
 	rowDivider={(p) => p.id === 3}
 	density="${density}"
@@ -107,12 +108,15 @@
 	<Checkbox label="striped" bind:checked={striped} />
 	<Checkbox label="paging" bind:checked={paging} />
 	<Checkbox label="no rows" bind:checked={empty} />
+	<Select label="status" options={['rows', 'loading', 'error']} bind:value={status} />
 </div>
 <Table
-	data={empty ? [] : players}
+	data={empty || status === 'loading' ? [] : players}
 	{columns}
 	getRowKey={(p) => p.id}
 	empty="No players"
+	loading={status === 'loading' ? 'Loading players…' : undefined}
+	error={status === 'error' ? 'Could not load the players.' : undefined}
 	label="Players"
 	onRowClick={(p) => (clicked = p)}
 	rowDivider={(p) => p.id === 3}
