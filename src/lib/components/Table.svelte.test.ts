@@ -31,6 +31,21 @@ describe('Table', () => {
 		expect(screen.getByText('No players')).toBeInTheDocument();
 	});
 
+	it('shows an error instead of the table, read out', () => {
+		render(Table<Row>, { ...props, error: 'Could not load the players' });
+		expect(screen.queryByRole('table')).toBeNull();
+		expect(screen.getByRole('alert')).toHaveTextContent('Could not load the players');
+	});
+
+	it('says it is loading only while there are no rows yet', async () => {
+		const { rerender } = render(Table<Row>, { ...props, data: [], loading: 'Loading…' });
+		expect(screen.getByRole('status')).toHaveTextContent('Loading…');
+		expect(screen.queryByText('No players')).toBeNull();
+		await rerender({ data });
+		expect(screen.getByRole('table')).toBeInTheDocument();
+		expect(screen.queryByText('Loading…')).toBeNull();
+	});
+
 	it('takes a snippet for empty', () => {
 		const empty = createRawSnippet(() => ({ render: () => '<b>Nothing yet</b>' }));
 		render(Table<Row>, { ...props, data: [], empty });

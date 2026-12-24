@@ -34,9 +34,10 @@ function examples() {
 const script = `<script lang="ts">
 	import { ArrowPath, Cog6Tooth, User } from 'svelte-hero-icons';
 	import {
-		Button, Carousel, Checkbox, createTheme, DatePicker, Dialog, Footer, IconButton, Link, Navbar,
-		PhotoCarousel, PhotoGrid, preventFieldZoom, RadioGroup, Select, Table, TextField, toast, Toaster,
-		Toggle, Tooltip, type Photo, type SelectOption
+		Button, Carousel, Checkbox, Collapsible, createTheme, DatePicker, Dialog, Footer, IconButton,
+		Link, Navbar, Notice, PhotoCarousel, PhotoGrid, preventFieldZoom, RadioGroup, SegmentedControl,
+		Select, Table, Tabs, TextField, toast, Toaster, Toggle, Tooltip, type Photo, type SelectOption,
+		type TableColumn
 	} from '@msvens/mellow-ui';
 
 	const theme = createTheme({ default: 'dark' });
@@ -51,6 +52,9 @@ const script = `<script lang="ts">
 	const find = (text: string) => text;
 	const loadYear = (year: number) => year;
 	const players = [{ id: 1, name: 'Anna', club: 'Norra', rating: 1900 }];
+	const columns: TableColumn<(typeof players)[number]>[] = [
+		{ id: 'name', header: 'Name', accessor: 'name' }
+	];
 	const clubs: SelectOption<string>[] = [{ value: 'norra', label: 'Norra' }];
 	const photos: Photo[] = [{ id: '1', href: '#1', src: '/1.jpg', alt: 'One' }];
 	const nameError: string | undefined = undefined;
@@ -61,6 +65,15 @@ const script = `<script lang="ts">
 	let remember = $state(false);
 	let notify = $state(false);
 	let live = $state(false);
+	let tab = $state('games');
+	let round = $state(1);
+	const rounds = [1, 2, 3];
+	const dateOf = (round: number) => round + ' Jan';
+	let size = $state('m');
+	const sizes = [{ value: 'm', label: 'Medium' }];
+	let kind = $state('elo');
+	const kinds = [{ value: 'elo', label: 'Elo' }];
+	let busy = $state(false);
 	let more = $state(false);
 	let refreshing = $state(false);
 	const refresh = () => {};

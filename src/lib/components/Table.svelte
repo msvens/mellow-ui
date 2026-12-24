@@ -16,6 +16,10 @@
 		getRowKey: (row: T, index: number) => string | number;
 		/** Shown instead of the table when there are no rows. */
 		empty: string | Snippet;
+		/** While the rows are coming, e.g. "Loading…". Shown only while there are none yet. */
+		loading?: string;
+		/** Why the rows couldn't be had. Shown instead of the table, and read out. */
+		error?: string;
 		/** The table's accessible name, where no heading says what it is. */
 		label?: string;
 		/**
@@ -45,6 +49,7 @@
 
 <script lang="ts" generics="T">
 	import { untrack } from 'svelte';
+	import Notice from './Notice.svelte';
 	import Pagination from './Pagination.svelte';
 	import { cellText, clampPage, nextSort, pageCount, sortRows } from './table.js';
 
@@ -52,6 +57,8 @@
 		data,
 		columns,
 		getRowKey,
+		loading,
+		error,
 		empty,
 		label,
 		onRowClick,
@@ -143,7 +150,11 @@
 	}
 </script>
 
-{#if data.length === 0}
+{#if error}
+	<Notice variant="line" tone="error" live class={cls}>{error}</Notice>
+{:else if loading && data.length === 0}
+	<Notice variant="line" live class={cls}>{loading}</Notice>
+{:else if data.length === 0}
 	{#if typeof empty === 'string'}
 		<p class={['soft:py-8 soft:text-center soft:text-fg-muted', cls]}>{empty}</p>
 	{:else}

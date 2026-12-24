@@ -4,6 +4,10 @@
 
 ### Added
 
+- `Notice`: a message in the page, as a box or a quiet line. `Table` takes `loading` and `error`.
+- `Tabs`: a strip of tabs, as buttons or links, that scrolls when it doesn't fit.
+- `SegmentedControl`: one choice of a few, joined or as chips.
+- `Collapsible`: a row that opens to show more.
 - Colours `danger`, `warning` and `success`, each with `on-`, `-hover`, `-text` and `-line`. Button,
   TextField and Toast use them instead of fixed reds and ambers, with the same values as before.
 - `Link`: `color="inherit"`, and without `href` a button that looks like a link.

@@ -6,6 +6,8 @@ export { default as Carousel } from './components/Carousel.svelte';
 export type { CarouselLabels, CarouselProps, CarouselVariant } from './components/Carousel.svelte';
 export { default as Checkbox } from './components/Checkbox.svelte';
 export type { CheckboxProps } from './components/Checkbox.svelte';
+export { default as Collapsible } from './components/Collapsible.svelte';
+export type { CollapsibleProps } from './components/Collapsible.svelte';
 export { default as DatePicker } from './components/DatePicker.svelte';
 export type { DatePickerLabels, DatePickerProps } from './components/DatePicker.svelte';
 export { default as Dialog } from './components/Dialog.svelte';
@@ -19,6 +21,8 @@ export type { LinkColor, LinkProps, LinkUnderline } from './components/Link.svel
 export { default as Navbar } from './components/Navbar.svelte';
 export type { NavbarProps } from './components/Navbar.svelte';
 export type { NavDisplay, NavGroup, NavItem, NavLink } from './components/navbar.js';
+export { default as Notice } from './components/Notice.svelte';
+export type { NoticeProps, NoticeTone, NoticeVariant } from './components/Notice.svelte';
 export { default as PhotoCarousel } from './components/PhotoCarousel.svelte';
 export type { PhotoCarouselProps } from './components/PhotoCarousel.svelte';
 export { default as PhotoGrid } from './components/PhotoGrid.svelte';
@@ -26,6 +30,12 @@ export type { PhotoGridProps } from './components/PhotoGrid.svelte';
 export type { Photo } from './components/photo.js';
 export { default as RadioGroup } from './components/RadioGroup.svelte';
 export type { RadioGroupProps, RadioOption } from './components/RadioGroup.svelte';
+export { default as SegmentedControl } from './components/SegmentedControl.svelte';
+export type {
+	SegmentedControlProps,
+	SegmentedOption,
+	SegmentedVariant
+} from './components/SegmentedControl.svelte';
 export { default as Select } from './components/Select.svelte';
 export type { SelectProps } from './components/Select.svelte';
 export type { SelectLabels, SelectOption } from './components/select.js';
@@ -40,6 +50,8 @@ export type {
 	TablePhoneLayout,
 	TableSort
 } from './components/table.js';
+export { default as Tabs } from './components/Tabs.svelte';
+export type { TabItem, TabsProps } from './components/Tabs.svelte';
 export { default as TextField } from './components/TextField.svelte';
 export type { TextFieldProps } from './components/TextField.svelte';
 export { default as Toaster } from './components/Toaster.svelte';

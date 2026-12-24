@@ -6,29 +6,33 @@ file in the same PR that adds or changes one.
 The live pages show every component with its settings, at https://msvens.github.io/mellow-ui/. They
 follow `main`, so they can be a little ahead of the latest release.
 
-| Component          | Use it for                                                      | Live page                                                                      |
-| ------------------ | --------------------------------------------------------------- | ------------------------------------------------------------------------------ |
-| `Button`           | A button, or with `href` a link that looks like one             | [button](https://msvens.github.io/mellow-ui/components/button)                 |
-| `Carousel`         | A turning ring of cards, with anything on them                  | [carousel](https://msvens.github.io/mellow-ui/components/carousel)             |
-| `Checkbox`         | A box to tick                                                   | [checkbox](https://msvens.github.io/mellow-ui/components/checkbox)             |
-| `DatePicker`       | A calendar for choosing a day or a month                        | [date-picker](https://msvens.github.io/mellow-ui/components/date-picker)       |
-| `Dialog`           | A window on top of the page, also as a form                     | [dialog](https://msvens.github.io/mellow-ui/components/dialog)                 |
-| `Footer`           | A row of links for the bottom of the page                       | [footer](https://msvens.github.io/mellow-ui/components/footer)                 |
-| `IconButton`       | A round icon button with a tooltip                              | [icon-button](https://msvens.github.io/mellow-ui/components/icon-button)       |
-| `Link`             | A text link in the theme's colours                              | [link](https://msvens.github.io/mellow-ui/components/link)                     |
-| `Navbar`           | The site bar: brand, links, dropdowns, buttons and a phone menu | [navbar](https://msvens.github.io/mellow-ui/components/navbar)                 |
-| `PhotoCarousel`    | `Carousel` with photos on the cards                             | [photo-carousel](https://msvens.github.io/mellow-ui/components/photo-carousel) |
-| `PhotoGrid`        | Thumbnails in a grid, with lazy loading and optional buttons    | [photo-grid](https://msvens.github.io/mellow-ui/components/photo-grid)         |
-| `RadioGroup`       | One choice out of a few                                         | [radio-group](https://msvens.github.io/mellow-ui/components/radio-group)       |
-| `Select`           | A dropdown, with optional search and multiple choice            | [select](https://msvens.github.io/mellow-ui/components/select)                 |
-| `Table`            | Rows and columns, with sorting, paging and clickable rows       | [table](https://msvens.github.io/mellow-ui/components/table)                   |
-| `TextField`        | Text, numbers, search and multi-line text, with hint and error  | [text-field](https://msvens.github.io/mellow-ui/components/text-field)         |
-| `Toaster`, `toast` | Short messages in the corner, also on top of a `Dialog`         | [toaster](https://msvens.github.io/mellow-ui/components/toaster)               |
-| `Toggle`           | An on/off switch                                                | [toggle](https://msvens.github.io/mellow-ui/components/toggle)                 |
-| `Tooltip`          | Only the bubble, when `IconButton` doesn't fit                  | [tooltip](https://msvens.github.io/mellow-ui/components/tooltip)               |
-| `theme.css`        | The colour names every component uses, with light/dark values   | [theme](https://msvens.github.io/mellow-ui/theme)                              |
-| `createTheme`      | Light/dark choice: stored, with a fixed default or the OS's     | [theme](https://msvens.github.io/mellow-ui/theme)                              |
-| `preventFieldZoom` | Stops iPhones from zooming into small fields                    | [text-field](https://msvens.github.io/mellow-ui/components/text-field)         |
+| Component          | Use it for                                                      | Live page                                                                            |
+| ------------------ | --------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| `Button`           | A button, or with `href` a link that looks like one             | [button](https://msvens.github.io/mellow-ui/components/button)                       |
+| `Carousel`         | A turning ring of cards, with anything on them                  | [carousel](https://msvens.github.io/mellow-ui/components/carousel)                   |
+| `Checkbox`         | A box to tick                                                   | [checkbox](https://msvens.github.io/mellow-ui/components/checkbox)                   |
+| `Collapsible`      | A row that opens to show more                                   | [collapsible](https://msvens.github.io/mellow-ui/components/collapsible)             |
+| `DatePicker`       | A calendar for choosing a day or a month                        | [date-picker](https://msvens.github.io/mellow-ui/components/date-picker)             |
+| `Dialog`           | A window on top of the page, also as a form                     | [dialog](https://msvens.github.io/mellow-ui/components/dialog)                       |
+| `Footer`           | A row of links for the bottom of the page                       | [footer](https://msvens.github.io/mellow-ui/components/footer)                       |
+| `IconButton`       | A round icon button with a tooltip                              | [icon-button](https://msvens.github.io/mellow-ui/components/icon-button)             |
+| `Link`             | A text link in the theme's colours                              | [link](https://msvens.github.io/mellow-ui/components/link)                           |
+| `Navbar`           | The site bar: brand, links, dropdowns, buttons and a phone menu | [navbar](https://msvens.github.io/mellow-ui/components/navbar)                       |
+| `Notice`           | A message in the page, or a quiet loading, empty or error line  | [notice](https://msvens.github.io/mellow-ui/components/notice)                       |
+| `PhotoCarousel`    | `Carousel` with photos on the cards                             | [photo-carousel](https://msvens.github.io/mellow-ui/components/photo-carousel)       |
+| `PhotoGrid`        | Thumbnails in a grid, with lazy loading and optional buttons    | [photo-grid](https://msvens.github.io/mellow-ui/components/photo-grid)               |
+| `RadioGroup`       | One choice out of a few                                         | [radio-group](https://msvens.github.io/mellow-ui/components/radio-group)             |
+| `SegmentedControl` | One choice of a few, all in view, as one row or as chips        | [segmented-control](https://msvens.github.io/mellow-ui/components/segmented-control) |
+| `Select`           | A dropdown, with optional search and multiple choice            | [select](https://msvens.github.io/mellow-ui/components/select)                       |
+| `Table`            | Rows and columns, with sorting, paging and clickable rows       | [table](https://msvens.github.io/mellow-ui/components/table)                         |
+| `Tabs`             | A strip of tabs, as buttons or as links to pages                | [tabs](https://msvens.github.io/mellow-ui/components/tabs)                           |
+| `TextField`        | Text, numbers, search and multi-line text, with hint and error  | [text-field](https://msvens.github.io/mellow-ui/components/text-field)               |
+| `Toaster`, `toast` | Short messages in the corner, also on top of a `Dialog`         | [toaster](https://msvens.github.io/mellow-ui/components/toaster)                     |
+| `Toggle`           | An on/off switch                                                | [toggle](https://msvens.github.io/mellow-ui/components/toggle)                       |
+| `Tooltip`          | Only the bubble, when `IconButton` doesn't fit                  | [tooltip](https://msvens.github.io/mellow-ui/components/tooltip)                     |
+| `theme.css`        | The colour names every component uses, with light/dark values   | [theme](https://msvens.github.io/mellow-ui/theme)                                    |
+| `createTheme`      | Light/dark choice: stored, with a fixed default or the OS's     | [theme](https://msvens.github.io/mellow-ui/theme)                                    |
+| `preventFieldZoom` | Stops iPhones from zooming into small fields                    | [text-field](https://msvens.github.io/mellow-ui/components/text-field)               |
 
 # Examples
 
@@ -158,6 +162,56 @@ gets the row's place in `data`.
 	getRowKey={(p) => p.id}
 	empty="No players"
 />
+```
+
+## Notice
+
+`tone`: `info`, `success`, `warning`, `error` or `muted`. `variant="line"` is a quiet line, e.g. for
+loading or nothing found. `live` has it read out when it appears. Table takes `loading` and `error`.
+
+```svelte
+<Notice tone="error">Could not load the results.</Notice>
+<Notice variant="line">Loading…</Notice>
+<Table
+	data={players}
+	{columns}
+	getRowKey={(p) => p.id}
+	empty="No players"
+	loading={busy ? 'Loading…' : undefined}
+/>
+```
+
+## Tabs
+
+Buttons that switch what the page shows; with `href` on the items, links to pages.
+
+```svelte
+<Tabs
+	label="History"
+	items={[
+		{ value: 'games', label: 'Games' },
+		{ value: 'rating', label: 'Rating' }
+	]}
+	bind:value={tab}
+/>
+<Tabs
+	label="Rounds"
+	items={rounds.map((r) => ({ value: r, label: `Round ${r}`, sublabel: dateOf(r) }))}
+	bind:value={round}
+	compact
+/>
+```
+
+## SegmentedControl and Collapsible
+
+```svelte
+<SegmentedControl label="Text size" options={sizes} bind:value={size} />
+<SegmentedControl label="Rating" options={kinds} bind:value={kind} variant="chips" />
+
+<Collapsible bind:open>
+	{#snippet summary()}Norra – Wasa{/snippet}
+	<p>Four boards.</p>
+</Collapsible>
 ```
 
 ## PhotoGrid, PhotoCarousel and Carousel
