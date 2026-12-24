@@ -21,7 +21,9 @@ follow `main`, so they can be a little ahead of the latest release.
 | `Notice`           | A message in the page, or a quiet loading, empty or error line  | [notice](https://msvens.github.io/mellow-ui/components/notice)                       |
 | `PhotoCarousel`    | `Carousel` with photos on the cards                             | [photo-carousel](https://msvens.github.io/mellow-ui/components/photo-carousel)       |
 | `PhotoGrid`        | Thumbnails in a grid, with lazy loading and optional buttons    | [photo-grid](https://msvens.github.io/mellow-ui/components/photo-grid)               |
+| `Popover`          | A panel at a button or at any element, that closes on its own   | [popover](https://msvens.github.io/mellow-ui/components/popover)                     |
 | `RadioGroup`       | One choice out of a few                                         | [radio-group](https://msvens.github.io/mellow-ui/components/radio-group)             |
+| `SearchPicker`     | A field that searches on Enter, then lists results to pick from | [search-picker](https://msvens.github.io/mellow-ui/components/search-picker)         |
 | `SegmentedControl` | One choice of a few, all in view, as one row or as chips        | [segmented-control](https://msvens.github.io/mellow-ui/components/segmented-control) |
 | `Select`           | A dropdown, with optional search and multiple choice            | [select](https://msvens.github.io/mellow-ui/components/select)                       |
 | `Table`            | Rows and columns, with sorting, paging and clickable rows       | [table](https://msvens.github.io/mellow-ui/components/table)                         |
@@ -212,6 +214,40 @@ Buttons that switch what the page shows; with `href` on the items, links to page
 	{#snippet summary()}Norra – Wasa{/snippet}
 	<p>Four boards.</p>
 </Collapsible>
+```
+
+## Popover
+
+At a `trigger`, whose props go on its button, or at an `anchor` elsewhere that the page opens it
+from. `align="end"` lines up the right edges. `anchored` and `dismiss`, which it is built on, are
+exported for an app's own panels.
+
+```svelte
+<Popover label="Legend" align="end" class="w-48">
+	{#snippet trigger(props)}
+		<Button variant="outlined" compact {...props}>Legend</Button>
+	{/snippet}
+	<p>Blue: open tournaments</p>
+</Popover>
+<Popover label="Day {day}" anchor={cell} bind:open={dayOpen}><p>Norra Open</p></Popover>
+```
+
+## SearchPicker
+
+Searches when the visitor presses Enter or the button, or with `searchOn="input"` as they type
+(after a pause, `delay`, from `minLength` characters). `search` gets a `signal` that a newer search
+aborts. A failed search shows `labels.error`.
+
+```svelte
+<SearchPicker
+	label="Player"
+	search={(text) => findPlayers(text)}
+	getKey={(p) => p.id}
+	optionLabel={(p) => p.name}
+	optionDetail={(p) => p.club}
+	onselect={(p) => (chosen = p)}
+	labels={{ noResults: 'No players found' }}
+/>
 ```
 
 ## PhotoGrid, PhotoCarousel and Carousel

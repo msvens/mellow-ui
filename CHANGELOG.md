@@ -8,6 +8,11 @@
 - `Tabs`: a strip of tabs, as buttons or links, that scrolls when it doesn't fit.
 - `SegmentedControl`: one choice of a few, joined or as chips.
 - `Collapsible`: a row that opens to show more.
+- `Popover`: a panel at a button or at any element, that closes on Escape or a click outside.
+- `SearchPicker`: a field that searches on Enter or its button, or as the visitor types, then lists
+  results to pick from.
+- `anchored` and `dismiss` are exported, for an app's own panels. `anchored` takes `align`, and
+  `dismiss` takes `also`: elements that count as inside.
 - Colours `danger`, `warning` and `success`, each with `on-`, `-hover`, `-text` and `-line`. Button,
   TextField and Toast use them instead of fixed reds and ambers, with the same values as before.
 - `Link`: `color="inherit"`, and without `href` a button that looks like a link.
