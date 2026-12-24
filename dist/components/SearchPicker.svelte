@@ -271,7 +271,10 @@
 					]}
 				>
 					<span class="min-w-0 truncate">{optionLabel(item)}</span>
-					{#if detail}<span class="min-w-0 truncate text-fg-muted">{detail}</span>{/if}
+					{#if detail}
+						<span aria-hidden="true" class="text-fg-muted">·</span>
+						<span class="min-w-0 truncate text-fg-muted">{detail}</span>
+					{/if}
 				</button>
 			{/each}
 		</div>

@@ -16,7 +16,11 @@
 		getRowKey: (row: T, index: number) => string | number;
 		/** Shown instead of the table when there are no rows. */
 		empty: string | Snippet;
-		/** While the rows are coming, e.g. "Loading…". Shown only while there are none yet. */
+		/**
+		 * While a new list is coming, e.g. "Loading…". Shown in place of the table while there are no
+		 * rows; with rows, they are dimmed until it is gone, and screen readers hear it. Leave it out for
+		 * a refresh that should go unnoticed.
+		 */
 		loading?: string;
 		/** Why the rows couldn't be had. Shown instead of the table, and read out. */
 		error?: string;
@@ -172,10 +176,14 @@
 			</p>
 		{/if}
 
+		<!-- Always there, so that screen readers notice when it fills. -->
+		<p role="status" class="sr-only">{loading ?? ''}</p>
+
 		<!-- A table that is too wide scrolls in here, and never makes the page wider. -->
 		<div class="overflow-x-auto">
 			<table
 				aria-label={label}
+				aria-busy={loading ? true : undefined}
 				class={[
 					'w-full text-fg',
 					phoneText[phoneDensity],
@@ -230,7 +238,7 @@
 						{/each}
 					</tr>
 				</thead>
-				<tbody>
+				<tbody class={['transition-opacity', loading && 'opacity-50']}>
 					{#each visible as row, index (getRowKey(row, places.get(row)!))}
 						<tr
 							onclick={onRowClick ? (event) => rowClick(event, row) : undefined}

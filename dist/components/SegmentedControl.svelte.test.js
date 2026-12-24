@@ -1,4 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/svelte';
+import { createRawSnippet } from 'svelte';
 import { ArrowDown } from 'svelte-hero-icons';
 import { describe, expect, it, vi } from 'vitest';
 import SegmentedControl from './SegmentedControl.svelte';
@@ -32,5 +33,15 @@ describe('SegmentedControl', () => {
     it('looks like chips if asked', () => {
         render((SegmentedControl), { options, label: 'Font size', variant: 'chips' });
         expect(screen.getByRole('radiogroup')).toHaveClass('flex-wrap');
+    });
+    it('shows the option snippet, and keeps the label for screen readers', () => {
+        const option = createRawSnippet((o) => ({
+            render: () => `<span data-size="${o().value}">A</span>`
+        }));
+        render((SegmentedControl), { options, label: 'Font size', option });
+        expect(screen.getByRole('radio', { name: 'Small' })).toBeInTheDocument();
+        const shown = document.querySelector('[data-size="s"]');
+        expect(shown).toHaveTextContent('A');
+        expect(shown.closest('[aria-hidden="true"]')).not.toBeNull();
     });
 });

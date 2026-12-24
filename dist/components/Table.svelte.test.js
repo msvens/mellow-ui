@@ -25,13 +25,24 @@ describe('Table', () => {
         expect(screen.queryByRole('table')).toBeNull();
         expect(screen.getByRole('alert')).toHaveTextContent('Could not load the players');
     });
-    it('says it is loading only while there are no rows yet', async () => {
+    it('dims its rows while a new list is on its way, and says so', async () => {
+        const { rerender } = render((Table), { ...props, loading: 'Loading…' });
+        expect(screen.getByRole('table')).toHaveAttribute('aria-busy', 'true');
+        expect(screen.getAllByRole('rowgroup')[1]).toHaveClass('opacity-50');
+        expect(screen.getByRole('status')).toHaveTextContent('Loading…');
+        await rerender({ loading: undefined });
+        expect(screen.getByRole('table')).not.toHaveAttribute('aria-busy');
+        expect(screen.getAllByRole('rowgroup')[1]).not.toHaveClass('opacity-50');
+        expect(screen.getByRole('status')).toHaveTextContent('');
+    });
+    it('takes the place of the table while there are no rows yet', async () => {
         const { rerender } = render((Table), { ...props, data: [], loading: 'Loading…' });
         expect(screen.getByRole('status')).toHaveTextContent('Loading…');
+        expect(screen.queryByRole('table')).toBeNull();
         expect(screen.queryByText('No players')).toBeNull();
-        await rerender({ data });
+        await rerender({ data, loading: undefined });
         expect(screen.getByRole('table')).toBeInTheDocument();
-        expect(screen.queryByText('Loading…')).toBeNull();
+        expect(screen.getByRole('status')).toHaveTextContent('');
     });
     it('takes a snippet for empty', () => {
         const empty = createRawSnippet(() => ({ render: () => '<b>Nothing yet</b>' }));

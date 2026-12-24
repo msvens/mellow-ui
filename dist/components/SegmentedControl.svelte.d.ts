@@ -1,3 +1,4 @@
+import type { Snippet } from 'svelte';
 import type { IconSource } from 'svelte-hero-icons';
 export interface SegmentedOption<T> {
     value: T;
@@ -18,6 +19,11 @@ export interface SegmentedControlProps<T> {
     onchange?: (value: T) => void;
     /** Names the group for screen readers, e.g. "Font size". */
     label: string;
+    /**
+     * What an option shows, in place of its label or icon, e.g. an "A" in the size it stands for.
+     * Screen readers still read the label.
+     */
+    option?: Snippet<[SegmentedOption<T>]>;
     variant?: SegmentedVariant;
     /** Name in a form. */
     name?: string;

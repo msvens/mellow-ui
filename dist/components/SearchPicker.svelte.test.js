@@ -34,7 +34,7 @@ describe('SearchPicker', () => {
         expect(search).toHaveBeenCalledWith('anna', { signal: expect.any(AbortSignal) });
         expect(field).toHaveAttribute('aria-expanded', 'true');
         expect(screen.getAllByRole('option')).toHaveLength(2);
-        expect(screen.getByRole('option', { name: /Anna Svensson/ })).toHaveTextContent('Norra');
+        expect(screen.getByRole('option', { name: 'Anna Svensson Norra' })).toHaveTextContent('Anna Svensson · Norra');
         await fireEvent.keyDown(field, { key: 'ArrowDown' });
         expect(field).toHaveAttribute('aria-activedescendant', screen.getByRole('option', { name: 'Anna Berg' }).id);
         await fireEvent.keyDown(field, { key: 'Enter' });

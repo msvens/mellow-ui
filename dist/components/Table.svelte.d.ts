@@ -7,7 +7,11 @@ export interface TableProps<T> {
     getRowKey: (row: T, index: number) => string | number;
     /** Shown instead of the table when there are no rows. */
     empty: string | Snippet;
-    /** While the rows are coming, e.g. "Loading…". Shown only while there are none yet. */
+    /**
+     * While a new list is coming, e.g. "Loading…". Shown in place of the table while there are no
+     * rows; with rows, they are dimmed until it is gone, and screen readers hear it. Leave it out for
+     * a refresh that should go unnoticed.
+     */
     loading?: string;
     /** Why the rows couldn't be had. Shown instead of the table, and read out. */
     error?: string;
