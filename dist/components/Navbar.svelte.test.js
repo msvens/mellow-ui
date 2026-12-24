@@ -65,6 +65,10 @@ describe('Navbar', () => {
         expect(theme.compareDocumentPosition(more) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
         expect(more.compareDocumentPosition(account) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     });
+    it('names the bar and takes classes for it', () => {
+        render(Navbar, { ...props, 'aria-label': 'Main', class: 'bg-black' });
+        expect(screen.getByRole('navigation', { name: 'Main' })).toHaveClass('bg-black', 'soft:bg-surface');
+    });
     it('renders the actions once', () => {
         render(Navbar, { ...props, actions: text('theme button'), leadingActions: text('language') });
         expect(screen.getAllByText('theme button')).toHaveLength(1);

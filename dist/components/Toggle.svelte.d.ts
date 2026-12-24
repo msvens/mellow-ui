@@ -3,6 +3,8 @@ import type { HTMLInputAttributes } from 'svelte/elements';
 export interface ToggleProps extends Omit<HTMLInputAttributes, 'type' | 'class' | 'checked'> {
     checked?: boolean;
     label?: string;
+    /** Where the label goes: after the switch, or before it. */
+    labelPosition?: 'end' | 'start';
     class?: string;
 }
 declare const Toggle: import("svelte").Component<ToggleProps, {}, "checked">;

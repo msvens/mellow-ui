@@ -4,9 +4,11 @@ import type { Attachment } from 'svelte/attachments';
  * the page, so no scrolling box or dialog cuts it off, and keeps it at its anchor: below it, or
  * above when there is more room there. With
  * `matchWidth`, the panel is at least as wide as the anchor. When it fits on neither side, it
- * gets lower and scrolls, or without `shrink` covers the anchor.
+ * gets lower and scrolls, or without `shrink` covers the anchor. `align: 'end'` lines up its right
+ * edge with the anchor's instead of its left. It never goes off the screen sideways.
  */
-export declare function anchored(anchor: () => HTMLElement | undefined, { matchWidth, shrink }?: {
-    matchWidth?: boolean | undefined;
-    shrink?: boolean | undefined;
+export declare function anchored(anchor: () => HTMLElement | undefined, { matchWidth, shrink, align }?: {
+    matchWidth?: boolean;
+    shrink?: boolean;
+    align?: 'start' | 'end';
 }): Attachment<HTMLElement>;

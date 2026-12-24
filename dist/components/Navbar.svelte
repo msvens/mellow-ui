@@ -1,5 +1,6 @@
 <script module lang="ts">
 	import type { Snippet } from 'svelte';
+	import type { ClassValue } from 'svelte/elements';
 	import type { NavDisplay, NavItem, NavLink } from './navbar.js';
 
 	export interface NavbarProps {
@@ -22,6 +23,10 @@
 		display?: NavDisplay;
 		/** A lower bar. */
 		dense?: boolean;
+		/** Names the bar for screen readers, e.g. "Main". Useful when a page has more than one `<nav>`. */
+		'aria-label'?: string;
+		/** For the bar itself. Its colours and padding give way to these. */
+		class?: ClassValue;
 		/** Accessible name of the phone menu's button. */
 		menuLabel?: string;
 	}
@@ -48,7 +53,9 @@
 		leadingActions,
 		display = 'text',
 		dense = false,
-		menuLabel = 'Menu'
+		menuLabel = 'Menu',
+		'aria-label': ariaLabel,
+		class: cls
 	}: NavbarProps = $props();
 
 	const isPinned = (item: NavItem): item is NavLink => !isGroup(item) && item.pinned === true;
@@ -66,7 +73,14 @@
 	{/if}
 {/snippet}
 
-<nav class={['sticky top-0 z-50 border-b border-line bg-surface px-2', dense ? 'py-1' : 'py-2']}>
+<nav
+	aria-label={ariaLabel}
+	class={[
+		'sticky top-0 z-50 border-b soft:border-line soft:bg-surface soft:px-2',
+		dense ? 'soft:py-1' : 'soft:py-2',
+		cls
+	]}
+>
 	<div
 		class={[
 			'flex items-center justify-between gap-2 md:grid md:grid-cols-[1fr_auto_1fr]',

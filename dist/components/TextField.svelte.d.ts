@@ -13,6 +13,8 @@ interface OwnProps {
     compact?: boolean;
     /** A button beside the field, as tall as the field. */
     action?: Snippet;
+    /** Whether a multi-line field can be made taller by dragging its corner. */
+    resize?: 'vertical' | 'none';
     /** Accessible name of the clear button in a search field. */
     clearLabel?: string;
     /** For the whole field, label included. It fills its container unless this says otherwise. */

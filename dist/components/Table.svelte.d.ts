@@ -3,9 +3,14 @@ import type { TableColumn, TableDensity, TablePageLabels, TablePhoneDensity, Tab
 export interface TableProps<T> {
     data: T[];
     columns: TableColumn<T>[];
-    getRowKey: (row: T) => string | number;
+    /** A key that stays with the row when it moves. `index` is its place in `data`, for rows without an id. */
+    getRowKey: (row: T, index: number) => string | number;
     /** Shown instead of the table when there are no rows. */
     empty: string | Snippet;
+    /** While the rows are coming, e.g. "Loading…". Shown only while there are none yet. */
+    loading?: string;
+    /** Why the rows couldn't be had. Shown instead of the table, and read out. */
+    error?: string;
     /** The table's accessible name, where no heading says what it is. */
     label?: string;
     /**

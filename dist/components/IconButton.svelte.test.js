@@ -61,6 +61,12 @@ describe('IconButton', () => {
         expect(screen.getByRole('button')).toBeDisabled();
         expect(screen.queryByRole('tooltip')).toBeNull();
     });
+    it('turns its icon and says it is busy while busy', () => {
+        render(IconButton, { ...props, busy: true });
+        const button = screen.getByRole('button');
+        expect(button).toHaveAttribute('aria-busy', 'true');
+        expect(button.querySelector('.motion-safe\\:animate-spin svg')).not.toBeNull();
+    });
     it('uses the given background', () => {
         render(IconButton, { ...props, background: 'rgb(0, 0, 0)' });
         expect(screen.getByRole('button')).toHaveStyle({ backgroundColor: 'rgb(0, 0, 0)' });

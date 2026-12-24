@@ -10,10 +10,13 @@ export const choiceLabel = [
     'has-disabled:cursor-not-allowed has-disabled:opacity-50',
     fieldText
 ];
-/** The button that opens a list or a calendar. An app can give it a `--ui-dropdown-shadow`. */
+/**
+ * The button that opens a list or a calendar. An app can give it a `--ui-dropdown-shadow`. Hover
+ * shades it, as it does a button; a text field shows nothing on hover.
+ */
 export const dropdownButton = [
     'flex w-full cursor-pointer items-center gap-2 rounded border bg-surface pr-2 pl-3 text-left [box-shadow:var(--ui-dropdown-shadow)] transition-colors',
-    'hover:border-fg-muted focus-visible:border-accent focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-accent',
+    'hover:bg-surface-hover focus-visible:border-accent focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-accent',
     'disabled:pointer-events-none disabled:opacity-50',
     fieldText,
     fieldBorder

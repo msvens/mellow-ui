@@ -20,6 +20,19 @@ describe('Table', () => {
         expect(screen.queryByRole('table')).toBeNull();
         expect(screen.getByText('No players')).toBeInTheDocument();
     });
+    it('shows an error instead of the table, read out', () => {
+        render((Table), { ...props, error: 'Could not load the players' });
+        expect(screen.queryByRole('table')).toBeNull();
+        expect(screen.getByRole('alert')).toHaveTextContent('Could not load the players');
+    });
+    it('says it is loading only while there are no rows yet', async () => {
+        const { rerender } = render((Table), { ...props, data: [], loading: 'Loading…' });
+        expect(screen.getByRole('status')).toHaveTextContent('Loading…');
+        expect(screen.queryByText('No players')).toBeNull();
+        await rerender({ data });
+        expect(screen.getByRole('table')).toBeInTheDocument();
+        expect(screen.queryByText('Loading…')).toBeNull();
+    });
     it('takes a snippet for empty', () => {
         const empty = createRawSnippet(() => ({ render: () => '<b>Nothing yet</b>' }));
         render((Table), { ...props, data: [], empty });
@@ -38,6 +51,32 @@ describe('Table', () => {
         expect(header('Name')).toHaveAttribute('aria-sort', 'descending');
         await fireEvent.click(button);
         expect(shown()).toEqual(['Carl', 'Anna', 'Bo']);
+    });
+    it('shades a sortable header cell as a whole', () => {
+        render((Table), props);
+        expect(header('Name')).toHaveClass('hover:bg-surface-hover', 'relative');
+        expect(screen.getByRole('button', { name: 'Name' })).toHaveClass('after:inset-0');
+        expect(header('No')).not.toHaveClass('hover:bg-surface-hover');
+    });
+    it('keys rows by their place in the data, which sorting keeps', async () => {
+        const places = [];
+        render((Table), {
+            ...props,
+            getRowKey: (row, place) => (places.push(place), `${row.name}-${place}`)
+        });
+        await fireEvent.click(screen.getByRole('button', { name: 'Name' }));
+        expect(places.slice(-3)).toEqual([1, 2, 0]);
+    });
+    it('hides columns below a breakpoint', () => {
+        render((Table), {
+            ...props,
+            columns: [
+                { ...columns[0], hideBelow: 'sm' },
+                { ...columns[1], hideOnPhone: true }
+            ]
+        });
+        expect(header('No')).toHaveClass('hidden', 'sm:table-cell');
+        expect(header('Name')).toHaveClass('hidden', 'md:table-cell');
     });
     it('starts with the default sort', () => {
         render((Table), { ...props, defaultSort: { columnId: 'name', direction: 'asc' } });

@@ -24,7 +24,8 @@
 		locale?: string;
 		label?: string;
 		placeholder?: string;
-		labels?: DatePickerLabels;
+		/** Any left out keep their English default. */
+		labels?: Partial<DatePickerLabels>;
 		/** Name in a form. */
 		name?: string;
 		/** Less padding, for rows of controls. */
@@ -68,13 +69,7 @@
 		locale = 'en-GB',
 		label,
 		placeholder = 'Choose a date',
-		labels = {
-			previousMonth: 'Previous month',
-			nextMonth: 'Next month',
-			previousYear: 'Previous year',
-			nextYear: 'Next year',
-			clear: 'Clear'
-		},
+		labels: givenLabels,
 		name,
 		compact = false,
 		disabled = false,
@@ -82,6 +77,15 @@
 		id,
 		...rest
 	}: DatePickerProps = $props();
+
+	let labels: DatePickerLabels = $derived({
+		previousMonth: 'Previous month',
+		nextMonth: 'Next month',
+		previousYear: 'Previous year',
+		nextYear: 'Next year',
+		clear: 'Clear',
+		...givenLabels
+	});
 
 	const uid = $props.id();
 	let buttonId = $derived(id ?? uid);

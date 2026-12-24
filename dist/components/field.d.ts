@@ -6,5 +6,8 @@ export declare const fieldBorder = "border-[color-mix(in_oklab,var(--ui-line),va
 export declare const focusOutline = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 /** The label around a checkbox, a radio button or a toggle. */
 export declare const choiceLabel: string[];
-/** The button that opens a list or a calendar. An app can give it a `--ui-dropdown-shadow`. */
+/**
+ * The button that opens a list or a calendar. An app can give it a `--ui-dropdown-shadow`. Hover
+ * shades it, as it does a button; a text field shows nothing on hover.
+ */
 export declare const dropdownButton: string[];

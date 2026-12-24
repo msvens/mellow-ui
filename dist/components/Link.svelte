@@ -1,20 +1,35 @@
 <script module lang="ts">
 	import type { Snippet } from 'svelte';
-	import type { ClassValue, HTMLAnchorAttributes } from 'svelte/elements';
+	import type { ClassValue, HTMLAnchorAttributes, HTMLButtonAttributes } from 'svelte/elements';
+	import type { EitherAttributes } from './attributes.js';
 
-	export type LinkColor = 'link' | 'fg' | 'muted';
+	/** `inherit` takes the colour of the text around it, e.g. a name in a table cell. */
+	export type LinkColor = 'link' | 'fg' | 'muted' | 'inherit';
 	export type LinkUnderline = 'always' | 'hover' | 'never';
 
-	export interface LinkProps extends Omit<HTMLAnchorAttributes, 'children' | 'class' | 'href'> {
-		href: string;
+	interface OwnProps {
 		children: Snippet;
 		color?: LinkColor;
 		underline?: LinkUnderline;
 		class?: ClassValue;
 	}
+
+	type Taken = keyof OwnProps;
+
+	/**
+	 * Without `href` it is a button that looks like a link, for an action in running text that isn't
+	 * navigation, such as showing more. `H` follows from `href`, as in `ButtonProps`.
+	 */
+	export type LinkProps<H extends string | undefined = string | undefined> = OwnProps & {
+		href?: H;
+	} & ([H] extends [undefined]
+			? Omit<HTMLButtonAttributes, Taken> & { href?: undefined }
+			: string extends H
+				? EitherAttributes<HTMLButtonAttributes, HTMLAnchorAttributes, Taken | 'href'>
+				: Omit<HTMLAnchorAttributes, Taken | 'href'>);
 </script>
 
-<script lang="ts">
+<script lang="ts" generics="H extends string | undefined = undefined">
 	let {
 		href,
 		children,
@@ -22,12 +37,13 @@
 		underline = 'hover',
 		class: cls = '',
 		...rest
-	}: LinkProps = $props();
+	}: LinkProps<H> = $props();
 
 	const colorClasses: Record<LinkColor, string> = {
 		link: 'soft:text-link hover:soft:text-link/80',
 		fg: 'soft:text-fg hover:soft:text-fg/80',
-		muted: 'soft:text-fg-muted hover:soft:text-fg'
+		muted: 'soft:text-fg-muted hover:soft:text-fg',
+		inherit: 'soft:text-inherit'
 	};
 
 	const underlineClasses: Record<LinkUnderline, string> = {
@@ -35,17 +51,29 @@
 		hover: 'hover:soft:underline',
 		never: 'soft:no-underline'
 	};
-</script>
 
-<a
-	{...rest}
-	{href}
-	class={[
+	// A plain `rest as …` is too complex for TypeScript.
+	const loose = (props: object): unknown => props;
+	let attributes = $derived(loose(rest));
+
+	let classes = $derived([
 		'rounded-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
 		colorClasses[color],
 		underlineClasses[underline],
 		cls
-	]}
->
-	{@render children()}
-</a>
+	]);
+</script>
+
+{#if href !== undefined}
+	<a {...attributes as HTMLAnchorAttributes} {href} class={classes}>
+		{@render children()}
+	</a>
+{:else}
+	<button
+		type="button"
+		{...attributes as HTMLButtonAttributes}
+		class={['cursor-pointer text-left', classes]}
+	>
+		{@render children()}
+	</button>
+{/if}

@@ -1,4 +1,5 @@
 import type { Snippet } from 'svelte';
+import type { ClassValue } from 'svelte/elements';
 import type { NavDisplay, NavItem } from './navbar.js';
 export interface NavbarProps {
     /** Where the brand links to. */
@@ -20,6 +21,10 @@ export interface NavbarProps {
     display?: NavDisplay;
     /** A lower bar. */
     dense?: boolean;
+    /** Names the bar for screen readers, e.g. "Main". Useful when a page has more than one `<nav>`. */
+    'aria-label'?: string;
+    /** For the bar itself. Its colours and padding give way to these. */
+    class?: ClassValue;
     /** Accessible name of the phone menu's button. */
     menuLabel?: string;
 }

@@ -17,6 +17,8 @@ interface OwnProps {
     /** Milliseconds of hover or focus before the tooltip shows. */
     delay?: number;
     size?: IconButtonSize;
+    /** Turns the icon while something runs, e.g. a refresh, and tells screen readers it is busy. */
+    busy?: boolean;
     /** Any CSS colour, for a button on top of an image. The icon then inherits its colour. */
     background?: string;
     class?: string;

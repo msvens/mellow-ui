@@ -9,7 +9,8 @@
 		placeholder?: string;
 		/** A search field above the options, for long lists. */
 		search?: boolean;
-		labels?: SelectLabels;
+		/** Any left out keep their English default. */
+		labels?: Partial<SelectLabels>;
 		/** Name in a form. */
 		name?: string;
 		/** Less padding, for rows of controls. */
@@ -31,7 +32,8 @@
 			? { multiple: true; value?: T[]; onchange?: (value: T[]) => void }
 			: {
 					multiple?: false;
-					value?: T;
+					/** `null` or `undefined`: nothing chosen. */
+					value?: T | null;
 					/** Called when the visitor chooses something, with the new value. */
 					onchange?: (value: T) => void;
 				});
@@ -53,11 +55,7 @@
 		label,
 		placeholder = 'Select…',
 		search = false,
-		labels = {
-			search: 'Search',
-			noResults: 'Nothing found',
-			count: (shown, total) => `${shown} of ${total}`
-		},
+		labels: givenLabels,
 		name,
 		compact = false,
 		disabled = false,
@@ -65,6 +63,13 @@
 		id,
 		...rest
 	}: SelectProps<T, M> = $props();
+
+	let labels: SelectLabels = $derived({
+		search: 'Search',
+		noResults: 'Nothing found',
+		count: (shown, total) => `${shown} of ${total}`,
+		...givenLabels
+	});
 
 	const uid = $props.id();
 	let buttonId = $derived(id ?? uid);
@@ -83,7 +88,7 @@
 	let list = $state<HTMLElement>();
 
 	let chosen = $derived(
-		(multiple ? ((value as T[] | undefined) ?? []) : value === undefined ? [] : [value]) as T[]
+		(multiple ? ((value as T[] | undefined) ?? []) : value == null ? [] : [value]) as T[]
 	);
 	let shown = $derived(searchOptions(options, searched));
 	let runs = $derived(groupOptions(shown));
@@ -210,6 +215,7 @@
 		id={optionId(index)}
 		tabindex="-1"
 		disabled={option.disabled}
+		title={option.title}
 		aria-selected={selected}
 		onclick={() => choose(index)}
 		onpointermove={() => (active = index)}

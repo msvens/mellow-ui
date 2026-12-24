@@ -24,6 +24,16 @@ describe('Select', () => {
         await rerender({ value: 3 });
         expect(trigger()).toHaveTextContent('Clara');
         expect(trigger()).toHaveAccessibleName('Player');
+        await rerender({ value: null });
+        expect(trigger()).toHaveTextContent('Anyone');
+    });
+    it('gives an option its title', async () => {
+        render((Select), {
+            label: 'Player',
+            options: [{ value: 1, label: 'Stockholms SF', title: 'Stockholms Schackförbund' }]
+        });
+        await fireEvent.click(trigger());
+        expect(option('Stockholms SF')).toHaveAttribute('title', 'Stockholms Schackförbund');
     });
     it('chooses with the mouse, and closes', async () => {
         const bound = $state({});
@@ -144,6 +154,13 @@ describe('Select', () => {
             await key('Escape');
             await fireEvent.click(trigger());
             expect(screen.getAllByRole('option')).toHaveLength(3);
+        });
+        it('keeps the English default of any label left out', async () => {
+            render((Select), { ...props, labels: { noResults: 'Inga träffar' } });
+            await fireEvent.click(trigger());
+            expect(field()).toHaveAccessibleName('Search');
+            await fireEvent.input(field(), { target: { value: 'zzz' } });
+            expect(screen.getByText('Inga träffar')).toBeInTheDocument();
         });
     });
 });

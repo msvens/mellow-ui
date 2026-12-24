@@ -12,9 +12,14 @@
 	export interface TableProps<T> {
 		data: T[];
 		columns: TableColumn<T>[];
-		getRowKey: (row: T) => string | number;
+		/** A key that stays with the row when it moves. `index` is its place in `data`, for rows without an id. */
+		getRowKey: (row: T, index: number) => string | number;
 		/** Shown instead of the table when there are no rows. */
 		empty: string | Snippet;
+		/** While the rows are coming, e.g. "Loading…". Shown only while there are none yet. */
+		loading?: string;
+		/** Why the rows couldn't be had. Shown instead of the table, and read out. */
+		error?: string;
 		/** The table's accessible name, where no heading says what it is. */
 		label?: string;
 		/**
@@ -44,6 +49,7 @@
 
 <script lang="ts" generics="T">
 	import { untrack } from 'svelte';
+	import Notice from './Notice.svelte';
 	import Pagination from './Pagination.svelte';
 	import { cellText, clampPage, nextSort, pageCount, sortRows } from './table.js';
 
@@ -51,6 +57,8 @@
 		data,
 		columns,
 		getRowKey,
+		loading,
+		error,
 		empty,
 		label,
 		onRowClick,
@@ -75,6 +83,8 @@
 	let requestedPage = $state(1);
 
 	let sorted = $derived(sortRows(data, columns, sort));
+	/** Each row's place in `data`, which sorting doesn't change. */
+	let places = $derived(new Map(data.map((row, place) => [row, place])));
 	let pages = $derived(pageSize ? pageCount(data.length, pageSize) : 1);
 	let page = $derived(pageSize ? clampPage(requestedPage, data.length, pageSize) : 1);
 	let offset = $derived(pageSize ? (page - 1) * pageSize : 0);
@@ -112,7 +122,9 @@
 			padding[density],
 			alignment[column.align ?? 'left'],
 			column.noWrap && 'whitespace-nowrap',
-			column.hideOnPhone && 'hidden md:table-cell',
+			column.hideBelow === 'sm'
+				? 'hidden sm:table-cell'
+				: (column.hideBelow === 'md' || column.hideOnPhone) && 'hidden md:table-cell',
 			column.sticky && pinned[column.sticky]
 		];
 	}
@@ -138,7 +150,11 @@
 	}
 </script>
 
-{#if data.length === 0}
+{#if error}
+	<Notice variant="line" tone="error" live class={cls}>{error}</Notice>
+{:else if loading && data.length === 0}
+	<Notice variant="line" live class={cls}>{loading}</Notice>
+{:else if data.length === 0}
 	{#if typeof empty === 'string'}
 		<p class={['soft:py-8 soft:text-center soft:text-fg-muted', cls]}>{empty}</p>
 	{:else}
@@ -174,7 +190,14 @@
 								scope="col"
 								style:width={column.width}
 								aria-sort={ariaSort(column)}
-								class={[cellClasses(column), 'font-medium text-fg-muted', column.headerClass]}
+								class={[
+									cellClasses(column),
+									'font-medium text-fg-muted',
+									// The button covers the whole cell, so all of it can be clicked and is shaded.
+									column.sortValue && 'hover:bg-surface-hover',
+									column.sortValue && !column.sticky && 'relative',
+									column.headerClass
+								]}
 							>
 								{#if column.sortValue}
 									<!-- The arrow's space is always there, so sorting doesn't move anything. It is
@@ -183,7 +206,7 @@
 										type="button"
 										onclick={() => sortBy(column)}
 										class={[
-											'inline-flex cursor-pointer items-center gap-1 rounded-sm align-bottom hover:text-fg focus-visible:outline-2 focus-visible:outline-accent',
+											'inline-flex cursor-pointer items-center gap-1 rounded-sm align-bottom after:absolute after:inset-0 hover:text-fg focus-visible:outline-2 focus-visible:outline-accent',
 											column.align === 'right' && 'flex-row-reverse'
 										]}
 									>
@@ -208,7 +231,7 @@
 					</tr>
 				</thead>
 				<tbody>
-					{#each visible as row, index (getRowKey(row))}
+					{#each visible as row, index (getRowKey(row, places.get(row)!))}
 						<tr
 							onclick={onRowClick ? (event) => rowClick(event, row) : undefined}
 							class={[

@@ -7,7 +7,8 @@ interface OwnProps<T> {
     placeholder?: string;
     /** A search field above the options, for long lists. */
     search?: boolean;
-    labels?: SelectLabels;
+    /** Any left out keep their English default. */
+    labels?: Partial<SelectLabels>;
     /** Name in a form. */
     name?: string;
     /** Less padding, for rows of controls. */
@@ -29,7 +30,8 @@ export type SelectProps<T, M extends boolean = boolean> = OwnProps<T> & Omit<HTM
     onchange?: (value: T[]) => void;
 } : {
     multiple?: false;
-    value?: T;
+    /** `null` or `undefined`: nothing chosen. */
+    value?: T | null;
     /** Called when the visitor chooses something, with the new value. */
     onchange?: (value: T) => void;
 });

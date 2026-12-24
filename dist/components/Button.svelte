@@ -62,16 +62,14 @@
 			contained: 'soft:bg-accent soft:text-on-accent hover:soft:bg-accent/90'
 		},
 		warning: {
-			text: 'soft:text-amber-700 hover:soft:bg-amber-500/10 dark:soft:text-amber-400',
-			outlined:
-				'soft:border-amber-500 soft:text-amber-700 hover:soft:bg-amber-500/10 dark:soft:text-amber-400',
-			contained: 'soft:bg-amber-400 soft:text-black hover:soft:bg-amber-500'
+			text: 'soft:text-warning-text hover:soft:bg-warning-line/10',
+			outlined: 'soft:border-warning-line soft:text-warning-text hover:soft:bg-warning-line/10',
+			contained: 'soft:bg-warning soft:text-on-warning hover:soft:bg-warning-hover'
 		},
 		error: {
-			text: 'soft:text-red-600 hover:soft:bg-red-500/10 dark:soft:text-red-400',
-			outlined:
-				'soft:border-red-500 soft:text-red-600 hover:soft:bg-red-500/10 dark:soft:text-red-400',
-			contained: 'soft:bg-red-600 soft:text-white hover:soft:bg-red-700'
+			text: 'soft:text-danger-text hover:soft:bg-danger-line/10',
+			outlined: 'soft:border-danger-line soft:text-danger-text hover:soft:bg-danger-line/10',
+			contained: 'soft:bg-danger soft:text-on-danger hover:soft:bg-danger-hover'
 		}
 	};
 

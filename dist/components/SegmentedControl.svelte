@@ -1,0 +1,102 @@
+<script module lang="ts">
+	import type { IconSource } from 'svelte-hero-icons';
+
+	export interface SegmentedOption<T> {
+		value: T;
+		/** Also the accessible name when there is an icon. */
+		label: string;
+		/** Shown instead of the label, which screen readers still get. */
+		icon?: IconSource;
+		/** Shown on hover. */
+		title?: string;
+		disabled?: boolean;
+	}
+
+	/** One outline around all the options, or a chip for each. */
+	export type SegmentedVariant = 'joined' | 'chips';
+
+	export interface SegmentedControlProps<T> {
+		options: readonly SegmentedOption<T>[];
+		value?: T;
+		/** Called when the visitor chooses an option, with its value. */
+		onchange?: (value: T) => void;
+		/** Names the group for screen readers, e.g. "Font size". */
+		label: string;
+		variant?: SegmentedVariant;
+		/** Name in a form. */
+		name?: string;
+		disabled?: boolean;
+		class?: string;
+	}
+</script>
+
+<script lang="ts" generics="T extends string | number">
+	/**
+	 * One choice out of a few, all in view, that takes effect at once. Radio buttons underneath, so
+	 * the arrow keys and forms work as with `RadioGroup`.
+	 */
+	import { Icon } from 'svelte-hero-icons';
+
+	const uid = $props.id();
+
+	let {
+		options,
+		value = $bindable(),
+		onchange,
+		label,
+		variant = 'joined',
+		// The browser groups by name, so two groups must not share one by accident.
+		name = uid,
+		disabled = false,
+		class: cls = ''
+	}: SegmentedControlProps<T> = $props();
+
+	const looks: Record<SegmentedVariant, { group: string; option: string }> = {
+		joined: {
+			group:
+				'inline-flex overflow-hidden rounded border border-[color-mix(in_oklab,var(--ui-line),var(--ui-fg)_15%)]',
+			option: [
+				'not-first:border-l not-first:border-[color-mix(in_oklab,var(--ui-line),var(--ui-fg)_15%)]',
+				'px-3 py-1.5 text-fg not-has-checked:hover:bg-surface-hover',
+				'has-checked:bg-accent has-checked:text-on-accent'
+			].join(' ')
+		},
+		chips: {
+			group: 'flex flex-wrap gap-1',
+			option: [
+				'rounded px-2.5 py-1 text-fg-muted not-has-checked:hover:bg-surface-hover hover:text-fg',
+				'has-checked:bg-surface-hover has-checked:font-medium has-checked:text-fg'
+			].join(' ')
+		}
+	};
+</script>
+
+<div role="radiogroup" aria-label={label} class={[looks[variant].group, cls]}>
+	{#each options as option (option.value)}
+		<label
+			title={option.title}
+			class={[
+				'relative flex cursor-pointer items-center justify-center gap-1.5 text-xs leading-5 transition-colors select-none md:text-sm',
+				'has-focus-visible:z-10 has-focus-visible:outline-2 has-focus-visible:-outline-offset-2 has-focus-visible:outline-accent',
+				'has-disabled:cursor-not-allowed has-disabled:opacity-50',
+				looks[variant].option
+			]}
+		>
+			<input
+				type="radio"
+				{name}
+				value={option.value}
+				disabled={disabled || option.disabled}
+				bind:group={value}
+				onchange={() => onchange?.(option.value)}
+				class="sr-only"
+			/>
+			{#if option.icon}
+				<Icon src={option.icon} class="size-4" aria-hidden="true" />
+				<span class="sr-only">{option.label}</span>
+			{:else}
+				{option.label}
+			{/if}
+		</label>
+	{/each}
+</div>

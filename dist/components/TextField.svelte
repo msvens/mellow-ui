@@ -15,6 +15,8 @@
 		compact?: boolean;
 		/** A button beside the field, as tall as the field. */
 		action?: Snippet;
+		/** Whether a multi-line field can be made taller by dragging its corner. */
+		resize?: 'vertical' | 'none';
 		/** Accessible name of the clear button in a search field. */
 		clearLabel?: string;
 		/** For the whole field, label included. It fills its container unless this says otherwise. */
@@ -49,6 +51,7 @@
 		class: cls = '',
 		id,
 		rows,
+		resize = 'vertical',
 		...rest
 	}: TextFieldProps<R> = $props();
 
@@ -96,8 +99,8 @@
 		compact ? 'py-1.5' : 'py-2',
 		search ? 'pr-8 pl-8 [&::-webkit-search-cancel-button]:hidden' : 'px-3',
 		error
-			? 'border-red-500 focus:outline-red-500'
-			: [fieldBorder, 'hover:border-fg-muted focus:border-accent focus:outline-accent']
+			? 'border-danger-line focus:outline-danger-line'
+			: [fieldBorder, 'focus:border-accent focus:outline-accent']
 	]);
 </script>
 
@@ -114,7 +117,7 @@
 					{...shared}
 					{rows}
 					bind:value
-					class={classes}></textarea>
+					class={[classes, resize === 'none' && 'resize-none']}></textarea>
 			{:else}
 				{#if search}
 					<Icon
@@ -146,7 +149,7 @@
 		{@render action?.()}
 	</div>
 	{#if error}
-		<p id="{fieldId}-error" class="mt-1 text-xs text-red-600 dark:text-red-400">{error}</p>
+		<p id="{fieldId}-error" class="mt-1 text-xs text-danger-text">{error}</p>
 	{:else if hint}
 		<p id="{fieldId}-hint" class="mt-1 text-xs text-fg-muted">{hint}</p>
 	{/if}

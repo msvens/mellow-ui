@@ -41,6 +41,13 @@ describe('TextField', () => {
         await fireEvent.input(field, { target: { value: 'b' } });
         expect(props.value).toBe('b');
     });
+    it('lets a textarea be made taller unless told not to', () => {
+        const { unmount } = render(TextField, { label: 'Notes', rows: 4 });
+        expect(screen.getByRole('textbox')).not.toHaveClass('resize-none');
+        unmount();
+        render(TextField, { label: 'Notes', rows: 4, resize: 'none' });
+        expect(screen.getByRole('textbox')).toHaveClass('resize-none');
+    });
     it('describes the field with the hint, or with the error instead', async () => {
         const { rerender } = render(TextField, { label: 'Email', hint: 'For sign-in' });
         const field = screen.getByLabelText('Email');

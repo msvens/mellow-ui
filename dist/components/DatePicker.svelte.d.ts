@@ -21,7 +21,8 @@ interface OwnProps {
     locale?: string;
     label?: string;
     placeholder?: string;
-    labels?: DatePickerLabels;
+    /** Any left out keep their English default. */
+    labels?: Partial<DatePickerLabels>;
     /** Name in a form. */
     name?: string;
     /** Less padding, for rows of controls. */
