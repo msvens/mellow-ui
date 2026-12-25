@@ -11,7 +11,9 @@ export interface TableSort {
     direction: 'asc' | 'desc';
 }
 export interface TableColumn<T> {
+    /** Unique among the columns. `defaultSort` names one. */
     id: string;
+    /** The header's text. */
     header?: string;
     /** For a header that needs markup. Gets its column, so one snippet can serve several. */
     headerSnippet?: Snippet<[TableColumn<T>]>;
@@ -19,7 +21,9 @@ export interface TableColumn<T> {
     accessor?: keyof T | ((row: T) => unknown);
     /** For a cell that needs markup, such as a link. Wins over `accessor`. */
     cell?: Snippet<[T]>;
+    /** Of the header and the cells. `right` for numbers. */
     align?: TableAlign;
+    /** Keeps the cells on one line. */
     noWrap?: boolean;
     /** Hides the column below `md`. The same as `hideBelow: 'md'`. */
     hideOnPhone?: boolean;
@@ -29,7 +33,9 @@ export interface TableColumn<T> {
     sticky?: 'left' | 'right';
     /** CSS width, e.g. `28%`. */
     width?: string;
+    /** For the header cell. */
     headerClass?: string;
+    /** For each cell in the column. */
     cellClass?: string;
     /** Makes the column sortable, by this value. Rows without one always come last. */
     sortValue?: (row: T) => string | number | null | undefined;

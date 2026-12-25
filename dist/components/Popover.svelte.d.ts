@@ -1,9 +1,13 @@
 import type { Snippet } from 'svelte';
 /** Spread these on the button in `trigger`. */
 export interface PopoverTriggerProps {
+    /** Whether the panel is open. */
     'aria-expanded': boolean;
+    /** Says that it opens a dialog. */
     'aria-haspopup': 'dialog';
+    /** The panel's id, while it is open. */
     'aria-controls': string | undefined;
+    /** Opens or closes the panel. */
     onclick: () => void;
 }
 export interface PopoverProps {
@@ -11,6 +15,7 @@ export interface PopoverProps {
     children: Snippet;
     /** Names the panel for screen readers, e.g. "Legend" or the day it shows. */
     label: string;
+    /** Whether the panel is showing. Bind it to open it from code, as with `anchor`. */
     open?: boolean;
     /** The button that opens it. Spread the props it gets on that button. */
     trigger?: Snippet<[PopoverTriggerProps]>;

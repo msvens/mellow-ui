@@ -6,6 +6,7 @@
 	interface OwnProps {
 		/** A number for `type="number"`. */
 		value?: string | number | null;
+		/** Above the field, and its accessible name. */
 		label?: string;
 		/** Help below the field. An error takes its place. */
 		hint?: string;
@@ -24,10 +25,12 @@
 	}
 
 	/**
-	 * With `rows` it is a multi-line field. Other attributes go to the element. `R` follows from
-	 * `rows`, as `H` does in `ButtonProps`.
+	 * With `rows` it is a multi-line field. Other attributes go to the element.
+	 *
+	 * `R` follows from `rows`, as `H` does in `ButtonProps`.
 	 */
 	export type TextFieldProps<R extends number | undefined = number | undefined> = OwnProps & {
+		/** Makes it a multi-line field, this many lines tall. */
 		rows?: R;
 	} & ([R] extends [undefined]
 			? Omit<HTMLInputAttributes, keyof OwnProps> & { rows?: undefined }

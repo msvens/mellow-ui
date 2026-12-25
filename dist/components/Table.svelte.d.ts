@@ -1,7 +1,9 @@
 import type { Snippet } from 'svelte';
 import type { TableColumn, TableDensity, TablePageLabels, TablePhoneDensity, TablePhoneLayout, TableSort } from './table.js';
 export interface TableProps<T> {
+    /** The rows, in their original order. */
     data: T[];
+    /** In order. Each says what goes in its cells. */
     columns: TableColumn<T>[];
     /** A key that stays with the row when it moves. `index` is its place in `data`, for rows without an id. */
     getRowKey: (row: T, index: number) => string | number;
@@ -31,13 +33,19 @@ export interface TableProps<T> {
     defaultSort?: TableSort;
     /** Rows per page. Without it every row is shown. */
     pageSize?: number;
+    /**
+     * The page buttons' accessible names and the range text, for another language. Only with
+     * `pageSize`.
+     */
     pageLabels?: TablePageLabels;
     density?: TableDensity;
     phoneDensity?: TablePhoneDensity;
     phoneLayout?: TablePhoneLayout;
+    /** Shades every other row. */
     striped?: boolean;
     /** Highlight the row under the pointer. */
     hover?: boolean;
+    /** For what is shown: the table, or the loading, error or empty text. */
     class?: string;
 }
 declare function $$render<T>(): {

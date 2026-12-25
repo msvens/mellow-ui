@@ -4,6 +4,7 @@ import type { NavDisplay, NavItem } from './navbar.js';
 export interface NavbarProps {
     /** Where the brand links to. */
     href?: string;
+    /** The app's name or logo, at the start of the bar. */
     brand: Snippet;
     /** The brand's accessible name, when its content reads badly: a logo, or stacked lines. */
     brandLabel?: string;
@@ -21,6 +22,17 @@ export interface NavbarProps {
     display?: NavDisplay;
     /** A lower bar. */
     dense?: boolean;
+    /**
+     * `sticky` scrolls with the page, so it moves when the page bounces at the top or bottom, as on
+     * macOS and iOS. `fixed` is pinned to the window and stays put; the bar then keeps its own space
+     * free below it, so the page needs no spacer.
+     */
+    position?: 'sticky' | 'fixed';
+    /**
+     * The page shows faintly through the bar as it scrolls under it. `--ui-navbar-opacity` and
+     * `--ui-navbar-blur` in the theme say how much.
+     */
+    translucent?: boolean;
     /** Names the bar for screen readers, e.g. "Main". Useful when a page has more than one `<nav>`. */
     'aria-label'?: string;
     /** For the bar itself. Its colours and padding give way to these. */

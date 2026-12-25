@@ -7,11 +7,15 @@ export type CarouselVariant = 'flip' | 'full';
 export interface CarouselLabels {
     /** The carousel's accessible name. */
     name: string;
+    /** The button that starts the rotation. */
     start: string;
+    /** The button that pauses it. */
     pause: string;
 }
 export interface CarouselProps<T, K extends string | number> {
+    /** One card each. */
     items: T[];
+    /** A key that stays with the item. `current` is one of these. */
     getKey: (item: T) => K;
     /**
      * What is on a card, given the item and the card's width and height in pixels. It is drawn on both sides
@@ -27,6 +31,10 @@ export interface CarouselProps<T, K extends string | number> {
     aspectRatio?: number | string;
     /** Height of the cards in pixels. */
     cardSize?: number;
+    /**
+     * Height of the cards in pixels on phones.
+     * @default 120 for `flip`, 190 for `full`, at most `cardSize`
+     */
     phoneCardSize?: number;
     /**
      * The most cards in the ring at once. A longer list passes through them. When left out, `full`
@@ -37,7 +45,9 @@ export interface CarouselProps<T, K extends string | number> {
     speed?: number;
     /** Key of the item in front. Bind it to remember the position, or set it to turn the ring. */
     current?: K;
+    /** Accessible names, for another language. */
     labels?: CarouselLabels;
+    /** For the carousel, e.g. its margin. */
     class?: string;
 }
 declare function $$render<T, K extends string | number>(): {

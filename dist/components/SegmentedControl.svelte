@@ -3,6 +3,7 @@
 	import type { IconSource } from 'svelte-hero-icons';
 
 	export interface SegmentedOption<T> {
+		/** What `value` becomes when it is chosen. */
 		value: T;
 		/** Also the accessible name when there is an icon. */
 		label: string;
@@ -10,6 +11,7 @@
 		icon?: IconSource;
 		/** Shown on hover. */
 		title?: string;
+		/** It can't be chosen. */
 		disabled?: boolean;
 	}
 
@@ -17,7 +19,9 @@
 	export type SegmentedVariant = 'joined' | 'chips';
 
 	export interface SegmentedControlProps<T> {
+		/** The choices, in order. */
 		options: readonly SegmentedOption<T>[];
+		/** The chosen option's value. Bind it, or use `onchange`. */
 		value?: T;
 		/** Called when the visitor chooses an option, with its value. */
 		onchange?: (value: T) => void;
@@ -31,7 +35,9 @@
 		variant?: SegmentedVariant;
 		/** Name in a form. */
 		name?: string;
+		/** None can be chosen. */
 		disabled?: boolean;
+		/** For the group. */
 		class?: string;
 	}
 </script>

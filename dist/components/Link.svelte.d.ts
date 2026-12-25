@@ -5,17 +5,27 @@ import type { EitherAttributes } from './attributes.js';
 export type LinkColor = 'link' | 'fg' | 'muted' | 'inherit';
 export type LinkUnderline = 'always' | 'hover' | 'never';
 interface OwnProps {
+    /** The text. */
     children: Snippet;
+    /**
+     * `link` is the accent; `fg` and `muted` are the colours of text, for links that shouldn't
+     * stand out. `inherit` takes the colour of the text around it, e.g. a name in a table cell.
+     */
     color?: LinkColor;
+    /** When it is underlined. */
     underline?: LinkUnderline;
+    /** For the link. */
     class?: ClassValue;
 }
 type Taken = keyof OwnProps;
 /**
  * Without `href` it is a button that looks like a link, for an action in running text that isn't
- * navigation, such as showing more. `H` follows from `href`, as in `ButtonProps`.
+ * navigation, such as showing more.
+ *
+ * `H` follows from `href`, as in `ButtonProps`.
  */
 export type LinkProps<H extends string | undefined = string | undefined> = OwnProps & {
+    /** Where it goes. Without it, it is a button. */
     href?: H;
 } & ([H] extends [undefined] ? Omit<HTMLButtonAttributes, Taken> & {
     href?: undefined;

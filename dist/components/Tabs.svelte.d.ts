@@ -1,13 +1,17 @@
 export interface TabItem<T> {
+    /** What `value` becomes when it is chosen. */
     value: T;
+    /** Its text. */
     label: string;
     /** A second, smaller line, e.g. a round's date. */
     sublabel?: string;
     /** Makes the tabs links, for tabs that are pages. Give it to all of them or none. */
     href?: string;
+    /** It can't be chosen. */
     disabled?: boolean;
 }
 export interface TabsProps<T> {
+    /** The tabs, in order. */
     items: readonly TabItem<T>[];
     /** The chosen tab. For links, the current page's. */
     value?: T;
@@ -17,6 +21,7 @@ export interface TabsProps<T> {
     label: string;
     /** Less padding and smaller text. */
     compact?: boolean;
+    /** For the strip. */
     class?: string;
 }
 declare function $$render<T extends string | number>(): {

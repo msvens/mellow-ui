@@ -5,30 +5,37 @@ import type { IconSource } from 'svelte-hero-icons';
 import type { TooltipPlacement } from './Tooltip.svelte';
 export type IconButtonSize = 'small' | 'medium' | 'large';
 interface OwnProps {
+    /** A Heroicon from `svelte-hero-icons`. Or give `children`. */
     icon?: IconSource;
     /** Content that is not an icon, such as an emoji flag. */
     children?: Snippet;
     /** Tooltip text, and the accessible name unless `aria-label` is given. */
     title: string;
+    /** Called on a click, with its event. */
     onclick?: (event: MouseEvent) => void;
     /** For buttons only; a link can't be disabled. */
     disabled?: boolean;
+    /** Where the tooltip goes. */
     tooltipPlacement?: TooltipPlacement;
     /** Milliseconds of hover or focus before the tooltip shows. */
     delay?: number;
+    /** 32, 40 or 48 pixels square. */
     size?: IconButtonSize;
     /** Turns the icon while something runs, e.g. a refresh, and tells screen readers it is busy. */
     busy?: boolean;
     /** Any CSS colour, for a button on top of an image. The icon then inherits its colour. */
     background?: string;
+    /** For the button, e.g. its margin. */
     class?: string;
 }
 type Taken = keyof OwnProps | 'style' | 'onmouseenter' | 'onmouseleave' | 'onfocus' | 'onblur';
 /**
- * With `href` it is a link that looks like a button. Other attributes go to the element. `H`
- * follows from `href`, as in `ButtonProps`.
+ * With `href` it is a link that looks like a button. Other attributes go to the element.
+ *
+ * `H` follows from `href`, as in `ButtonProps`.
  */
 export type IconButtonProps<H extends string | undefined = string | undefined> = OwnProps & {
+    /** Makes it a link, to here. */
     href?: H;
 } & ([H] extends [undefined] ? Omit<HTMLButtonAttributes, Taken> & {
     href?: undefined;

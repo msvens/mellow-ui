@@ -1,7 +1,9 @@
 import type { HTMLButtonAttributes } from 'svelte/elements';
 import type { SelectLabels, SelectOption } from './select.js';
 interface OwnProps<T> {
+    /** The choices, in order. */
     options: readonly SelectOption<T>[];
+    /** Above the field, and its accessible name. */
     label?: string;
     /** Shown when nothing is chosen. */
     placeholder?: string;
@@ -13,13 +15,15 @@ interface OwnProps<T> {
     name?: string;
     /** Less padding, for rows of controls. */
     compact?: boolean;
+    /** The field can't be used. */
     disabled?: boolean;
     /** For the whole field, label included. It fills its container unless this says otherwise. */
     class?: string;
 }
 /**
- * Other attributes go to the button. Without a `label`, give an `aria-label`. `M` follows from
- * `multiple`, as `H` does from `href` in `ButtonProps`.
+ * Other attributes go to the button. Without a `label`, give an `aria-label`.
+ *
+ * `M` follows from `multiple`, as `H` does from `href` in `ButtonProps`.
  */
 export type SelectProps<T, M extends boolean = boolean> = OwnProps<T> & Omit<HTMLButtonAttributes, keyof OwnProps<T> | 'value' | 'onchange' | 'children' | 'type'> & {
     /** Lets the visitor pick several. `value` is then an array. */

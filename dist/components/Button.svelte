@@ -7,12 +7,23 @@
 	export type ButtonColor = 'default' | 'primary' | 'warning' | 'error';
 
 	interface OwnProps {
+		/** The label. */
 		children: Snippet;
+		/**
+		 * `contained` is filled, `outlined` has a border, `text` has neither, for the least
+		 * important actions.
+		 */
 		variant?: ButtonVariant;
+		/**
+		 * `primary` for the main action of a page or dialog; `warning` and `error` for one with
+		 * consequences, such as deleting.
+		 */
 		color?: ButtonColor;
+		/** As wide as its container. */
 		fullWidth?: boolean;
 		/** Smaller padding and text, for rows of controls. */
 		compact?: boolean;
+		/** For the button, e.g. its margin. */
 		class?: string;
 	}
 
@@ -23,6 +34,7 @@
 	 * tell which one it is when `href` is left out, and event handlers get no types.
 	 */
 	export type ButtonProps<H extends string | undefined = string | undefined> = OwnProps & {
+		/** Makes it a link, to here. */
 		href?: H;
 	} & ([H] extends [undefined]
 			? Omit<HTMLButtonAttributes, keyof OwnProps> & { href?: undefined }

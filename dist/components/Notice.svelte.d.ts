@@ -5,6 +5,7 @@ export type NoticeTone = 'muted' | 'info' | 'success' | 'warning' | 'error';
 export type NoticeVariant = 'box' | 'line';
 /** Other attributes go to the element. */
 export interface NoticeProps extends Omit<HTMLAttributes<HTMLDivElement>, 'class' | 'children'> {
+    /** The message. It may hold links. */
     children: Snippet;
     /** `info` for a box, `muted` for a line, unless given. */
     tone?: NoticeTone;
@@ -18,6 +19,7 @@ export interface NoticeProps extends Omit<HTMLAttributes<HTMLDivElement>, 'class
      * as a failed save. A notice that is there from the start doesn't need it.
      */
     live?: boolean;
+    /** For the box or line, e.g. its margin. */
     class?: string;
 }
 declare const Notice: import("svelte").Component<NoticeProps, {}, "">;
