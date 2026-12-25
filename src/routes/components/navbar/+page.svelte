@@ -11,12 +11,14 @@
 	let display = $state<NavDisplay>('text');
 	let dense = $state(false);
 	let leading = $state(false);
+	let position = $state<'sticky' | 'fixed'>('sticky');
+	let translucent = $state(false);
 	let width = $state<keyof typeof widths>('desktop');
 
 	let available = $state(0);
 	let scale = $derived(Math.min(1, available / widths[width]));
 	let src = $derived(
-		`${resolve('/components/navbar/demo')}?display=${display}${dense ? '&dense' : ''}${leading ? '&leading' : ''}`
+		`${resolve('/components/navbar/demo')}?display=${display}${dense ? '&dense' : ''}${leading ? '&leading' : ''}${position === 'fixed' ? '&position=fixed' : ''}${translucent ? '&translucent' : ''}`
 	);
 
 	let code = $derived(`<Navbar
@@ -33,7 +35,7 @@
 			items: [{ href: '/guide', label: 'Guide', icon: BookOpen }]
 		}
 	]}
-	display="${display}"${dense ? '\n	dense' : ''}
+	display="${display}"${dense ? '\n	dense' : ''}${position === 'fixed' ? '\n	position="fixed"' : ''}${translucent ? '\n	translucent' : ''}
 >
 	{#snippet brand()}my app{/snippet}
 	{#snippet ${leading ? 'leadingActions' : 'actions'}()}<IconButton icon={User} title="Account" />{/snippet}
@@ -75,6 +77,8 @@
 	<Select label="display" options={displays} bind:value={display} />
 	<Checkbox label="dense" bind:checked={dense} />
 	<Checkbox label="leadingActions" bind:checked={leading} />
+	<Select label="position" options={['sticky', 'fixed']} bind:value={position} />
+	<Checkbox label="translucent" bind:checked={translucent} />
 </div>
 <div
 	bind:clientWidth={available}
@@ -111,5 +115,13 @@
 	<li>
 		<code>brand</code> and <code>actions</code> are snippets, so they can hold anything. Set
 		<code>brandLabel</code> if the brand is only an image.
+	</li>
+	<li>
+		On macOS and iOS the page bounces when scrolled past its end, and a <code>sticky</code> bar
+		bounces with it. A <code>fixed</code> one stays put, and keeps its own space free below it.
+	</li>
+	<li>
+		A shadow under the bar comes from the theme: set <code>--ui-navbar-shadow</code>, e.g. to
+		<code>0 1px 2px rgb(0 0 0 / 0.05)</code>. It has none by default.
 	</li>
 </ul>

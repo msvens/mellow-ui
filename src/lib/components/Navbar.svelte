@@ -24,6 +24,17 @@
 		display?: NavDisplay;
 		/** A lower bar. */
 		dense?: boolean;
+		/**
+		 * `sticky` scrolls with the page, so it moves when the page bounces at the top or bottom, as on
+		 * macOS and iOS. `fixed` is pinned to the window and stays put; the bar then keeps its own space
+		 * free below it, so the page needs no spacer.
+		 */
+		position?: 'sticky' | 'fixed';
+		/**
+		 * The page shows faintly through the bar as it scrolls under it. `--ui-navbar-opacity` and
+		 * `--ui-navbar-blur` in the theme say how much.
+		 */
+		translucent?: boolean;
 		/** Names the bar for screen readers, e.g. "Main". Useful when a page has more than one `<nav>`. */
 		'aria-label'?: string;
 		/** For the bar itself. Its colours and padding give way to these. */
@@ -54,6 +65,8 @@
 		leadingActions,
 		display = 'text',
 		dense = false,
+		position = 'sticky',
+		translucent = false,
 		menuLabel = 'Menu',
 		'aria-label': ariaLabel,
 		class: cls
@@ -64,6 +77,16 @@
 	let all = $derived([...items, ...endItems]);
 	let pinned = $derived(all.filter(isPinned));
 	let menuItems = $derived(all.filter((item) => !isPinned(item)));
+
+	// The fixed bar's spacer is as tall as the bar: worked out at first, so the server's page is
+	// right, then measured, in case the app's class changes the bar's padding.
+	let measured = $state<number>();
+
+	function measure(bar: HTMLElement) {
+		const observer = new ResizeObserver(() => (measured = bar.offsetHeight));
+		observer.observe(bar);
+		return () => observer.disconnect();
+	}
 </script>
 
 {#snippet barItem(item: NavItem)}
@@ -76,12 +99,25 @@
 
 <nav
 	aria-label={ariaLabel}
+	{@attach position === 'fixed' && measure}
 	class={[
-		'sticky top-0 z-50 border-b soft:border-line soft:bg-surface soft:px-2',
+		'top-0 z-50 border-b soft:border-line soft:px-2 soft:[box-shadow:var(--ui-navbar-shadow)]',
+		position === 'fixed' ? 'fixed inset-x-0' : 'sticky',
+		translucent
+			? 'soft:bg-[color-mix(in_oklab,var(--ui-surface)_var(--ui-navbar-opacity),transparent)]'
+			: 'soft:bg-surface',
 		dense ? 'soft:py-1' : 'soft:py-2',
 		cls
 	]}
 >
+	{#if translucent}
+		<!-- The blur is on a layer of its own: on the bar itself, it would stop the phone menu's
+		     backdrop, which is inside the bar, from blurring the page. -->
+		<div
+			aria-hidden="true"
+			class="pointer-events-none absolute inset-0 -z-10 backdrop-blur-(--ui-navbar-blur)"
+		></div>
+	{/if}
 	<div
 		class={[
 			'flex items-center justify-between gap-2 md:grid md:grid-cols-[1fr_auto_1fr]',
@@ -120,3 +156,10 @@
 		</div>
 	</div>
 </nav>
+{#if position === 'fixed'}
+	<div
+		aria-hidden="true"
+		class={['shrink-0', dense ? 'h-[calc(3rem+1px)]' : 'h-[calc(4rem+1px)]']}
+		style:height={measured ? `${measured}px` : undefined}
+	></div>
+{/if}

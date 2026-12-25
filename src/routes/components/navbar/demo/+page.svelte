@@ -19,6 +19,8 @@
 	let display = $state<NavDisplay>('text');
 	let dense = $state(false);
 	let leading = $state(false);
+	let position = $state<'sticky' | 'fixed'>('sticky');
+	let translucent = $state(false);
 	// The hash stands in for the path, so the links work without leaving the demo.
 	let currentPath = $state('#today');
 
@@ -28,6 +30,8 @@
 		display = (settings.get('display') as NavDisplay | null) ?? 'text';
 		dense = settings.has('dense');
 		leading = settings.has('leading');
+		position = settings.get('position') === 'fixed' ? 'fixed' : 'sticky';
+		translucent = settings.has('translucent');
 	});
 </script>
 
@@ -39,10 +43,18 @@
 {#each ['today', 'calendar', 'results', 'guide'] as id (id)}<span {id} class="absolute top-0"
 	></span>{/each}
 
-<Navbar href="#today" {currentPath} {items} {endItems} {display} {dense}>
+<Navbar href="#today" {currentPath} {items} {endItems} {display} {dense} {position} {translucent}>
 	{#snippet brand()}<span class="text-sm font-medium">my app</span>{/snippet}
 	{#snippet leadingActions()}{#if leading}{@render account()}{/if}{/snippet}
 	{#snippet actions()}{#if !leading}{@render account()}{/if}{/snippet}
 </Navbar>
 {#snippet account()}<IconButton icon={User} title="Account" />{/snippet}
-<div class="h-[150vh] p-6 text-fg-muted">Scroll: the bar stays at the top.</div>
+<div class="h-[150vh] p-6 text-fg-muted">
+	<p>Scroll: the bar stays at the top.</p>
+	<!-- Something to see through a translucent bar. -->
+	<div class="mt-6 flex flex-wrap gap-3">
+		{#each ['bg-accent', 'bg-success', 'bg-warning', 'bg-danger'] as colour (colour)}
+			<div class={['h-16 w-28 rounded', colour]}></div>
+		{/each}
+	</div>
+</div>

@@ -277,6 +277,10 @@ An item with its own `items` is a dropdown. Every item can have an `icon`. On th
 The bar leaves the size of your action buttons to you: for bigger ones on phones, give an
 `IconButton` `size="small"` and `class="max-md:size-10"`.
 
+`position="fixed"` pins the bar to the window, so it doesn't bounce with the page on macOS and iOS;
+it keeps its own space free, so the page needs no spacer. `translucent` lets the page show through,
+blurred. A shadow under the bar is a theme value: `--ui-navbar-shadow`, none by default.
+
 ```svelte
 <Navbar
 	currentPath={page.url.pathname}
