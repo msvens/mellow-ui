@@ -1,0 +1,68 @@
+/* Import after theme.css, and set data-ui-theme="soft" on <html> (or on part of a page).
+   The font is named, not included: the app loads it. See README.md, "Themes". */
+
+/* Soft: rounded, warm and roomy. Filled fields, pill buttons, shadows tinted like the surface. */
+:root:where([data-ui-theme='soft']),
+:where([data-ui-theme='soft']) {
+	--ui-font: 'Figtree Variable', 'Figtree', ui-sans-serif, system-ui, sans-serif;
+
+	--ui-surface: #faf8f5;
+	--ui-surface-raised: #ffffff;
+	--ui-surface-hover: #f0ebe4;
+	--ui-fg: #2b2926;
+	--ui-fg-muted: #75706a;
+	--ui-line: #e8e2da;
+	--ui-field-bg: #f0ebe4;
+	--ui-field-border: transparent;
+	--ui-panel-border: transparent;
+	--ui-link: #4a7a5f;
+	--ui-accent: #4f7d63;
+	--ui-on-accent: #ffffff;
+
+	--ui-radius-field: 0.75rem;
+	--ui-radius-button: calc(infinity * 1px);
+	--ui-radius-box: 1.25rem;
+	--ui-radius-card: 1.25rem;
+	--ui-radius-selector: 0.375rem;
+	--ui-radius-icon: calc(infinity * 1px);
+
+	--ui-field-py: 0.625rem;
+	--ui-field-px: 0.875rem;
+	--ui-button-px: 1.25rem;
+	--ui-button-weight: 600;
+
+	--ui-button-shadow: none;
+	--ui-button-shadow-pressed: none;
+	--ui-shadow-menu:
+		0 1px 2px rgb(80 60 40 / 0.06), 0 8px 20px -6px rgb(80 60 40 / 0.14),
+		0 20px 40px -12px rgb(80 60 40 / 0.12);
+	--ui-shadow-dialog:
+		0 2px 4px rgb(80 60 40 / 0.06), 0 16px 32px -8px rgb(80 60 40 / 0.16),
+		0 40px 64px -16px rgb(80 60 40 / 0.18);
+
+	/* A ring in the accent with room around it; slower, gentle motion; a warm, light backdrop with a
+	   little blur. */
+	--ui-focus-offset: 3px;
+	--ui-duration: 220ms;
+	--ui-ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+	--ui-backdrop: rgb(41 37 36 / 0.35);
+	--ui-backdrop-blur: 2px;
+}
+
+:root.dark:where([data-ui-theme='soft']),
+:where(.dark [data-ui-theme='soft']) {
+	--ui-surface: #1c1b19;
+	--ui-surface-raised: #262421;
+	--ui-surface-hover: #2f2c28;
+	--ui-fg: #ece7df;
+	--ui-fg-muted: #a8a197;
+	--ui-line: #37342f;
+	--ui-field-bg: #2a2824;
+	--ui-panel-border: #37342f;
+	--ui-link: #9cc4ab;
+	--ui-accent: #9cc4ab;
+	--ui-on-accent: #1c1b19;
+
+	--ui-shadow-menu: 0 8px 20px -6px rgb(0 0 0 / 0.5), 0 20px 40px -12px rgb(0 0 0 / 0.5);
+	--ui-shadow-dialog: 0 16px 32px -8px rgb(0 0 0 / 0.55), 0 40px 64px -16px rgb(0 0 0 / 0.6);
+}

@@ -48,8 +48,12 @@
 }
 
 /* Not in a cascade layer on purpose: an app that overrides only the light value must keep the
-   default dark one, and unlayered app styles would otherwise beat both. */
-:root {
+   default dark one, and unlayered app styles would otherwise beat both.
+   Every element with a theme starts from these too, so part of a page in another theme takes
+   nothing from the page's theme, and `mellow` there means the default. That also works out values
+   made from other values again, with the theme's. */
+:root,
+:where([data-ui-theme]) {
 	/* Native UI (scrollbars, form controls) follows the theme too. */
 	color-scheme: light;
 
@@ -90,9 +94,78 @@
 	/* E.g. var(--shadow-lg). The first is for the closed Select and DatePicker. */
 	--ui-dropdown-shadow: none;
 	--ui-button-shadow: none;
+
+	/* The rest is what a theme changes beyond colours (themes/*.css). Defaults are mellow's. */
+
+	/* Corners: buttons and fields; dialogs and menus; carousel cards; checkboxes; icon buttons. */
+	--ui-radius-field: var(--radius-sm);
+	--ui-radius-box: var(--radius-lg);
+	--ui-radius-card: var(--radius-xl);
+	--ui-radius-selector: var(--radius-sm);
+	--ui-radius-icon: calc(infinity * 1px);
+
+	/* Lines around buttons, fields, dialogs and menus. Table rows and dividers keep 1px. */
+	--ui-border-width: 1px;
+	/* A little stronger than `line`, which is meant for quiet dividers. */
+	--ui-field-border: color-mix(in oklab, var(--ui-line), var(--ui-fg) 15%);
+	--ui-panel-border: var(--ui-line);
+	/* --ui-button-border (below, unset): each button keeps its own. A theme can give them all one
+	   outline. --ui-field-bg (unset): fields are see-through, dropdowns take the surface. */
+
+	/* Density. `compact` uses three quarters of the padding above and below. */
+	--ui-field-py: calc(var(--spacing) * 2);
+	--ui-field-px: calc(var(--spacing) * 3);
+	--ui-button-px: calc(var(--spacing) * 4);
+
+	/* Menus and tooltips; dialogs and toasts. */
+	--ui-shadow-menu: var(--shadow-lg);
+	--ui-shadow-dialog: var(--shadow-xl);
+
+	/* Dialogs and menus. */
+	--ui-surface-raised: var(--ui-surface);
+
+	/* Buttons; fields when unset. */
+	--ui-radius-button: var(--ui-radius-field);
+
+	--ui-button-weight: inherit;
+	--ui-button-case: none;
+	/* How far a button moves down and to the right while pressed, and its shadow meanwhile. */
+	--ui-button-press: 0px;
+	--ui-button-shadow-pressed: var(--ui-button-shadow);
+
+	/* Unset: the app's font. A theme names its own. Numbers: right-aligned table cells. Tracking:
+	   letter spacing of buttons and dialog titles. */
+	--ui-font: initial;
+	--ui-font-numbers: initial;
+	--ui-tracking: initial;
+	--ui-button-border: initial;
+	--ui-field-bg: initial;
+
+	/* Keyboard focus: the ring's colour, its width, and its gap from the element. Fields use the
+	   colour for their border while they have focus. */
+	--ui-focus-color: var(--ui-accent);
+	--ui-focus-width: 2px;
+	--ui-focus-offset: 2px;
+
+	/* How long changes of colour, fades and slides take, and their curve; 0s for none. Also
+	   Tailwind's default for every transition that names no duration, the app's included. */
+	--ui-duration: 150ms;
+	--ui-ease: cubic-bezier(0.4, 0, 0.2, 1);
+	--default-transition-duration: var(--ui-duration);
+	--default-transition-timing-function: var(--ui-ease);
+
+	/* Behind a dialog and the phone menu. */
+	--ui-backdrop: rgb(0 0 0 / 0.5);
+	--ui-backdrop-blur: 0px;
 }
 
-:root.dark {
+/* A theme's font, for the page or for the part of it that has the theme. Without one, Tailwind's. */
+:where([data-ui-theme]) {
+	font-family: var(--ui-font, var(--default-font-family, inherit));
+}
+
+:root.dark,
+:where(.dark [data-ui-theme]) {
 	color-scheme: dark;
 
 	--ui-surface: #121212;

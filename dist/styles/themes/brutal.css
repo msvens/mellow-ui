@@ -1,0 +1,65 @@
+/* Import after theme.css, and set data-ui-theme="brutal" on <html> (or on part of a page).
+   The font is named, not included: the app loads it. See README.md, "Themes". */
+
+/* Brutal: neo-brutalist. Thick lines in the text colour, hard shadows, square corners, loud accent. */
+:root:where([data-ui-theme='brutal']),
+:where([data-ui-theme='brutal']) {
+	--ui-font: 'Space Grotesk Variable', 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+
+	--ui-surface: #ffffff;
+	--ui-surface-raised: #ffffff;
+	--ui-surface-hover: #f3f1ea;
+	--ui-fg: #0a0a0a;
+	--ui-fg-muted: #4a4a4a;
+	--ui-line: #d4d4d4;
+	--ui-field-border: var(--ui-fg);
+	--ui-panel-border: var(--ui-fg);
+	--ui-button-border: var(--ui-fg);
+	--ui-link: #1d4ed8;
+	--ui-accent: #ffd400;
+	--ui-on-accent: #0a0a0a;
+
+	--ui-radius-field: 0px;
+	--ui-radius-button: 0px;
+	--ui-radius-box: 0px;
+	--ui-radius-card: 0px;
+	--ui-radius-selector: 0px;
+	--ui-radius-icon: 0px;
+
+	--ui-border-width: 2px;
+	--ui-button-weight: 700;
+	--ui-button-case: uppercase;
+
+	--ui-button-shadow: 3px 3px 0 var(--ui-fg);
+	--ui-button-shadow-pressed: 0 0 0 var(--ui-fg);
+	--ui-button-press: 3px;
+	--ui-shadow-menu: 4px 4px 0 var(--ui-fg);
+	--ui-shadow-dialog: 6px 6px 0 var(--ui-fg);
+
+	/* A thick ring in the text colour (the yellow accent would vanish on white); no motion at all; a
+	   dark backdrop. */
+	--ui-focus-color: var(--ui-fg);
+	--ui-focus-width: 3px;
+	--ui-focus-offset: 3px;
+	--ui-duration: 0s;
+	--ui-backdrop: rgb(10 10 10 / 0.7);
+}
+
+:root.dark:where([data-ui-theme='brutal']),
+:where(.dark [data-ui-theme='brutal']) {
+	--ui-surface: #111111;
+	--ui-surface-raised: #1a1a1a;
+	--ui-surface-hover: #262626;
+	--ui-fg: #f5f5f5;
+	--ui-fg-muted: #c4c4c4;
+	--ui-line: #3f3f3f;
+	--ui-field-border: var(--ui-fg);
+	--ui-panel-border: var(--ui-fg);
+	--ui-button-border: var(--ui-fg);
+	--ui-link: #7aa7ff;
+
+	--ui-button-shadow: 3px 3px 0 var(--ui-fg);
+	--ui-button-shadow-pressed: 0 0 0 var(--ui-fg);
+	--ui-shadow-menu: 4px 4px 0 var(--ui-fg);
+	--ui-shadow-dialog: 6px 6px 0 var(--ui-fg);
+}

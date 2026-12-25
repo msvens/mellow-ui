@@ -106,8 +106,8 @@
 		onfocus: show,
 		onblur: hide,
 		class: [
-			'inline-flex shrink-0 cursor-pointer items-center justify-center soft:rounded-full transition',
-			'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
+			'inline-flex shrink-0 cursor-pointer items-center justify-center soft:rounded-(--ui-radius-icon) transition',
+			'focus-visible:outline-(length:--ui-focus-width) focus-visible:outline-offset-(--ui-focus-offset) focus-visible:outline-(--ui-focus-color)',
 			'not-disabled:active:scale-90 disabled:cursor-not-allowed disabled:opacity-50',
 			background
 				? 'not-disabled:hover:brightness-150'

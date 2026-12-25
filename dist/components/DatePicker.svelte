@@ -56,7 +56,7 @@
 		weekday,
 		yearMonths
 	} from './calendar.js';
-	import { dropdownButton, focusOutline } from './field.js';
+	import { dropdownButton, fieldPaddingY, focusOutline } from './field.js';
 
 	let {
 		value = $bindable(''),
@@ -240,7 +240,7 @@
 		bind:this={button}
 		onclick={() => (open ? close() : show())}
 		onkeydown={onbuttonkeydown}
-		class={[dropdownButton, compact ? 'py-1.5' : 'py-2']}
+		class={[dropdownButton, fieldPaddingY(compact)]}
 	>
 		<span class={['min-w-0 flex-1 truncate', text ? 'text-fg' : 'text-fg-muted']}>
 			{text || placeholder}
@@ -257,7 +257,7 @@
 			aria-label={label ?? rest['aria-label'] ?? placeholder}
 			tabindex="-1"
 			onkeydown={onpanelkeydown}
-			class="w-70 overflow-y-auto rounded-lg border border-line bg-surface p-3 text-fg shadow-lg"
+			class="w-70 overflow-y-auto rounded-(--ui-radius-box) border-(length:--ui-border-width) border-(--ui-panel-border) bg-(--ui-surface-raised) p-3 text-fg [box-shadow:var(--ui-shadow-menu)]"
 			{@attach anchored(() => button, { matchWidth: false, shrink: false })}
 		>
 			<div class="mb-2 flex items-center justify-between">

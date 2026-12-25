@@ -44,7 +44,7 @@
 	import { Check, ChevronDown, Icon } from 'svelte-hero-icons';
 	import { anchored } from '../attachments/anchored.js';
 	import { dismiss } from '../attachments/dismiss.js';
-	import { dropdownButton, fieldBorder, fieldText } from './field.js';
+	import { dropdownButton, fieldBorder, fieldPaddingY, fieldText } from './field.js';
 	import { findByTyping, findEnabled, groupOptions, searchOptions } from './select.js';
 
 	let {
@@ -268,7 +268,7 @@
 		bind:this={button}
 		onclick={() => (open ? close() : show())}
 		{onkeydown}
-		class={[dropdownButton, compact ? 'py-1.5' : 'py-2']}
+		class={[dropdownButton, fieldPaddingY(compact)]}
 	>
 		<span class={['min-w-0 flex-1 truncate', text ? 'text-fg' : 'text-fg-muted']}>
 			{text || placeholder}
@@ -289,7 +289,7 @@
 	{#if open}
 		<div
 			class={[
-				'flex w-max flex-col overflow-hidden rounded-lg border border-line bg-surface text-fg shadow-lg',
+				'flex w-max flex-col overflow-hidden rounded-(--ui-radius-box) border-(length:--ui-border-width) border-(--ui-panel-border) bg-(--ui-surface-raised) text-fg [box-shadow:var(--ui-shadow-menu)]',
 				fieldText
 			]}
 			{@attach anchored(() => button)}
@@ -312,7 +312,7 @@
 						placeholder={labels.search}
 						aria-label={labels.search}
 						class={[
-							'block w-full rounded border bg-transparent px-2 py-1.5 placeholder:text-fg-muted focus:border-accent focus:outline-1 focus:-outline-offset-1 focus:outline-accent',
+							'block w-full rounded-(--ui-radius-field) border bg-transparent px-2 py-1.5 placeholder:text-fg-muted focus:border-(--ui-focus-color) focus:outline-1 focus:-outline-offset-1 focus:outline-(--ui-focus-color)',
 							fieldBorder
 						]}
 					/>

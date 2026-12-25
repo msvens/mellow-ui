@@ -42,7 +42,7 @@
 		aria-label={iconOnly ? group.label : undefined}
 		class={[
 			'inline-flex cursor-pointer items-center gap-1.5 rounded-sm px-3 py-1.5 text-sm font-medium whitespace-nowrap transition-colors hover:bg-surface-hover hover:text-fg',
-			'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
+			'focus-visible:outline-(length:--ui-focus-width) focus-visible:outline-offset-(--ui-focus-offset) focus-visible:outline-(--ui-focus-color)',
 			active ? 'text-fg' : 'text-fg-muted'
 		]}
 	>
@@ -58,7 +58,7 @@
 		{id}
 		inert={!open}
 		class={[
-			'absolute right-0 mt-2 w-52 rounded-lg border border-line bg-surface py-1 shadow-lg transition-all duration-150 motion-reduce:transition-none',
+			'absolute right-0 mt-2 w-52 rounded-(--ui-radius-box) border-(length:--ui-border-width) border-(--ui-panel-border) bg-(--ui-surface-raised) py-1 [box-shadow:var(--ui-shadow-menu)] transition-all duration-(--ui-duration) motion-reduce:transition-none',
 			open ? 'translate-y-0 opacity-100' : 'pointer-events-none -translate-y-2 opacity-0'
 		]}
 	>

@@ -9,7 +9,7 @@ describe('Notice', () => {
     it('is a box with the tone icon, and no role unless live', () => {
         render(Notice, { children, tone: 'error' });
         const text = screen.getByText('Could not load the results');
-        const box = text.closest('.border');
+        const box = text.closest('.items-start');
         expect(box).toHaveClass('soft:bg-danger-line/5');
         expect(box.querySelector('svg')).not.toBeNull();
         expect(screen.queryByRole('alert')).toBeNull();
@@ -17,7 +17,7 @@ describe('Notice', () => {
     });
     it('can leave out the icon', () => {
         render(Notice, { children, icon: false });
-        expect(screen.getByText('Could not load the results').closest('.border').querySelector('svg')).toBeNull();
+        expect(screen.getByText('Could not load the results').closest('.items-start').querySelector('svg')).toBeNull();
     });
     it('is read out when live: as an alert for an error, else as a status', () => {
         const { unmount } = render(Notice, { children, tone: 'error', live: true });

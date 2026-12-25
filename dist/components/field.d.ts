@@ -1,9 +1,13 @@
 /** What the form fields share, so that they match. */
 /** Small on phones, where an app can change it with `--ui-field-text-phone`. */
 export declare const fieldText = "text-field-phone leading-5 md:text-sm";
-/** A little stronger than `line`, which is meant for quiet dividers. */
-export declare const fieldBorder = "border-[color-mix(in_oklab,var(--ui-line),var(--ui-fg)_15%)]";
-export declare const focusOutline = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+/** The outline's colour, from the theme. */
+export declare const fieldBorder = "border-(--ui-field-border)";
+/** Padding above and below, from the theme. */
+export declare const fieldPaddingY: (compact: boolean) => "py-[calc(var(--ui-field-py)*0.75)]" | "py-(--ui-field-py)";
+/** A field's corners and line, from the theme. */
+export declare const fieldShape = "rounded-(--ui-radius-field) border-(length:--ui-border-width)";
+export declare const focusOutline = "focus-visible:outline-(length:--ui-focus-width) focus-visible:outline-offset-(--ui-focus-offset) focus-visible:outline-(--ui-focus-color)";
 /** The label around a checkbox, a radio button or a toggle. */
 export declare const choiceLabel: string[];
 /**

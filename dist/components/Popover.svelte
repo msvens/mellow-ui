@@ -111,8 +111,8 @@
 				aria-label={label}
 				tabindex="-1"
 				class={[
-					'overflow-y-auto border text-sm text-fg shadow-lg outline-none',
-					'soft:w-64 soft:rounded-lg soft:border-line soft:bg-surface soft:p-3',
+					'overflow-y-auto border-(length:--ui-border-width) text-sm text-fg [box-shadow:var(--ui-shadow-menu)] outline-none',
+					'soft:w-64 soft:rounded-(--ui-radius-box) soft:border-(--ui-panel-border) soft:bg-(--ui-surface-raised) soft:p-3',
 					cls
 				]}
 				{@attach anchored(() => at, { matchWidth: false, align })}
