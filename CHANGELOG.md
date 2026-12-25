@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+### Added
+
+- Navbar `position="fixed"`: pinned to the window, so it stays put when the page bounces on macOS and
+  iOS. It keeps its own space free below it, so the page needs no spacer.
+- Navbar `translucent`: the page shows faintly through the bar, blurred.
+- Theme variables for the site bar: `--ui-navbar-shadow` (none by default), and
+  `--ui-navbar-opacity` and `--ui-navbar-blur` for a translucent one.
+
 ### Changed
 
 - Every prop has a description, which editors show on hover. The example site lists each component's

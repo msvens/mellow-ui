@@ -180,6 +180,9 @@ The keyboard focus ring, how fast things change, and what is behind a dialog are
 `--ui-duration` and `--ui-ease` are also Tailwind's default for every transition without its own
 duration, your app's included.
 
+The site bar has three of its own: `--ui-navbar-shadow` (none by default) for a shadow under it, and
+`--ui-navbar-opacity` (80%) and `--ui-navbar-blur` (8px) for a `translucent` one.
+
 ## Developing
 
 ```bash

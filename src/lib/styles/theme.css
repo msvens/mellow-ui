@@ -154,6 +154,11 @@
 	--default-transition-duration: var(--ui-duration);
 	--default-transition-timing-function: var(--ui-ease);
 
+	/* Under the site bar: none, or a shadow such as 0 1px 2px rgb(0 0 0 / 0.05). */
+	--ui-navbar-shadow: none;
+	/* A translucent site bar: how much of the surface colour it keeps, and the blur behind it. */
+	--ui-navbar-opacity: 80%;
+	--ui-navbar-blur: 8px;
 	/* Behind a dialog and the phone menu. */
 	--ui-backdrop: rgb(0 0 0 / 0.5);
 	--ui-backdrop-blur: 0px;

@@ -61,7 +61,12 @@
 			use: 'The keyboard focus ring: colour, width, gap'
 		},
 		{ name: '--ui-duration, --ui-ease', use: 'How long transitions take, and their curve' },
-		{ name: '--ui-backdrop, --ui-backdrop-blur', use: 'Behind a dialog and the phone menu' }
+		{ name: '--ui-backdrop, --ui-backdrop-blur', use: 'Behind a dialog and the phone menu' },
+		{ name: '--ui-navbar-shadow', use: 'Under the site bar. None by default' },
+		{
+			name: '--ui-navbar-opacity, --ui-navbar-blur',
+			use: 'A translucent site bar: how much of the surface it keeps, and the blur behind it'
+		}
 	];
 
 	const store = `import { createTheme } from '@msvens/mellow-ui';

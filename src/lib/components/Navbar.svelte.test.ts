@@ -163,4 +163,51 @@ describe('Navbar', () => {
 		await fireEvent.keyDown(brand, { key: 'Escape' });
 		expect(brand).toHaveFocus();
 	});
+
+	describe('position', () => {
+		const nav = () => screen.getAllByRole('navigation')[0];
+
+		it('is sticky, with nothing after it, by default', () => {
+			render(Navbar, props);
+			expect(nav()).toHaveClass('sticky');
+			expect(nav().nextElementSibling).toBeNull();
+		});
+
+		// The spacer keeps the bar's space free, so the page needs none of its own.
+		it('is pinned to the window with fixed, and keeps its height free below it', () => {
+			render(Navbar, { ...props, position: 'fixed' });
+			expect(nav()).toHaveClass('fixed', 'inset-x-0');
+			expect(nav().nextElementSibling).toHaveClass('h-[calc(4rem+1px)]');
+			expect(nav().nextElementSibling).toHaveAttribute('aria-hidden', 'true');
+		});
+
+		it('keeps a dense bar’s height free', () => {
+			render(Navbar, { ...props, position: 'fixed', dense: true });
+			expect(nav().nextElementSibling).toHaveClass('h-[calc(3rem+1px)]');
+		});
+	});
+
+	describe('translucent', () => {
+		const nav = () => screen.getAllByRole('navigation')[0];
+		const blur = () => nav().querySelector('[class*="backdrop-blur-(--ui-navbar-blur)"]');
+
+		it('is solid by default', () => {
+			render(Navbar, props);
+			expect(nav()).toHaveClass('soft:bg-surface');
+			expect(blur()).toBeNull();
+		});
+
+		// The blur is on a layer of its own, not the bar, so the phone menu's backdrop still blurs.
+		it('lets the page show through, blurred by a layer behind the content', () => {
+			render(Navbar, { ...props, translucent: true });
+			expect(nav().className).toContain('var(--ui-navbar-opacity)');
+			expect(nav().className).not.toContain('backdrop-blur');
+			expect(blur()).toHaveAttribute('aria-hidden', 'true');
+		});
+	});
+
+	it('takes its shadow from the theme', () => {
+		render(Navbar, props);
+		expect(screen.getAllByRole('navigation')[0].className).toContain('var(--ui-navbar-shadow)');
+	});
 });
