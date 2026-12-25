@@ -5,8 +5,11 @@
 	export interface TooltipProps {
 		/** The element the bubble is placed against. */
 		anchor: HTMLElement | undefined;
+		/** Whether the bubble shows. IconButton sets it on hover and focus. */
 		open: boolean;
+		/** The text in the bubble. */
 		title: string;
+		/** Where the bubble goes, against the anchor. */
 		placement?: TooltipPlacement;
 	}
 </script>

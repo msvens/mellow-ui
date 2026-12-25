@@ -34,7 +34,9 @@
 		optionDetail?: (item: T) => string | undefined;
 		/** Called with the result the visitor chooses. */
 		onselect: (item: T) => void;
+		/** Above the field, and its accessible name. */
 		label?: string;
+		/** In the empty field. */
 		placeholder?: string;
 		/** Help below the field, until a search says something there. */
 		hint?: string;

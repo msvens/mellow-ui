@@ -6,6 +6,7 @@
 		summary: Snippet;
 		/** What opening shows. */
 		children: Snippet;
+		/** Whether it is open. Bind it to open or close it from outside. */
 		open?: boolean;
 		/** Called when the visitor opens or closes it, with the new state. */
 		ontoggle?: (open: boolean) => void;

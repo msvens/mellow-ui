@@ -6,6 +6,7 @@
 	export interface NavbarProps {
 		/** Where the brand links to. */
 		href?: string;
+		/** The app's name or logo, at the start of the bar. */
 		brand: Snippet;
 		/** The brand's accessible name, when its content reads badly: a logo, or stacked lines. */
 		brandLabel?: string;

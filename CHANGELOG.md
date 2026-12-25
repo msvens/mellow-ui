@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- Every prop has a description, which editors show on hover. The example site lists each component's
+  props at the end of its page, made from the types and these descriptions.
+
 ## 0.7.0
 
 ### Added

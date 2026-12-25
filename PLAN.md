@@ -52,9 +52,6 @@ before creating a UI component". Once it is merged, add the app to a "Used by" l
 
 A calendar and a line chart, when a second app needs them. chess has both, tied to its own data.
 
-A props reference for each component, generated from the `…Props` types and their comments (so it
-can't drift), shown as a table on each page of the example site. After 0.5.0.
-
 Maybe, if portrait cards in the `flip` carousel feel too small on phones: base the ring's radius on the
 card's width instead of its height, and let the app set it (`flipRadius`, 1.2 card widths today for square
 cards). It looks fine as it is, so try it with real photos before deciding. Phones differ in width, so

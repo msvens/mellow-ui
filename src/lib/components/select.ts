@@ -1,10 +1,13 @@
 export interface SelectOption<T> {
+	/** What `value` becomes when it is chosen. */
 	value: T;
+	/** Its text, also shown on the field once chosen. */
 	label: string;
 	/** A second, smaller line. */
 	subtitle?: string;
 	/** Heading to show it under. Options with the same group must follow each other. */
 	group?: string;
+	/** It can't be chosen. */
 	disabled?: boolean;
 	/** Shown on hover, e.g. the whole of a label that gets cut off. */
 	title?: string;
@@ -13,6 +16,7 @@ export interface SelectOption<T> {
 export interface SelectLabels {
 	/** Placeholder and accessible name of the search field. */
 	search: string;
+	/** Shown when the search matches nothing. */
 	noResults: string;
 	/** Shown below the list while searching. */
 	count: (shown: number, total: number) => string;

@@ -6,6 +6,7 @@
 		CarouselProps<Photo, string>,
 		'items' | 'getKey' | 'href' | 'card'
 	> {
+		/** One card each, linking to its `href`. */
 		photos: Photo[];
 	}
 </script>

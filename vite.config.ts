@@ -3,6 +3,7 @@ import { sveltekit } from '@sveltejs/kit/vite';
 import tailwindcss from '@tailwindcss/vite';
 import { svelteTesting } from '@testing-library/svelte/vite';
 import { defineConfig } from 'vitest/config';
+import { propsReference } from './src/props/plugin.ts';
 
 // `src/lib` is the package; `src/routes` is the example app that shows it.
 export default defineConfig({
@@ -21,7 +22,8 @@ export default defineConfig({
 				relative: false
 			}
 		}),
-		svelteTesting()
+		svelteTesting(),
+		propsReference()
 	],
 	server: { port: 3010, strictPort: true },
 	preview: { port: 3010, strictPort: true },

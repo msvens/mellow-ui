@@ -34,4 +34,6 @@ What's next: PLAN.md. Releases: RELEASE.md.
 
 Same PR: the component and its `Foo.svelte.test.ts`, the export in `src/lib/index.ts`, its page in
 `src/routes/components/` (and its entry in `pages.ts` there), its row and code example in COMPONENTS.md, and a line
-under `## Unreleased` in CHANGELOG.md.
+under `## Unreleased` in CHANGELOG.md. Every prop gets a comment: the props reference at the end of
+each page is made from them (`src/props/`), and a test fails without one. Types a component takes,
+such as `TableColumn`, are listed in `related` there.
