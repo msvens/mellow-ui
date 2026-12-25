@@ -3,9 +3,11 @@
 	import type { Photo } from './photo.js';
 
 	export interface PhotoGridProps<T extends Photo> {
+		/** In order, each a link to its `href`. */
 		photos: T[];
 		/** Shown instead of the grid when there are no photos. */
 		empty: string | Snippet;
+		/** Columns from the `md` breakpoint up. */
 		columns?: number;
 		/** Columns on phones. The same number when left out. */
 		phoneColumns?: number;
@@ -13,9 +15,11 @@
 		gap?: number;
 		/** Width by height of the tiles, such as `3 / 2` or `1.5`. Photos are cropped to fit. */
 		aspectRatio?: number | string;
+		/** Fades a photo, e.g. one that visitors don't see. */
 		isDimmed?: (photo: T) => boolean;
 		/** A bar along the bottom of each photo, outside its link. Put buttons in here. */
 		overlay?: Snippet<[photo: T, index: number]>;
+		/** For the grid. */
 		class?: string;
 	}
 </script>

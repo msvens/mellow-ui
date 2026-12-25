@@ -3,8 +3,9 @@
 Everything the package exports. Check here before building a UI component in an app, and update this
 file in the same PR that adds or changes one.
 
-The live pages show every component with its settings, at https://msvens.github.io/mellow-ui/. They
-follow `main`, so they can be a little ahead of the latest release.
+The live pages show every component with its settings, at https://msvens.github.io/mellow-ui/, and
+end with all its props: type, default, whether it is required, and what it does. They follow `main`,
+so they can be a little ahead of the latest release.
 
 | Component          | Use it for                                                        | Live page                                                                            |
 | ------------------ | ----------------------------------------------------------------- | ------------------------------------------------------------------------------------ |

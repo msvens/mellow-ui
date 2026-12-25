@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { Heart } from 'svelte-hero-icons';
 	import { SvelteSet } from 'svelte/reactivity';
-	import { Checkbox, IconButton, PhotoGrid, type Photo } from '#lib';
+	import { Checkbox, Collapsible, IconButton, PhotoGrid, type Photo } from '#lib';
 	import Code from '../../Code.svelte';
 	import Opened from '../../Opened.svelte';
 	import Range from '../../Range.svelte';
@@ -94,10 +94,16 @@
 	Give the grid the whole list. The browser fetches each image only when you scroll near it, and the
 	tiles keep their place until then, so nothing jumps.
 </p>
-<!-- Follows the scrolling, below the site bar. -->
-<p class="sticky top-20 z-20 mt-4 w-fit rounded bg-accent px-3 py-1 text-sm text-on-accent">
-	{loaded} of {many.length} images loaded
-</p>
-<div {@attach countLoaded}>
-	<PhotoGrid photos={many} empty="No photos" phoneColumns={2} class="mt-4" />
+<!-- Closed at first: the page is long enough, and the images load only once it is opened. -->
+<div class="mt-4">
+	<!-- Follows the scrolling, below the site bar, while the grid is in view. -->
+	<p class="sticky top-20 z-20 w-fit rounded bg-accent px-3 py-1 text-sm text-on-accent">
+		{loaded} of {many.length} images loaded
+	</p>
+	<Collapsible class="mt-4 border border-line">
+		{#snippet summary()}Show {many.length} photos{/snippet}
+		<div class="p-3" {@attach countLoaded}>
+			<PhotoGrid photos={many} empty="No photos" phoneColumns={2} />
+		</div>
+	</Collapsible>
 </div>
