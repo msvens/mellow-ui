@@ -107,7 +107,7 @@
 	<dialog
 		aria-labelledby="{uid}-title"
 		class={[
-			'mellow-dialog m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] overflow-hidden rounded-lg border border-line bg-surface text-fg shadow-xl backdrop:bg-black/50 open:flex',
+			'mellow-dialog m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] overflow-hidden rounded-(--ui-radius-box) border-(length:--ui-border-width) border-(--ui-panel-border) bg-(--ui-surface-raised) text-fg [box-shadow:var(--ui-shadow-dialog)] backdrop:bg-[var(--ui-backdrop,rgb(0_0_0/0.5))] backdrop:backdrop-blur-[var(--ui-backdrop-blur,0px)] open:flex',
 			widths[size],
 			cls
 		]}
@@ -124,7 +124,12 @@
 				: undefined}
 		>
 			<header class="flex shrink-0 items-center justify-between gap-4 px-6 pt-5 pb-3">
-				<h2 id="{uid}-title" class="text-lg font-medium">{title}</h2>
+				<h2
+					id="{uid}-title"
+					class="text-lg font-medium [letter-spacing:var(--ui-tracking,inherit)]"
+				>
+					{title}
+				</h2>
 				{#if !actions}
 					<IconButton
 						icon={XMark}

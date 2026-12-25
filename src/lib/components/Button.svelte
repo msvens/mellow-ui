@@ -52,38 +52,47 @@
 	const colorClasses: Record<ButtonColor, Record<ButtonVariant, string>> = {
 		default: {
 			text: 'soft:text-fg hover:soft:bg-surface-hover',
-			outlined: 'soft:border-line soft:text-fg hover:soft:bg-surface-hover',
+			outlined:
+				'soft:border-[var(--ui-button-border,var(--ui-line))] soft:text-fg hover:soft:bg-surface-hover',
 			contained:
 				'soft:bg-surface-hover soft:text-fg hover:soft:bg-[color-mix(in_oklab,var(--ui-surface-hover),var(--ui-fg)_10%)]'
 		},
 		primary: {
 			text: 'soft:text-link hover:soft:bg-link/10',
-			outlined: 'soft:border-link soft:text-link hover:soft:bg-link/10',
+			outlined:
+				'soft:border-[var(--ui-button-border,var(--ui-link))] soft:text-link hover:soft:bg-link/10',
 			contained: 'soft:bg-accent soft:text-on-accent hover:soft:bg-accent/90'
 		},
 		warning: {
 			text: 'soft:text-warning-text hover:soft:bg-warning-line/10',
-			outlined: 'soft:border-warning-line soft:text-warning-text hover:soft:bg-warning-line/10',
+			outlined:
+				'soft:border-[var(--ui-button-border,var(--ui-warning-line))] soft:text-warning-text hover:soft:bg-warning-line/10',
 			contained: 'soft:bg-warning soft:text-on-warning hover:soft:bg-warning-hover'
 		},
 		error: {
 			text: 'soft:text-danger-text hover:soft:bg-danger-line/10',
-			outlined: 'soft:border-danger-line soft:text-danger-text hover:soft:bg-danger-line/10',
+			outlined:
+				'soft:border-[var(--ui-button-border,var(--ui-danger-line))] soft:text-danger-text hover:soft:bg-danger-line/10',
 			contained: 'soft:bg-danger soft:text-on-danger hover:soft:bg-danger-hover'
 		}
 	};
 
 	let classes = $derived([
-		'inline-flex cursor-pointer items-center justify-center soft:rounded border leading-5 transition-colors',
-		'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
+		'inline-flex cursor-pointer items-center justify-center soft:rounded-(--ui-radius-button) border-(length:--ui-border-width) leading-5 transition-[color,background-color,border-color,translate,box-shadow]',
+		'font-(--ui-button-weight) [text-transform:var(--ui-button-case)] [letter-spacing:var(--ui-tracking,inherit)]',
+		'not-disabled:active:soft:translate-(--ui-button-press)',
+		'focus-visible:outline-(length:--ui-focus-width) focus-visible:outline-offset-(--ui-focus-offset) focus-visible:outline-(--ui-focus-color)',
 		'disabled:cursor-not-allowed disabled:opacity-50',
 		// As high as the fields, which have a border too.
 		compact
-			? 'soft:px-3 soft:py-1.5 soft:text-xs md:soft:text-sm'
-			: 'soft:px-4 soft:py-2 soft:text-sm',
-		variant !== 'outlined' && 'soft:border-transparent',
+			? 'soft:px-[calc(var(--ui-button-px)*0.75)] soft:py-[calc(var(--ui-field-py)*0.75)] soft:text-xs md:soft:text-sm'
+			: 'soft:px-(--ui-button-px) soft:py-(--ui-field-py) soft:text-sm',
+		variant !== 'outlined' && 'soft:border-[var(--ui-button-border,transparent)]',
 		// Not in the way of a shadow class from the app.
-		variant !== 'text' && 'soft:[box-shadow:var(--ui-button-shadow)]',
+		variant !== 'text' && [
+			'soft:[box-shadow:var(--ui-button-shadow)]',
+			'not-disabled:active:soft:[box-shadow:var(--ui-button-shadow-pressed)]'
+		],
 		fullWidth && 'w-full',
 		colorClasses[color][variant],
 		cls

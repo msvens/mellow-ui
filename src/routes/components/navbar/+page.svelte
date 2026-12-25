@@ -39,16 +39,20 @@
 	{#snippet ${leading ? 'leadingActions' : 'actions'}()}<IconButton icon={User} title="Account" />{/snippet}
 </Navbar>`);
 
-	/** Keep the demo in this page's theme and palette. */
+	/** Keep the demo in this page's theme, light or dark. */
 	function mirrorTheme(frame: HTMLIFrameElement) {
 		const copy = () => {
 			const target = frame.contentDocument?.documentElement;
 			if (!target) return;
 			target.className = document.documentElement.className;
-			target.dataset.palette = document.documentElement.dataset.palette;
+			const uiTheme = document.documentElement.dataset.uiTheme;
+			if (uiTheme) target.dataset.uiTheme = uiTheme;
+			else delete target.dataset.uiTheme;
 		};
 		const observer = new MutationObserver(copy);
-		observer.observe(document.documentElement, { attributeFilter: ['class', 'data-palette'] });
+		observer.observe(document.documentElement, {
+			attributeFilter: ['class', 'data-ui-theme']
+		});
 		frame.addEventListener('load', copy);
 		return () => {
 			observer.disconnect();

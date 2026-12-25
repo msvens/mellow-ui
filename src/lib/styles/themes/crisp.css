@@ -1,0 +1,66 @@
+/* Import after theme.css, and set data-ui-theme="crisp" on <html> (or on part of a page).
+   The font is named, not included: the app loads it. See README.md, "Themes". */
+
+/* Crisp: black and white, with colour only where it means something (links, errors). Hairlines, tight spacing, shadows only on what floats. */
+:root:where([data-ui-theme='crisp']),
+:where([data-ui-theme='crisp']) {
+	--ui-font: 'Geist Variable', 'Geist', ui-sans-serif, system-ui, sans-serif;
+	--ui-font-numbers: 'Geist Mono Variable', 'Geist Mono', ui-monospace, monospace;
+	--ui-tracking: -0.01em;
+
+	--ui-surface: var(--color-white);
+	--ui-surface-raised: var(--color-white);
+	--ui-surface-hover: var(--color-stone-100);
+	--ui-fg: var(--color-stone-950);
+	--ui-fg-muted: var(--color-stone-500);
+	--ui-line: var(--color-stone-200);
+	--ui-field-border: color-mix(in oklab, var(--ui-line), var(--ui-fg) 8%);
+	--ui-panel-border: var(--ui-line);
+	--ui-link: var(--color-blue-600);
+	--ui-accent: var(--color-stone-950);
+	--ui-on-accent: var(--color-white);
+
+	--ui-radius-field: 6px;
+	--ui-radius-box: 12px;
+	--ui-radius-card: 12px;
+	--ui-radius-selector: 4px;
+	--ui-radius-icon: 6px;
+	--ui-radius-button: var(--ui-radius-field);
+
+	--ui-field-py: 0.375rem;
+	--ui-field-px: 0.625rem;
+	--ui-button-px: 0.875rem;
+	--ui-button-weight: 500;
+
+	--ui-shadow-menu: 0 4px 8px -2px rgb(0 0 0 / 0.06), 0 12px 24px -6px rgb(0 0 0 / 0.1);
+	--ui-shadow-dialog: 0 8px 16px -4px rgb(0 0 0 / 0.08), 0 24px 48px -12px rgb(0 0 0 / 0.18);
+	/* Outlined buttons: no line, a faint ring in the text's colour instead (and a hint of depth). */
+	--ui-button-border: transparent;
+	--ui-button-shadow:
+		0 0 0 1px color-mix(in oklab, currentColor 16%, transparent), 0 1px 2px rgb(0 0 0 / 0.05);
+	--ui-button-shadow-pressed: var(--ui-button-shadow);
+
+	/* A ring in the text colour; quick, sharp motion; a light backdrop without blur. */
+	--ui-focus-color: var(--ui-fg);
+	--ui-duration: 120ms;
+	--ui-ease: cubic-bezier(0.2, 0, 0, 1);
+	--ui-backdrop: rgb(0 0 0 / 0.35);
+}
+
+:root.dark:where([data-ui-theme='crisp']),
+:where(.dark [data-ui-theme='crisp']) {
+	--ui-surface: #0a0a0a;
+	--ui-surface-raised: #161616;
+	--ui-surface-hover: #1f1f1f;
+	--ui-fg: #ededed;
+	--ui-fg-muted: #a1a1a1;
+	--ui-line: #262626;
+	--ui-field-border: #333333;
+	--ui-panel-border: #2e2e2e;
+	--ui-link: var(--color-blue-400);
+	--ui-accent: #ededed;
+	--ui-on-accent: #0a0a0a;
+
+	--ui-shadow-menu: 0 4px 8px -2px rgb(0 0 0 / 0.5), 0 12px 24px -6px rgb(0 0 0 / 0.6);
+	--ui-shadow-dialog: 0 8px 16px -4px rgb(0 0 0 / 0.5), 0 24px 48px -12px rgb(0 0 0 / 0.7);
+}

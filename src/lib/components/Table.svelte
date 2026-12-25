@@ -214,7 +214,7 @@
 										type="button"
 										onclick={() => sortBy(column)}
 										class={[
-											'inline-flex cursor-pointer items-center gap-1 rounded-sm align-bottom after:absolute after:inset-0 hover:text-fg focus-visible:outline-2 focus-visible:outline-accent',
+											'inline-flex cursor-pointer items-center gap-1 rounded-sm align-bottom after:absolute after:inset-0 hover:text-fg focus-visible:outline-(length:--ui-focus-width) focus-visible:outline-(--ui-focus-color)',
 											column.align === 'right' && 'flex-row-reverse'
 										]}
 									>
@@ -254,7 +254,14 @@
 							]}
 						>
 							{#each columns as column (column.id)}
-								<td class={[cellClasses(column), column.cellClass]}>
+								<!-- Right-aligned columns hold numbers; a theme may give them their own font. -->
+								<td
+									class={[
+										cellClasses(column),
+										column.align === 'right' && '[font-family:var(--ui-font-numbers,inherit)]',
+										column.cellClass
+									]}
+								>
 									{#if column.cell}{@render column.cell(row)}{:else}{cellText(row, column)}{/if}
 								</td>
 							{/each}

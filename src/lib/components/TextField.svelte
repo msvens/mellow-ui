@@ -38,7 +38,7 @@
 
 <script lang="ts" generics="R extends number | undefined = undefined">
 	import { Icon, MagnifyingGlass, XMark } from 'svelte-hero-icons';
-	import { fieldBorder, fieldText } from './field.js';
+	import { fieldBorder, fieldPaddingY, fieldShape, fieldText } from './field.js';
 
 	let {
 		value = $bindable(),
@@ -92,15 +92,16 @@
 	} as const);
 
 	let classes = $derived([
-		'block w-full rounded border bg-transparent transition-colors text-fg placeholder:text-fg-muted',
+		'block w-full bg-(--ui-field-bg,transparent) transition-colors text-fg placeholder:text-fg-muted',
 		'focus:outline-1 focus:-outline-offset-1',
 		'disabled:cursor-not-allowed disabled:opacity-50',
 		fieldText,
-		compact ? 'py-1.5' : 'py-2',
-		search ? 'pr-8 pl-8 [&::-webkit-search-cancel-button]:hidden' : 'px-3',
+		fieldShape,
+		fieldPaddingY(compact),
+		search ? 'pr-8 pl-8 [&::-webkit-search-cancel-button]:hidden' : 'px-(--ui-field-px)',
 		error
 			? 'border-danger-line focus:outline-danger-line'
-			: [fieldBorder, 'focus:border-accent focus:outline-accent']
+			: [fieldBorder, 'focus:border-(--ui-focus-color) focus:outline-(--ui-focus-color)']
 	]);
 </script>
 
@@ -139,7 +140,7 @@
 						type="button"
 						onclick={clear}
 						aria-label={clearLabel}
-						class="absolute top-1/2 right-1.5 -translate-y-1/2 cursor-pointer rounded p-1 text-fg-muted hover:text-fg focus-visible:outline-2 focus-visible:outline-accent"
+						class="absolute top-1/2 right-1.5 -translate-y-1/2 cursor-pointer rounded p-1 text-fg-muted hover:text-fg focus-visible:outline-(length:--ui-focus-width) focus-visible:outline-(--ui-focus-color)"
 					>
 						<Icon src={XMark} class="size-4" aria-hidden="true" />
 					</button>

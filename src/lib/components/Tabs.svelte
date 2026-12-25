@@ -81,9 +81,9 @@
 	});
 
 	let tabClasses = $derived([
-		'-mb-px shrink-0 border-b-2 text-left font-medium whitespace-nowrap transition-colors',
+		'-mb-(--ui-border-width) shrink-0 border-b-[calc(var(--ui-border-width)*2)] text-left font-medium whitespace-nowrap transition-colors',
 		compact ? 'px-3 py-2 text-xs md:text-sm' : 'px-4 py-3 text-sm',
-		'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent',
+		'focus-visible:outline-(length:--ui-focus-width) focus-visible:-outline-offset-(--ui-focus-width) focus-visible:outline-(--ui-focus-color)',
 		'disabled:cursor-not-allowed disabled:opacity-50'
 	]);
 	const chosenClasses = 'border-accent text-fg';
@@ -99,7 +99,10 @@
 
 {#if links}
 	<nav aria-label={label} class={cls}>
-		<div bind:this={strip} class="flex overflow-x-auto border-b border-line">
+		<div
+			bind:this={strip}
+			class="flex overflow-x-auto border-b-(length:--ui-border-width) border-line"
+		>
 			{#each items as item, index (item.value)}
 				{@const chosen = item.value === value}
 				<a
@@ -121,7 +124,7 @@
 		aria-label={label}
 		tabindex="-1"
 		{onkeydown}
-		class={['flex overflow-x-auto border-b border-line', cls]}
+		class={['flex overflow-x-auto border-b-(length:--ui-border-width) border-line', cls]}
 	>
 		{#each items as item, index (item.value)}
 			{@const chosen = item.value === value}

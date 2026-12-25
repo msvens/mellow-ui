@@ -59,7 +59,7 @@
 	role={item.severity === 'error' ? 'alert' : undefined}
 	{@attach slideIn}
 	class={[
-		'pointer-events-auto flex w-fit max-w-full min-w-[min(18rem,100%)] items-center gap-3 rounded px-4 py-3 shadow-xl',
+		'pointer-events-auto flex w-fit max-w-full min-w-[min(18rem,100%)] items-center gap-3 rounded-(--ui-radius-field) px-4 py-3 [box-shadow:var(--ui-shadow-dialog)]',
 		look.colors
 	]}
 >
@@ -69,7 +69,7 @@
 		type="button"
 		aria-label={closeLabel}
 		onclick={onclose}
-		class="shrink-0 cursor-pointer rounded-sm hover:opacity-70 focus-visible:outline-2 focus-visible:outline-current"
+		class="shrink-0 cursor-pointer rounded-sm hover:opacity-70 focus-visible:outline-(length:--ui-focus-width) focus-visible:outline-current"
 	>
 		<Icon src={XMark} class="size-5" aria-hidden="true" />
 	</button>

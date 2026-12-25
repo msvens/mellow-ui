@@ -29,7 +29,7 @@
 		{#each links as link (link.href)}
 			<a
 				href={link.href}
-				class="rounded-sm font-light text-fg-muted uppercase transition-colors hover:text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+				class="rounded-sm font-light text-fg-muted uppercase transition-colors hover:text-fg focus-visible:outline-(length:--ui-focus-width) focus-visible:outline-offset-(--ui-focus-offset) focus-visible:outline-(--ui-focus-color)"
 			>
 				{link.label}
 			</a>

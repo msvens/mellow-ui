@@ -1,27 +1,13 @@
 @import 'tailwindcss';
 @import '../lib/styles/theme.css';
-
-/* The palette switcher's second option: overrides as an app would write them, except that an app
-   uses plain :root and :root.dark. */
-:root[data-palette='neutral'] {
-	--ui-surface-hover: var(--color-neutral-100);
-	--ui-fg: var(--color-neutral-900);
-	--ui-fg-muted: var(--color-neutral-500);
-	--ui-line: var(--color-neutral-200);
-	--ui-accent: var(--color-neutral-900);
-	--ui-link: var(--color-neutral-900);
-}
-
-:root.dark[data-palette='neutral'] {
-	--ui-surface: var(--color-neutral-950);
-	--ui-surface-hover: var(--color-neutral-800);
-	--ui-fg: var(--color-neutral-100);
-	--ui-fg-muted: var(--color-neutral-400);
-	--ui-line: var(--color-neutral-800);
-	--ui-accent: var(--color-neutral-100);
-	--ui-on-accent: var(--color-neutral-900);
-	--ui-link: var(--color-neutral-100);
-}
+@import '../lib/styles/themes/crisp.css';
+@import '../lib/styles/themes/soft.css';
+@import '../lib/styles/themes/brutal.css';
+/* The themes' fonts. An app loads only its own. */
+@import '@fontsource-variable/geist';
+@import '@fontsource-variable/geist-mono';
+@import '@fontsource-variable/figtree';
+@import '@fontsource-variable/space-grotesk';
 
 body {
 	@apply bg-surface text-fg antialiased;

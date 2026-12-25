@@ -61,9 +61,9 @@
 	const looks: Record<SegmentedVariant, { group: string; option: string }> = {
 		joined: {
 			group:
-				'inline-flex overflow-hidden rounded border border-[color-mix(in_oklab,var(--ui-line),var(--ui-fg)_15%)]',
+				'inline-flex overflow-hidden border-(length:--ui-border-width) border-(--ui-field-border) soft:rounded-(--ui-radius-field)',
 			option: [
-				'not-first:border-l not-first:border-[color-mix(in_oklab,var(--ui-line),var(--ui-fg)_15%)]',
+				'not-first:border-l-(length:--ui-border-width) not-first:border-(--ui-field-border)',
 				'px-3 py-1.5 text-fg not-has-checked:hover:bg-surface-hover',
 				'has-checked:bg-accent has-checked:text-on-accent'
 			].join(' ')
@@ -71,7 +71,7 @@
 		chips: {
 			group: 'flex flex-wrap gap-1',
 			option: [
-				'rounded px-2.5 py-1 text-fg-muted not-has-checked:hover:bg-surface-hover hover:text-fg',
+				'rounded-(--ui-radius-field) px-2.5 py-1 text-fg-muted not-has-checked:hover:bg-surface-hover hover:text-fg',
 				'has-checked:bg-surface-hover has-checked:font-medium has-checked:text-fg'
 			].join(' ')
 		}
@@ -84,7 +84,7 @@
 			title={option.title}
 			class={[
 				'relative flex cursor-pointer items-center justify-center gap-1.5 text-xs leading-5 transition-colors select-none md:text-sm',
-				'has-focus-visible:z-10 has-focus-visible:outline-2 has-focus-visible:-outline-offset-2 has-focus-visible:outline-accent',
+				'has-focus-visible:z-10 has-focus-visible:outline-(length:--ui-focus-width) has-focus-visible:-outline-offset-(--ui-focus-width) has-focus-visible:outline-(--ui-focus-color)',
 				'has-disabled:cursor-not-allowed has-disabled:opacity-50',
 				looks[variant].option
 			]}

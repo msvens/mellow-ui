@@ -90,7 +90,7 @@
 		{role}
 		{...rest}
 		class={[
-			'flex items-start gap-3 rounded-lg border text-sm soft:p-4 soft:text-fg',
+			'flex items-start gap-3 border-(length:--ui-border-width) text-sm soft:rounded-(--ui-radius-box) soft:p-4 soft:text-fg',
 			boxes[tone].box,
 			cls
 		]}

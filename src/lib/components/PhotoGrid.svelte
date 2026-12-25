@@ -61,7 +61,7 @@
 			>
 				<a
 					href={photo.href}
-					class="absolute inset-0 overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+					class="absolute inset-0 overflow-hidden focus-visible:outline-(length:--ui-focus-width) focus-visible:outline-offset-(--ui-focus-offset) focus-visible:outline-(--ui-focus-color)"
 				>
 					<!-- `loading` comes before `src`, or some browsers start fetching before they see it. -->
 					<img
@@ -70,7 +70,7 @@
 						src={photo.src}
 						alt={photo.alt}
 						class={[
-							'h-full w-full object-cover transition duration-300 ease-in-out group-hover:scale-105',
+							'h-full w-full object-cover transition duration-[calc(var(--ui-duration)*2)] ease-in-out group-hover:scale-105',
 							isDimmed?.(photo) && 'opacity-25'
 						]}
 					/>

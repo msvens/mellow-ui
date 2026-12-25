@@ -1,5 +1,18 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- Themes: Crisp, Soft and Brutal, besides the default, Mellow. Each changes corners, lines, shadows,
+  spacing, font and colours, in light and dark. Import `themes/<name>.css` and set
+  `data-ui-theme="<name>"` on `<html>`. Without a theme nothing changes.
+- `theme.css` has new variables for corners, line width, field padding, shadows and fonts, which a
+  theme or an app can set.
+- Theme variables for the keyboard focus ring (`--ui-focus-color`, `-width`, `-offset`), for motion
+  (`--ui-duration`, `--ui-ease`, also Tailwind's default for transitions) and for the dialog backdrop
+  (`--ui-backdrop`, `--ui-backdrop-blur`). Same values as before by default.
+
 ## 0.6.0
 
 ### Added
