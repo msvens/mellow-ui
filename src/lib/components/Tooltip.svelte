@@ -87,7 +87,7 @@
 	<div
 		bind:this={bubble}
 		role="tooltip"
-		class="pointer-events-none fixed z-[9999] rounded bg-[#616161] px-2 py-1 text-xs whitespace-nowrap text-white shadow-lg transition-opacity duration-75 {pos
+		class="pointer-events-none fixed z-[9999] rounded-(--ui-radius-field) bg-[#616161] px-2 py-1 text-xs whitespace-nowrap text-white [box-shadow:var(--ui-shadow-menu)] transition-opacity duration-[calc(var(--ui-duration)/2)] {pos
 			? 'opacity-100'
 			: 'opacity-0'}"
 		{style}

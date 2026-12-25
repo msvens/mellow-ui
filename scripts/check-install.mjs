@@ -154,7 +154,10 @@ import App from './App.svelte';
 mount(App, { target: document.getElementById('app')! });
 `
 	);
-	write('src/app.css', "@import 'tailwindcss';\n@import '@msvens/mellow-ui/theme.css';\n");
+	write(
+		'src/app.css',
+		"@import 'tailwindcss';\n@import '@msvens/mellow-ui/theme.css';\n@import '@msvens/mellow-ui/themes/crisp.css';\n"
+	);
 	write('src/App.svelte', script + examples());
 
 	run(app, 'install', '--no-frozen-lockfile');
@@ -167,7 +170,14 @@ mount(App, { target: document.getElementById('app')! });
 		.filter((name) => name.endsWith('.css'))
 		.map((name) => readFileSync(path.join(assets, name), 'utf8'))
 		.join('');
-	for (const part of ['--ui-surface:', '.bg-surface', '.text-field-phone', '.soft\\:bg-accent']) {
+	for (const part of [
+		'--ui-surface:',
+		'.bg-surface',
+		'.text-field-phone',
+		'.soft\\:bg-accent',
+		'data-ui-theme',
+		'Geist Variable'
+	]) {
 		if (!css.includes(part)) throw new Error(`"${part}" is missing from the app's CSS`);
 	}
 	console.log(`\nInstalled ${spec}: type checks, builds and has its styles.`);

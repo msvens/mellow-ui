@@ -11,21 +11,34 @@
 
 	const items = [
 		{ href: resolve('/theme'), label: 'Theme' },
+		{ href: resolve('/themes'), label: 'Themes' },
 		{ href: resolve('/components'), label: 'Components' }
 	];
 
-	let palette = $state('default');
+	/** Chosen in the bar, remembered, and set before paint by app.html. */
+	let uiTheme = $state('mellow');
+	let themeRead = $state(false);
 
-	// Shown in an iframe on the Navbar page, which also gives it the theme and palette.
+	// Shown in an iframe on the Navbar page, which also gives it the theme.
 	let bare = $derived(page.route.id === '/components/navbar/demo');
 
 	onMount(() => {
 		preventFieldZoom();
+		uiTheme = document.documentElement.dataset.uiTheme ?? 'mellow';
+		themeRead = true;
 		if (!bare) return theme.init();
 	});
 
 	$effect(() => {
-		if (!bare) document.documentElement.dataset.palette = palette;
+		if (bare || !themeRead) return;
+		const root = document.documentElement;
+		if (uiTheme === 'mellow') delete root.dataset.uiTheme;
+		else root.dataset.uiTheme = uiTheme;
+		try {
+			localStorage.setItem('ui-theme', uiTheme);
+		} catch {
+			// Not remembered.
+		}
 	});
 </script>
 
@@ -36,12 +49,14 @@
 		{#snippet brand()}<span class="text-sm font-medium">mellow-ui</span>{/snippet}
 		{#snippet actions()}
 			<Select
-				aria-label="Palette"
+				aria-label="Theme"
 				options={[
-					{ value: 'default', label: 'Default' },
-					{ value: 'neutral', label: 'Neutral' }
+					{ value: 'mellow', label: 'Mellow' },
+					{ value: 'crisp', label: 'Crisp' },
+					{ value: 'soft', label: 'Soft' },
+					{ value: 'brutal', label: 'Brutal' }
 				]}
-				bind:value={palette}
+				bind:value={uiTheme}
 				compact
 				class="w-fit"
 			/>

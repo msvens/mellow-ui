@@ -36,6 +36,7 @@ Package build, example app, docs, CI and release script.
 After v0.1.0:
 
 - [x] `Toaster`, from mphotos's. cv has a simpler copy in its admin pages.
+- [x] Themes: Mellow (default), Crisp, Soft and Brutal. Next: try one in an app.
 
 ## Step 3: adoption, one PR per app
 
@@ -53,3 +54,39 @@ A calendar and a line chart, when a second app needs them. chess has both, tied 
 
 A props reference for each component, generated from the `…Props` types and their comments (so it
 can't drift), shown as a table on each page of the example site. After 0.5.0.
+
+Maybe, if portrait cards in the `flip` carousel feel too small on phones: base the ring's radius on the
+card's width instead of its height, and let the app set it (`flipRadius`, 1.2 card widths today for square
+cards). It looks fine as it is, so try it with real photos before deciding. Phones differ in width, so
+check 360px too.
+
+### Theme values we could add, when an app or a theme needs them
+
+Researched 2026-12-25 against daisyUI 5, Radix Themes, Mantine, shadcn/ui, Chakra UI v3 and Telerik's
+design system, so it needn't be done again. We already cover what they share: corners per kind of
+element, line width, field padding, shadows by depth, a raised surface, fonts, letter spacing, button
+look, colour roles, and (since the themes work) focus ring, motion and backdrop.
+
+- **Heading font** (Mantine `headings`, Material's display type): `--ui-font-heading` for the Dialog
+  title, and for apps' own headings. Cheap. Brutal with Space Grotesk headings over a plain body is
+  the typical use.
+- **Overall scale / density** (Radix `scaling` 90–110%, daisyUI `--size-field` and `--size-selector`):
+  makes everything denser or roomier. Touches every size in every component, so costly to do well;
+  only if an app asks. `--ui-field-py`/`-px` cover the common case today.
+- **Reduced motion**: make `--ui-duration` 0s under `prefers-reduced-motion`. Mantine has it as
+  `respectReducedMotion`, off by default. Our moving parts (spin, carousel) already use
+  `motion-safe`. Watch the order against a theme's own `--ui-duration`.
+- **See-through panels** (Radix `panelBackground: translucent`): menus and dialogs with a blurred,
+  partly see-through background. Would be `--ui-surface-raised` with alpha plus a backdrop blur.
+- **Disabled look**: opacity 50% everywhere today. A `--ui-disabled-opacity` if a theme wants it.
+- **Selection and native accent** (`::selection`, `accent-color`): text selection and native controls
+  in the theme's accent.
+- **Icon stroke width**: heroicons at 1.5; a heavier theme (Brutal) might want 2.
+- **Texture** (daisyUI `--noise`), **cursor** (Mantine `cursorType`; we already use pointer), **chart
+  colours** (shadcn `--chart-1…5`; no charts here), **z-index scale** (our panels use the top layer):
+  not worth it unless that changes.
+
+Sources: https://daisyui.com/docs/utilities, https://v5.daisyui.com/docs/themes,
+https://www.radix-ui.com/themes/docs/components/theme, https://mantine.dev/theming/theme-object,
+https://ui.shadcn.com/docs/theming, https://www.chakra-ui.com/docs/theming/tokens,
+https://chakra-ui.com/docs/styling/focus-ring, https://www.telerik.com/design-system/docs/foundation/motion

@@ -375,7 +375,7 @@
 							role={url === undefined ? 'group' : undefined}
 							data-slot={slot}
 							tabindex={index === front + focusOffset ? 0 : -1}
-							class="absolute block rounded-xl transform-3d focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-accent"
+							class="absolute block rounded-(--ui-radius-card) transform-3d focus-visible:outline-[length:calc(var(--ui-focus-width)+1px)] focus-visible:outline-offset-[calc(var(--ui-focus-offset)+2px)] focus-visible:outline-(--ui-focus-color)"
 							style:width="{cardWidth}px"
 							style:height="{cardHeight}px"
 							style:left="{-cardWidth / 2}px"
@@ -384,7 +384,9 @@
 								? ' rotateY(90deg)'
 								: ''}"
 						>
-							<div class="absolute inset-0 overflow-hidden rounded-xl backface-hidden">
+							<div
+								class="absolute inset-0 overflow-hidden rounded-(--ui-radius-card) backface-hidden"
+							>
 								{@render card(item, cardWidth, cardHeight)}
 							</div>
 							<!-- Turning the second side round keeps it unmirrored. In `full` it is only seen
@@ -392,7 +394,7 @@
 							<div
 								aria-hidden="true"
 								class={[
-									'absolute inset-0 rotate-y-180 overflow-hidden rounded-xl backface-hidden',
+									'absolute inset-0 rotate-y-180 overflow-hidden rounded-(--ui-radius-card) backface-hidden',
 									!flip && 'brightness-50'
 								]}
 							>

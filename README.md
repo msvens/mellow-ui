@@ -99,6 +99,25 @@ Colours, corners, padding and width in a component's `class` win over its own, w
 
 A colour also replaces the component's hover colour, so add your own `hover:` as well.
 
+### Themes
+
+Besides the default, Mellow, there are three themes that change corners, lines, shadows, spacing, font
+and colours: **Crisp** (black and white, with colour only where it means something), **Soft** (rounded
+and warm) and **Brutal** (thick lines and hard shadows). Compare them at
+https://msvens.github.io/mellow-ui/themes.
+
+Import one after `theme.css`, with its font:
+
+```css
+@import '@msvens/mellow-ui/themes/crisp.css';
+@import '@fontsource-variable/geist'; /* Soft: figtree, Brutal: space-grotesk */
+@import '@fontsource-variable/geist-mono'; /* Crisp's numbers in tables */
+```
+
+and name it on `<html>` in `app.html`: `<html lang="en" data-ui-theme="crisp">`. Without the font it
+falls back to the system's. Light and dark work as before, and your own `--ui-*` values still win over
+the theme's. `data-ui-theme` also works on part of a page, and `mellow` there resets it to the default.
+
 ### Shadows
 
 `Select`, `DatePicker` and `Button` are flat. To give them a shadow, in the whole app or inside one
@@ -141,6 +160,25 @@ To avoid a flash on load, `app.html` must set the same default before first pain
 	document.documentElement.classList.toggle('dark', dark);
 </script>
 ```
+
+### Focus, motion and the backdrop
+
+The keyboard focus ring, how fast things change, and what is behind a dialog are theme values too:
+
+```css
+:root {
+	--ui-focus-color: var(--ui-fg); /* the accent by default */
+	--ui-focus-width: 3px;
+	--ui-focus-offset: 3px;
+	--ui-duration: 0s; /* 150ms by default; 0s turns transitions off */
+	--ui-ease: cubic-bezier(0.2, 0, 0, 1);
+	--ui-backdrop: rgb(0 0 0 / 0.35);
+	--ui-backdrop-blur: 4px;
+}
+```
+
+`--ui-duration` and `--ui-ease` are also Tailwind's default for every transition without its own
+duration, your app's included.
 
 ## Developing
 

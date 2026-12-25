@@ -91,7 +91,7 @@
 			<a
 				{href}
 				aria-label={brandLabel}
-				class="flex items-center gap-2 rounded-sm px-1 text-fg focus-visible:outline-2 focus-visible:outline-accent"
+				class="flex items-center gap-2 rounded-sm px-1 text-fg focus-visible:outline-(length:--ui-focus-width) focus-visible:outline-(--ui-focus-color)"
 			>
 				{@render brand()}
 			</a>

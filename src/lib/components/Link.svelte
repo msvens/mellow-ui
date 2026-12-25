@@ -57,7 +57,7 @@
 	let attributes = $derived(loose(rest));
 
 	let classes = $derived([
-		'rounded-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
+		'rounded-sm transition-colors focus-visible:outline-(length:--ui-focus-width) focus-visible:outline-offset-(--ui-focus-offset) focus-visible:outline-(--ui-focus-color)',
 		colorClasses[color],
 		underlineClasses[underline],
 		cls

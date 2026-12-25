@@ -60,7 +60,7 @@
 		aria-expanded={open}
 		aria-controls={id}
 		aria-label={label}
-		class="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full text-fg-muted transition-colors hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+		class="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full text-fg-muted transition-colors hover:bg-surface-hover focus-visible:outline-(length:--ui-focus-width) focus-visible:outline-offset-(--ui-focus-offset) focus-visible:outline-(--ui-focus-color)"
 	>
 		<Icon src={Bars3} class="h-6 w-6" aria-hidden="true" />
 	</button>
@@ -70,7 +70,7 @@
 		aria-hidden="true"
 		onclick={() => (open = false)}
 		class={[
-			'absolute inset-x-0 top-[calc(100%+1px)] h-[calc(100dvh-100%-1px)] bg-black/50 transition-opacity duration-200 motion-reduce:transition-none',
+			'absolute inset-x-0 top-[calc(100%+1px)] h-[calc(100dvh-100%-1px)] bg-(--ui-backdrop) backdrop-blur-(--ui-backdrop-blur) transition-opacity duration-[calc(var(--ui-duration)*4/3)] motion-reduce:transition-none',
 			open ? 'opacity-100' : 'pointer-events-none opacity-0'
 		]}
 	></div>
@@ -80,7 +80,7 @@
 		{id}
 		inert={!open}
 		class={[
-			'absolute top-[calc(100%+1px)] right-0 h-[calc(100dvh-100%-1px)] w-56 overflow-y-auto border-l border-line bg-surface py-2 shadow-lg transition-opacity duration-200 motion-reduce:transition-none',
+			'absolute top-[calc(100%+1px)] right-0 h-[calc(100dvh-100%-1px)] w-56 overflow-y-auto border-l border-line bg-surface py-2 [box-shadow:var(--ui-shadow-menu)] transition-opacity duration-[calc(var(--ui-duration)*4/3)] motion-reduce:transition-none',
 			open ? 'opacity-100' : 'pointer-events-none opacity-0'
 		]}
 	>

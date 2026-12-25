@@ -12,6 +12,11 @@
 				var dark =
 					t === 'dark' || (t !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
 				document.documentElement.classList.toggle('dark', dark);
+				// The example app's theme switcher, as an app would set its theme in this file.
+				var ui = localStorage.getItem('ui-theme');
+				if (ui === 'crisp' || ui === 'soft' || ui === 'brutal') {
+					document.documentElement.dataset.uiTheme = ui;
+				}
 			} catch (e) {
 				/* storage unavailable: createTheme() applies the default on mount */
 			}

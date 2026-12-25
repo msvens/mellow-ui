@@ -34,6 +34,36 @@
 	--ui-on-accent: var(--color-neutral-900);
 }`;
 
+	const shapes = [
+		{ name: '--ui-radius-field', use: 'Corners of fields and buttons' },
+		{ name: '--ui-radius-button', use: 'Corners of buttons, if not those of fields' },
+		{ name: '--ui-radius-box', use: 'Corners of dialogs and menus' },
+		{ name: '--ui-radius-card', use: 'Corners of carousel cards' },
+		{ name: '--ui-radius-selector', use: 'Corners of checkboxes' },
+		{ name: '--ui-radius-icon', use: 'Corners of icon buttons' },
+		{ name: '--ui-border-width', use: 'Lines around fields, buttons, dialogs and menus' },
+		{ name: '--ui-field-border', use: 'Colour of a field’s line' },
+		{ name: '--ui-panel-border', use: 'Colour of a dialog’s or a menu’s line' },
+		{ name: '--ui-button-border', use: 'One line colour for every button (unset)' },
+		{ name: '--ui-field-bg', use: 'One background for every field (unset)' },
+		{ name: '--ui-field-py, --ui-field-px', use: 'Padding in fields: the height of controls' },
+		{ name: '--ui-button-px', use: 'Padding at the sides of buttons' },
+		{ name: '--ui-shadow-menu', use: 'Shadow of menus and tooltips' },
+		{ name: '--ui-shadow-dialog', use: 'Shadow of dialogs and toasts' },
+		{ name: '--ui-surface-raised', use: 'Background of dialogs and menus' },
+		{ name: '--ui-button-weight, --ui-button-case', use: 'Button text: weight, upper case' },
+		{ name: '--ui-button-press', use: 'How far a pressed button moves' },
+		{ name: '--ui-font', use: 'The font, for a theme (unset)' },
+		{ name: '--ui-font-numbers', use: 'Font of right-aligned table cells (unset)' },
+		{ name: '--ui-tracking', use: 'Letter spacing of buttons and dialog titles (unset)' },
+		{
+			name: '--ui-focus-color, --ui-focus-width, --ui-focus-offset',
+			use: 'The keyboard focus ring: colour, width, gap'
+		},
+		{ name: '--ui-duration, --ui-ease', use: 'How long transitions take, and their curve' },
+		{ name: '--ui-backdrop, --ui-backdrop-blur', use: 'Behind a dialog and the phone menu' }
+	];
+
 	const store = `import { createTheme } from '@msvens/mellow-ui';
 
 export const theme = createTheme({ default: 'dark' }); // or 'light' or 'system'`;
@@ -45,7 +75,7 @@ export const theme = createTheme({ default: 'dark' }); // or 'light' or 'system'
 
 <h1 class="text-2xl font-light tracking-wide">Theme</h1>
 <p class="mt-4 text-fg-muted">
-	The colours every component uses. Switch palette and dark mode at the top of the page.
+	The colours every component uses. Switch theme and dark mode at the top of the page.
 </p>
 
 <h2 class="mt-10 text-lg font-medium">Colours</h2>
@@ -72,6 +102,20 @@ export const theme = createTheme({ default: 'dark' }); // or 'light' or 'system'
 
 <h2 class="mt-10 text-lg font-medium">Changing colours in an app</h2>
 <Code code={css} />
+
+<h2 class="mt-10 text-lg font-medium">Shapes, lines and spacing</h2>
+<p class="mt-4 text-fg-muted">
+	What a <a class="text-link hover:underline" href={resolve('/themes')}>theme</a> changes besides colours.
+	Set them like the colours, for the whole app or inside one element.
+</p>
+<ul class="mt-4 divide-y divide-line border-y border-line">
+	{#each shapes as { name, use } (name)}
+		<li class="flex flex-wrap items-center gap-x-4 gap-y-1 px-2 py-3">
+			<code class="w-72 text-sm">{name}</code>
+			<span class="text-sm text-fg-muted">{use}</span>
+		</li>
+	{/each}
+</ul>
 
 <h2 class="mt-10 text-lg font-medium">Light and dark</h2>
 <p class="mt-4 text-fg-muted">

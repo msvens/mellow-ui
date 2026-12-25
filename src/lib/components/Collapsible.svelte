@@ -37,13 +37,13 @@
 	}
 </script>
 
-<div class={['overflow-hidden soft:rounded-lg', cls]}>
+<div class={['overflow-hidden soft:rounded-(--ui-radius-box)', cls]}>
 	<button
 		type="button"
 		aria-expanded={open}
 		aria-controls="{uid}-content"
 		onclick={toggle}
-		class="flex w-full cursor-pointer items-center gap-3 rounded-lg px-3 py-2 text-left text-sm transition-colors hover:bg-surface-hover focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent"
+		class="flex w-full cursor-pointer items-center gap-3 rounded-(--ui-radius-box) px-3 py-2 text-left text-sm transition-colors hover:bg-surface-hover focus-visible:outline-(length:--ui-focus-width) focus-visible:-outline-offset-(--ui-focus-width) focus-visible:outline-(--ui-focus-color)"
 	>
 		<span class="flex min-w-0 flex-1 items-center gap-2">{@render summary()}</span>
 		<Icon
