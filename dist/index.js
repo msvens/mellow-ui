@@ -18,6 +18,7 @@ export { default as RadioGroup } from './components/RadioGroup.svelte';
 export { default as SearchPicker } from './components/SearchPicker.svelte';
 export { default as SegmentedControl } from './components/SegmentedControl.svelte';
 export { default as Select } from './components/Select.svelte';
+export { default as Slider } from './components/Slider.svelte';
 export { default as Table } from './components/Table.svelte';
 export { default as Tabs } from './components/Tabs.svelte';
 export { default as TextField } from './components/TextField.svelte';
