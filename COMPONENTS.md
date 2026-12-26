@@ -302,7 +302,10 @@ The bar leaves the size of your action buttons to you: for bigger ones on phones
 
 `position="fixed"` pins the bar to the window, so it doesn't bounce with the page on macOS and iOS;
 it keeps its own space free, so the page needs no spacer. `translucent` lets the page show through,
-blurred. A shadow under the bar is a theme value: `--ui-navbar-shadow`, none by default.
+blurred. A shadow under the bar is a theme value: `--ui-navbar-shadow`, none by default. A link with
+`external: true` opens in a new tab and is never the current page. `contentClass` lines the bar's
+content up with the page's column (`contentClass="max-w-4xl px-6"`); the bar's background and line
+stay full width.
 
 ```svelte
 <Navbar

@@ -2,7 +2,7 @@
 	import { ChevronDown, Icon } from 'svelte-hero-icons';
 	import { dismiss } from '../attachments/dismiss.js';
 	import Link from './Link.svelte';
-	import { currentFor, type NavDisplay, type NavGroup } from './navbar.js';
+	import { currentFor, linkAttributes, type NavDisplay, type NavGroup } from './navbar.js';
 
 	interface Props {
 		group: NavGroup;
@@ -17,7 +17,9 @@
 	let open = $state(false);
 	let button = $state<HTMLButtonElement>();
 
-	let active = $derived(group.items.some((item) => currentFor(currentPath, item.href)));
+	let active = $derived(
+		group.items.some((item) => !item.external && currentFor(currentPath, item.href))
+	);
 	let iconOnly = $derived(display === 'icon' && group.icon !== undefined);
 
 	$effect(() => {
@@ -63,14 +65,14 @@
 		]}
 	>
 		{#each group.items as item (item.href)}
-			{@const current = currentFor(currentPath, item.href)}
+			{@const attributes = linkAttributes(item, currentPath)}
+			{@const current = attributes['aria-current']}
 			<li>
 				<Link
-					href={item.href}
+					{...attributes}
 					color={current ? 'fg' : 'muted'}
 					underline="never"
 					class="flex items-center gap-2 px-4 py-2 text-sm hover:bg-surface-hover"
-					aria-current={current}
 					onclick={() => (open = false)}
 				>
 					{#if item.icon}<Icon src={item.icon} class="h-4 w-4" aria-hidden="true" />{/if}

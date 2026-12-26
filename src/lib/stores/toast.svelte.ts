@@ -1,3 +1,5 @@
+import { untrack } from 'svelte';
+
 export type ToastSeverity = 'success' | 'error' | 'warning' | 'info';
 
 export interface ToastItem {
@@ -21,7 +23,8 @@ class Toasts {
 		const id = ++this.#id;
 		// On a server this module is shared by all visitors, so nothing may be kept there.
 		if (typeof window !== 'undefined') {
-			this.items = [...this.items, { id, message, severity, duration }];
+			// Untracked, or a toast shown in an effect would make the effect run again, without end.
+			this.items = [...untrack(() => this.items), { id, message, severity, duration }];
 		}
 		return id;
 	}
@@ -33,7 +36,7 @@ class Toasts {
 
 	/** Closes one, by the id it was given, or all of them. */
 	dismiss = (id?: number) => {
-		this.items = id === undefined ? [] : this.items.filter((item) => item.id !== id);
+		this.items = id === undefined ? [] : untrack(() => this.items).filter((item) => item.id !== id);
 	};
 }
 

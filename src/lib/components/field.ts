@@ -16,6 +16,20 @@ export const fieldShape = 'rounded-(--ui-radius-field) border-(length:--ui-borde
 export const focusOutline =
 	'focus-visible:outline-(length:--ui-focus-width) focus-visible:outline-offset-(--ui-focus-offset) focus-visible:outline-(--ui-focus-color)';
 
+/**
+ * Puts a field back to where it started when its form is reset, as the browser does with its own
+ * fields. A hidden input can't: it keeps whatever the field last wrote into it. Attach it to the
+ * field's button, which knows its form.
+ */
+export function resetWithForm(reset: () => void) {
+	return (button: HTMLButtonElement) => {
+		const form = button.form;
+		if (!form) return;
+		form.addEventListener('reset', reset);
+		return () => form.removeEventListener('reset', reset);
+	};
+}
+
 /** The label around a checkbox, a radio button or a toggle. */
 export const choiceLabel = [
 	'flex w-fit cursor-pointer items-center gap-2 select-none',

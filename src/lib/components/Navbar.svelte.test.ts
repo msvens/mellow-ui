@@ -210,4 +210,55 @@ describe('Navbar', () => {
 		render(Navbar, props);
 		expect(screen.getAllByRole('navigation')[0].className).toContain('var(--ui-navbar-shadow)');
 	});
+
+	describe('external links', () => {
+		const external = {
+			...props,
+			currentPath: 'https://github.com/someone',
+			items: [
+				{ href: 'https://github.com/someone', label: 'GitHub', pinned: true, external: true },
+				{ href: 'https://example.com', label: 'Elsewhere', external: true }
+			],
+			endItems: [
+				{
+					label: 'More',
+					items: [{ href: 'https://docs.example.com', label: 'Docs', external: true }]
+				}
+			]
+		};
+
+		// The bar, the pinned links, the dropdown and the phone menu: jsdom shows them all at once.
+		it('open in a new tab wherever they are, and are never the current page', () => {
+			render(Navbar, external);
+			const links = ['GitHub', 'Elsewhere', 'Docs'].flatMap((name) =>
+				screen.getAllByRole('link', { name, hidden: true })
+			);
+			expect(links.length).toBeGreaterThanOrEqual(5);
+			for (const link of links) {
+				expect(link).toHaveAttribute('target', '_blank');
+				expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+				expect(link).not.toHaveAttribute('aria-current');
+			}
+		});
+
+		it('do not mark their dropdown as current', () => {
+			render(Navbar, { ...external, currentPath: 'https://docs.example.com' });
+			expect(groupButton()).not.toHaveClass('text-fg');
+		});
+	});
+
+	describe('contentClass', () => {
+		const nav = () => screen.getAllByRole('navigation')[0];
+
+		it('goes on the row inside, and the bar drops its own padding at the sides', () => {
+			render(Navbar, { ...props, contentClass: 'max-w-4xl px-6' });
+			expect(nav()).not.toHaveClass('soft:px-2');
+			expect(nav().querySelector('.max-w-4xl')).toHaveClass('mx-auto', 'px-6');
+		});
+
+		it('leaves the bar its padding without it', () => {
+			render(Navbar, props);
+			expect(nav()).toHaveClass('soft:px-2');
+		});
+	});
 });

@@ -13,7 +13,8 @@
 			label: 'More',
 			icon: Cog6Tooth,
 			items: [{ href: '#guide', label: 'Guide', icon: BookOpen }]
-		}
+		},
+		{ href: 'https://github.com/msvens/mellow-ui', label: 'GitHub', external: true }
 	];
 
 	let display = $state<NavDisplay>('text');
@@ -21,6 +22,7 @@
 	let leading = $state(false);
 	let position = $state<'sticky' | 'fixed'>('sticky');
 	let translucent = $state(false);
+	let column = $state(false);
 	// The hash stands in for the path, so the links work without leaving the demo.
 	let currentPath = $state('#today');
 
@@ -32,6 +34,7 @@
 		leading = settings.has('leading');
 		position = settings.get('position') === 'fixed' ? 'fixed' : 'sticky';
 		translucent = settings.has('translucent');
+		column = settings.has('column');
 	});
 </script>
 
@@ -43,13 +46,23 @@
 {#each ['today', 'calendar', 'results', 'guide'] as id (id)}<span {id} class="absolute top-0"
 	></span>{/each}
 
-<Navbar href="#today" {currentPath} {items} {endItems} {display} {dense} {position} {translucent}>
+<Navbar
+	href="#today"
+	{currentPath}
+	{items}
+	{endItems}
+	{display}
+	{dense}
+	{position}
+	{translucent}
+	contentClass={column ? 'max-w-2xl px-6' : undefined}
+>
 	{#snippet brand()}<span class="text-sm font-medium">my app</span>{/snippet}
 	{#snippet leadingActions()}{#if leading}{@render account()}{/if}{/snippet}
 	{#snippet actions()}{#if !leading}{@render account()}{/if}{/snippet}
 </Navbar>
 {#snippet account()}<IconButton icon={User} title="Account" />{/snippet}
-<div class="h-[150vh] p-6 text-fg-muted">
+<div class={['h-[150vh] p-6 text-fg-muted', column && 'mx-auto max-w-2xl']}>
 	<p>Scroll: the bar stays at the top.</p>
 	<!-- Something to see through a translucent bar. -->
 	<div class="mt-6 flex flex-wrap gap-3">

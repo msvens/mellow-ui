@@ -1,5 +1,20 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- Navbar links with `external: true`: open in a new tab, and are never the current page, in the bar,
+  its dropdowns and the phone menu.
+- Navbar `contentClass`: lines the bar's content up with the page's column, e.g. `max-w-4xl px-6`,
+  while its background and line stay full width.
+
+### Fixed
+
+- A toast shown in an `$effect`, as after a SvelteKit form action, no longer repeats without end.
+- Select and DatePicker go back to their first value when their form is reset, as after
+  `use:enhance`. Before, they kept the visitor's choice.
+
 ## 0.9.0
 
 ### Added

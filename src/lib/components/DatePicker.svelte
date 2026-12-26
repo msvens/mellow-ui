@@ -51,7 +51,7 @@
 </script>
 
 <script lang="ts">
-	import { tick } from 'svelte';
+	import { tick, untrack } from 'svelte';
 	import { Calendar, ChevronDown, ChevronLeft, ChevronRight, Icon } from 'svelte-hero-icons';
 	import { anchored } from '../attachments/anchored.js';
 	import { dismiss } from '../attachments/dismiss.js';
@@ -66,7 +66,7 @@
 		weekday,
 		yearMonths
 	} from './calendar.js';
-	import { dropdownButton, fieldPaddingY, focusOutline } from './field.js';
+	import { dropdownButton, fieldPaddingY, focusOutline, resetWithForm } from './field.js';
 
 	let {
 		value = $bindable(''),
@@ -87,6 +87,9 @@
 		id,
 		...rest
 	}: DatePickerProps = $props();
+
+	// What a reset of the form goes back to, as `defaultValue` is for the browser's own fields.
+	const initial = untrack(() => value);
 
 	let labels: DatePickerLabels = $derived({
 		previousMonth: 'Previous month',
@@ -244,6 +247,7 @@
 		type="button"
 		id={buttonId}
 		{disabled}
+		{@attach resetWithForm(() => (value = initial))}
 		aria-haspopup="dialog"
 		aria-expanded={open}
 		aria-labelledby={label ? `${uid}-label ${buttonId}` : undefined}
