@@ -83,6 +83,8 @@
 	let measured = $state<number>();
 
 	function measure(bar: HTMLElement) {
+		// Not in every test environment (jsdom), where the worked-out height does.
+		if (typeof ResizeObserver === 'undefined') return;
 		const observer = new ResizeObserver(() => (measured = bar.offsetHeight));
 		observer.observe(bar);
 		return () => observer.disconnect();

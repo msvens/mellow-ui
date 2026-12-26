@@ -27,6 +27,7 @@ so they can be a little ahead of the latest release.
 | `SearchPicker`     | A field that searches on Enter, then lists results to pick from   | [search-picker](https://msvens.github.io/mellow-ui/components/search-picker)         |
 | `SegmentedControl` | One choice of a few, all in view, as one row or as chips          | [segmented-control](https://msvens.github.io/mellow-ui/components/segmented-control) |
 | `Select`           | A dropdown, with optional search and multiple choice              | [select](https://msvens.github.io/mellow-ui/components/select)                       |
+| `Slider`           | A number in a range, by dragging                                  | [slider](https://msvens.github.io/mellow-ui/components/slider)                       |
 | `Table`            | Rows and columns, with sorting, paging and clickable rows         | [table](https://msvens.github.io/mellow-ui/components/table)                         |
 | `Tabs`             | A strip of tabs, as buttons or as links to pages                  | [tabs](https://msvens.github.io/mellow-ui/components/tabs)                           |
 | `TextField`        | Text, numbers, search and multi-line text, with hint and error    | [text-field](https://msvens.github.io/mellow-ui/components/text-field)               |
@@ -105,6 +106,10 @@ With `multiple`, the value is an array. `null` means nothing is chosen. It fills
 names the list. An option's `title` shows on hover. Any `labels` left out keep their English
 default, here and in DatePicker.
 
+The button's role differs with `search`, as each pattern has it: without it the button is the
+`combobox`; with it the button is a plain `button`, and the search field inside is the `combobox`.
+In tests, find it by its label: `getByLabelText('Year')`, or the role that applies.
+
 ```svelte
 <Select
 	label="Year"
@@ -116,6 +121,24 @@ default, here and in DatePicker.
 	onchange={(value) => loadYear(value)}
 />
 <Select label="Clubs" options={clubs} bind:value={chosenClubs} multiple search />
+```
+
+## Slider
+
+A range input underneath, so the keyboard and screen readers know it. `oninput` is called while it
+is dragged. `valueText` shows the value beside it as you write it, and is read out in place of the
+number. `inactive` fades it but leaves it movable.
+
+```svelte
+<Slider
+	label="Titles"
+	bind:value={weight}
+	step={5}
+	valueText={(value) => (value === 0 ? 'Off' : `${value}%`)}
+	inactive={weight === 0}
+	oninput={(event) => rerank(event.currentTarget.valueAsNumber)}
+/>
+<Slider aria-label="Balance" bind:value={balance} startLabel="Peak" endLabel="Longevity" />
 ```
 
 ## DatePicker

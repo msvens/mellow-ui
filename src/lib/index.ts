@@ -43,6 +43,8 @@ export type {
 export { default as Select } from './components/Select.svelte';
 export type { SelectProps } from './components/Select.svelte';
 export type { SelectLabels, SelectOption } from './components/select.js';
+export { default as Slider } from './components/Slider.svelte';
+export type { SliderProps } from './components/Slider.svelte';
 export { default as Table } from './components/Table.svelte';
 export type { TableProps } from './components/Table.svelte';
 export type {

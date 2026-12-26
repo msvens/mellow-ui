@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- `Slider`: a number in a range, with `valueText`, end labels, a hint and an `inactive` look. It
+  follows the theme, and its thumb is bigger on phones.
+
+### Fixed
+
+- A `fixed` Navbar no longer needs `ResizeObserver`, so app tests in jsdom need no stand-in for it.
+
 ## 0.8.0
 
 ### Added

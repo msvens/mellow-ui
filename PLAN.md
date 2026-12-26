@@ -40,15 +40,22 @@ After v0.1.0:
 
 ## Step 3: adoption, one PR per app
 
-- [ ] top-athletes
+- [ ] top-athletes (in progress, on 0.8.0)
 - [x] mphotos-svelte
-- [ ] chess
-- [ ] cv, where it fits. Not `Navbar`: its bar is see-through, narrower and mostly external links.
+- [x] chess
+- [ ] cv, where it fits. Its bar is narrower and mostly external links; `Navbar` has a `translucent`
+      look like cv's since 0.8.0.
 
 Each PR deletes the local copies and adds to the app's CLAUDE.md: "check `COMPONENTS.md` in mellow-ui
 before creating a UI component". Once it is merged, add the app to a "Used by" list in the README here.
 
 ## Later
+
+A `Sheet`: a panel on one side, below a fixed `Navbar`, when a second app needs one. top-athletes'
+Tune panel is the first: on the right, full width on phones and 26rem from `sm`, closed with ✕ or
+Escape. It is not modal: no scrim and no focus trap, as the page behind it changes live while it is
+used, and it stays open between pages. Props: `side` ('right' | 'left'), `modal`, a close label, and
+a top offset. For the offset, a fixed `Navbar` could set `--ui-navbar-height` on the page.
 
 A calendar and a line chart, when a second app needs them. chess has both, tied to its own data.
 

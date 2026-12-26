@@ -77,6 +77,11 @@ export const pages = [
 		use: 'A dropdown, with search or several choices'
 	},
 	{
+		href: resolve('/components/slider'),
+		name: 'Slider',
+		use: 'A number in a range, by dragging'
+	},
+	{
 		href: resolve('/components/table'),
 		name: 'Table',
 		use: 'Rows and columns, with sorting, paging and clickable rows'

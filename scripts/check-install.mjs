@@ -36,7 +36,7 @@ const script = `<script lang="ts">
 	import {
 		Button, Carousel, Checkbox, Collapsible, createTheme, DatePicker, Dialog, Footer, IconButton,
 		Link, Navbar, Notice, PhotoCarousel, PhotoGrid, Popover, preventFieldZoom, RadioGroup,
-		SearchPicker, SegmentedControl, Select, Table, Tabs, TextField, toast, Toaster, Toggle, Tooltip, type Photo, type SelectOption,
+		SearchPicker, SegmentedControl, Select, Slider, Table, Tabs, TextField, toast, Toaster, Toggle, Tooltip, type Photo, type SelectOption,
 		type TableColumn
 	} from '@msvens/mellow-ui';
 
@@ -78,6 +78,9 @@ const script = `<script lang="ts">
 	let cell = $state<HTMLElement>();
 	let dayOpen = $state(false);
 	let chosen = $state<(typeof players)[number]>();
+	let weight = $state(40);
+	let balance = $state(50);
+	const rerank = (value: number) => value;
 	const findPlayers = async (text: string) => players.filter((p) => p.name.includes(text));
 	let more = $state(false);
 	let refreshing = $state(false);
