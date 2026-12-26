@@ -1,8 +1,7 @@
 <script lang="ts">
-	import { Button, Checkbox, PhotoCarousel, type CarouselVariant } from '#lib';
+	import { Button, Checkbox, PhotoCarousel, Slider, type CarouselVariant } from '#lib';
 	import Code from '../../Code.svelte';
 	import Opened from '../../Opened.svelte';
-	import Range from '../../Range.svelte';
 	import Select from '../../Select.svelte';
 	import { photos } from '../../photos/photos.js';
 
@@ -43,11 +42,34 @@
 <div class="mt-4 flex flex-wrap gap-4">
 	<Select label="variant" options={variants} bind:value={variant} />
 	<Select label="aspectRatio" options={ratios} bind:value={aspectRatio} />
-	<Range label="cardSize" bind:value={cardSize} min={80} max={320} step={10} />
-	<Range label="photos" bind:value={count} min={1} max={40} />
+	<Slider
+		label="cardSize"
+		bind:value={cardSize}
+		min={80}
+		max={320}
+		step={10}
+		valueText={String}
+		class="w-36"
+	/>
+	<Slider label="photos" bind:value={count} min={1} max={40} valueText={String} class="w-36" />
 	<Checkbox label="limit cards" bind:checked={limit} />
-	{#if limit}<Range label="maxCards" bind:value={maxCards} min={3} max={30} />{/if}
-	<Range label="speed" bind:value={speed} min={0} max={2} step={0.1} />
+	{#if limit}<Slider
+			label="maxCards"
+			bind:value={maxCards}
+			min={3}
+			max={30}
+			valueText={String}
+			class="w-36"
+		/>{/if}
+	<Slider
+		label="speed"
+		bind:value={speed}
+		min={0}
+		max={2}
+		step={0.1}
+		valueText={String}
+		class="w-36"
+	/>
 </div>
 <Opened photos={shown} />
 <PhotoCarousel

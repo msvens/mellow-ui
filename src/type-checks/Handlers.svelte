@@ -16,6 +16,7 @@
 		Collapsible,
 		RadioGroup,
 		Select,
+		Slider,
 		TextField,
 		type ButtonProps,
 		type IconButtonProps,
@@ -42,6 +43,7 @@
 	const years = [{ value: 2026, label: '2026' }];
 	let one = $state('a');
 	let none = $state<string | null>(null);
+	let amount = $state(40);
 	let several = $state<string[]>([]);
 
 	const text = (value: string) => value;
@@ -97,6 +99,13 @@
 <Tabs label="Tabs" items={options} value={one} onchange={(value) => text(value)} />
 <Tabs label="Years" items={years} value={2026} onchange={(value) => number(value)} />
 <SegmentedControl label="Pick" {options} bind:value={one} onchange={(value) => text(value)} />
+<Slider
+	aria-label="Weight"
+	bind:value={amount}
+	oninput={(e) => text(String(e.currentTarget.valueAsNumber))}
+	onchange={(e) => text(e.currentTarget.value)}
+	valueText={(value) => `${value}%`}
+/>
 <Collapsible summary={children} ontoggle={(open) => (open ? 1 : 0)}>
 	{@render children()}
 </Collapsible>

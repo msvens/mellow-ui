@@ -10,6 +10,7 @@ next is in [PLAN.md](PLAN.md).
 ## Used by
 
 - [mphotos-svelte](https://github.com/msvens/mphotos-svelte), a photo site
+- [chess](https://github.com/msvens/chess), a tournament portal for Swedish chess
 
 ## What belongs here
 
@@ -60,7 +61,8 @@ Components use these names, and so can the app (`bg-surface`, `text-fg-muted`, `
 | `success`       | Success                  | `green-600` | `green-600` |
 | `success-text`  | Success text             | `green-700` | `green-400` |
 
-To change one, set its `--ui-` variable after the imports. Anything not set keeps its default:
+To change one, set its `--ui-` variable after the imports. Anything not set keeps its default.
+Black and white instead of blue, for primary buttons and the focus ring:
 
 ```css
 :root {
@@ -71,6 +73,9 @@ To change one, set its `--ui-` variable after the imports. Anything not set keep
 	--ui-on-accent: var(--color-neutral-900);
 }
 ```
+
+Links stay blue unless you also set `--ui-link`. The Crisp theme is black and white throughout,
+with colour only where it means something.
 
 `accent` and `on-accent` have no separate dark default, so setting them in `:root` changes both modes.
 Nor have `danger`, `warning` and `success`, which also come with `on-`, `-hover` and `-line`

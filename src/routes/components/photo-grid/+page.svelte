@@ -1,10 +1,9 @@
 <script lang="ts">
 	import { Heart } from 'svelte-hero-icons';
 	import { SvelteSet } from 'svelte/reactivity';
-	import { Checkbox, Collapsible, IconButton, PhotoGrid, type Photo } from '#lib';
+	import { Checkbox, Collapsible, IconButton, PhotoGrid, Slider, type Photo } from '#lib';
 	import Code from '../../Code.svelte';
 	import Opened from '../../Opened.svelte';
-	import Range from '../../Range.svelte';
 	import Select from '../../Select.svelte';
 	import { photos } from '../../photos/photos.js';
 
@@ -67,9 +66,16 @@
 
 <h2 class="mt-10 text-lg font-medium">Try it</h2>
 <div class="mt-4 flex flex-wrap gap-4">
-	<Range label="columns" bind:value={columns} min={1} max={6} />
-	<Range label="phoneColumns" bind:value={phoneColumns} min={1} max={4} />
-	<Range label="gap" bind:value={gap} min={0} max={24} />
+	<Slider label="columns" bind:value={columns} min={1} max={6} valueText={String} class="w-36" />
+	<Slider
+		label="phoneColumns"
+		bind:value={phoneColumns}
+		min={1}
+		max={4}
+		valueText={String}
+		class="w-36"
+	/>
+	<Slider label="gap" bind:value={gap} min={0} max={24} valueText={String} class="w-36" />
 	<Select label="aspectRatio" options={ratios} bind:value={aspectRatio} />
 	<Checkbox label="dim videos" bind:checked={dim} />
 	<Checkbox label="buttons" bind:checked={buttons} />

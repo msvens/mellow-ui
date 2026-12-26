@@ -13,6 +13,7 @@
 		Popover,
 		RadioGroup,
 		SegmentedControl,
+		Slider,
 		Select,
 		Table,
 		Tabs,
@@ -30,6 +31,7 @@
 	let date = $state('2026-12-21');
 	let remember = $state(true);
 	let notify = $state(false);
+	let volume = $state(60);
 	let order = $state('new');
 	let open = $state(false);
 	let tab = $state('games');
@@ -102,6 +104,12 @@
 			/>
 			<Checkbox label="Remember me" bind:checked={remember} />
 			<Toggle label="Notify me" bind:checked={notify} />
+			<Slider
+				aria-label="Volume"
+				bind:value={volume}
+				valueText={(value) => `${value}%`}
+				class="w-40"
+			/>
 		</div>
 		<RadioGroup
 			label="Order"
