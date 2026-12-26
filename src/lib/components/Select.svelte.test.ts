@@ -1,4 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/svelte';
+import { tick } from 'svelte';
 import { describe, expect, it, vi } from 'vitest';
 import Select from './Select.svelte';
 
@@ -178,5 +179,22 @@ describe('Select', () => {
 			await fireEvent.input(field(), { target: { value: 'zzz' } });
 			expect(screen.getByText('Inga träffar')).toBeInTheDocument();
 		});
+	});
+
+	// SvelteKit's use:enhance resets the form after a successful action.
+	it('goes back to where it started when its form is reset', async () => {
+		const form = document.body.appendChild(document.createElement('form'));
+		render(Select<number>, {
+			target: form,
+			props: { label: 'Player', options, value: 1, name: 'player' }
+		});
+		await fireEvent.click(trigger());
+		await fireEvent.click(option(/Clara/));
+		expect(trigger()).toHaveTextContent('Clara');
+		form.reset();
+		await tick();
+		expect(trigger()).toHaveTextContent('Alva');
+		expect(form.querySelector('input[name=player]')).toHaveValue('1');
+		form.remove();
 	});
 });

@@ -13,12 +13,13 @@
 	let leading = $state(false);
 	let position = $state<'sticky' | 'fixed'>('sticky');
 	let translucent = $state(false);
+	let column = $state(false);
 	let width = $state<keyof typeof widths>('desktop');
 
 	let available = $state(0);
 	let scale = $derived(Math.min(1, available / widths[width]));
 	let src = $derived(
-		`${resolve('/components/navbar/demo')}?display=${display}${dense ? '&dense' : ''}${leading ? '&leading' : ''}${position === 'fixed' ? '&position=fixed' : ''}${translucent ? '&translucent' : ''}`
+		`${resolve('/components/navbar/demo')}?display=${display}${dense ? '&dense' : ''}${leading ? '&leading' : ''}${position === 'fixed' ? '&position=fixed' : ''}${translucent ? '&translucent' : ''}${column ? '&column' : ''}`
 	);
 
 	let code = $derived(`<Navbar
@@ -33,9 +34,10 @@
 			label: 'More',
 			icon: Cog6Tooth,
 			items: [{ href: '/guide', label: 'Guide', icon: BookOpen }]
-		}
+		},
+		{ href: 'https://github.com/msvens/mellow-ui', label: 'GitHub', external: true }
 	]}
-	display="${display}"${dense ? '\n	dense' : ''}${position === 'fixed' ? '\n	position="fixed"' : ''}${translucent ? '\n	translucent' : ''}
+	display="${display}"${dense ? '\n	dense' : ''}${position === 'fixed' ? '\n	position="fixed"' : ''}${translucent ? '\n	translucent' : ''}${column ? '\n	contentClass="max-w-2xl px-6"' : ''}
 >
 	{#snippet brand()}my app{/snippet}
 	{#snippet ${leading ? 'leadingActions' : 'actions'}()}<IconButton icon={User} title="Account" />{/snippet}
@@ -79,6 +81,7 @@
 	<Checkbox label="leadingActions" bind:checked={leading} />
 	<Select label="position" options={['sticky', 'fixed']} bind:value={position} />
 	<Checkbox label="translucent" bind:checked={translucent} />
+	<Checkbox label="contentClass" bind:checked={column} />
 </div>
 <div
 	bind:clientWidth={available}
@@ -119,6 +122,14 @@
 	<li>
 		On macOS and iOS the page bounces when scrolled past its end, and a <code>sticky</code> bar
 		bounces with it. A <code>fixed</code> one stays put, and keeps its own space free below it.
+	</li>
+	<li>
+		An item with <code>external</code> opens another site in a new tab, and is never marked as the current
+		page.
+	</li>
+	<li>
+		<code>contentClass</code> lines the bar's content up with the page's column, e.g.
+		<code>max-w-4xl px-6</code>, while its background and line stay full width.
 	</li>
 	<li>
 		A shadow under the bar comes from the theme: set <code>--ui-navbar-shadow</code>, e.g. to

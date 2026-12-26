@@ -39,6 +39,12 @@
 		'aria-label'?: string;
 		/** For the bar itself. Its colours and padding give way to these. */
 		class?: ClassValue;
+		/**
+		 * For the row inside the bar, to line it up with the page's column while the bar's background
+		 * and line stay full width: the column's own width and padding, e.g. `max-w-4xl px-6`. The bar
+		 * then has no padding of its own at the sides.
+		 */
+		contentClass?: ClassValue;
 		/** Accessible name of the phone menu's button. */
 		menuLabel?: string;
 	}
@@ -69,7 +75,8 @@
 		translucent = false,
 		menuLabel = 'Menu',
 		'aria-label': ariaLabel,
-		class: cls
+		class: cls,
+		contentClass
 	}: NavbarProps = $props();
 
 	const isPinned = (item: NavItem): item is NavLink => !isGroup(item) && item.pinned === true;
@@ -103,7 +110,8 @@
 	aria-label={ariaLabel}
 	{@attach position === 'fixed' && measure}
 	class={[
-		'top-0 z-50 border-b soft:border-line soft:px-2 soft:[box-shadow:var(--ui-navbar-shadow)]',
+		'top-0 z-50 border-b soft:border-line soft:[box-shadow:var(--ui-navbar-shadow)]',
+		contentClass === undefined && 'soft:px-2',
 		position === 'fixed' ? 'fixed inset-x-0' : 'sticky',
 		translucent
 			? 'soft:bg-[color-mix(in_oklab,var(--ui-surface)_var(--ui-navbar-opacity),transparent)]'
@@ -122,8 +130,9 @@
 	{/if}
 	<div
 		class={[
-			'flex items-center justify-between gap-2 md:grid md:grid-cols-[1fr_auto_1fr]',
-			dense ? 'h-10' : 'h-12'
+			'mx-auto flex w-full items-center justify-between gap-2 md:grid md:grid-cols-[1fr_auto_1fr]',
+			dense ? 'h-10' : 'h-12',
+			contentClass
 		]}
 	>
 		<div class="flex min-w-0 items-center">

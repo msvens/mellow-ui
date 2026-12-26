@@ -6,7 +6,7 @@
 	import { Bars3, Icon } from 'svelte-hero-icons';
 	import { dismiss } from '../attachments/dismiss.js';
 	import Link from './Link.svelte';
-	import { currentFor, isGroup, itemKey, type NavItem, type NavLink } from './navbar.js';
+	import { isGroup, itemKey, linkAttributes, type NavItem, type NavLink } from './navbar.js';
 
 	interface Props {
 		items: NavItem[];
@@ -29,16 +29,16 @@
 </script>
 
 {#snippet link(item: NavLink)}
-	{@const current = currentFor(currentPath, item.href)}
+	{@const attributes = linkAttributes(item, currentPath)}
+	{@const current = attributes['aria-current']}
 	<Link
-		href={item.href}
+		{...attributes}
 		color={current ? 'fg' : 'muted'}
 		underline="never"
 		class={[
 			'flex items-center gap-3 px-4 text-base font-light hover:bg-surface-hover',
 			dense ? 'py-2' : 'py-3'
 		]}
-		aria-current={current}
 		onclick={() => (open = false)}
 	>
 		{#if item.icon}<Icon src={item.icon} class="h-6 w-6" aria-hidden="true" />{/if}
