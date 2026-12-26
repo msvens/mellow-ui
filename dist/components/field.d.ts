@@ -8,6 +8,12 @@ export declare const fieldPaddingY: (compact: boolean) => "py-[calc(var(--ui-fie
 /** A field's corners and line, from the theme. */
 export declare const fieldShape = "rounded-(--ui-radius-field) border-(length:--ui-border-width)";
 export declare const focusOutline = "focus-visible:outline-(length:--ui-focus-width) focus-visible:outline-offset-(--ui-focus-offset) focus-visible:outline-(--ui-focus-color)";
+/**
+ * Puts a field back to where it started when its form is reset, as the browser does with its own
+ * fields. A hidden input can't: it keeps whatever the field last wrote into it. Attach it to the
+ * field's button, which knows its form.
+ */
+export declare function resetWithForm(reset: () => void): (button: HTMLButtonElement) => (() => void) | undefined;
 /** The label around a checkbox, a radio button or a toggle. */
 export declare const choiceLabel: string[];
 /**

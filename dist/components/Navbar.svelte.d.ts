@@ -37,6 +37,12 @@ export interface NavbarProps {
     'aria-label'?: string;
     /** For the bar itself. Its colours and padding give way to these. */
     class?: ClassValue;
+    /**
+     * For the row inside the bar, to line it up with the page's column while the bar's background
+     * and line stay full width: the column's own width and padding, e.g. `max-w-4xl px-6`. The bar
+     * then has no padding of its own at the sides.
+     */
+    contentClass?: ClassValue;
     /** Accessible name of the phone menu's button. */
     menuLabel?: string;
 }

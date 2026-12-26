@@ -44,11 +44,11 @@
 </script>
 
 <script lang="ts" generics="T extends string | number, M extends boolean = false">
-	import { tick } from 'svelte';
+	import { tick, untrack } from 'svelte';
 	import { Check, ChevronDown, Icon } from 'svelte-hero-icons';
 	import { anchored } from '../attachments/anchored.js';
 	import { dismiss } from '../attachments/dismiss.js';
-	import { dropdownButton, fieldBorder, fieldPaddingY, fieldText } from './field.js';
+	import { dropdownButton, fieldBorder, fieldPaddingY, fieldText, resetWithForm } from './field.js';
 	import { findByTyping, findEnabled, groupOptions, searchOptions } from './select.js';
 
 	let {
@@ -67,6 +67,12 @@
 		id,
 		...rest
 	}: SelectProps<T, M> = $props();
+
+	// What a reset of the form goes back to, as `defaultValue` is for the browser's own fields.
+	const initial = untrack(() => value);
+	const reset = () => {
+		value = (Array.isArray(initial) ? [...initial] : initial) as typeof value;
+	};
 
 	let labels: SelectLabels = $derived({
 		search: 'Search',
@@ -270,6 +276,7 @@
 		{...search ? { 'aria-haspopup': 'listbox', 'aria-expanded': open } : popupAttributes}
 		aria-labelledby={label ? `${uid}-label${search ? ` ${buttonId}` : ''}` : undefined}
 		bind:this={button}
+		{@attach resetWithForm(reset)}
 		onclick={() => (open ? close() : show())}
 		{onkeydown}
 		class={[dropdownButton, fieldPaddingY(compact)]}

@@ -1,4 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/svelte';
+import { tick } from 'svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import DatePicker from './DatePicker.svelte';
 beforeEach(() => {
@@ -89,5 +90,20 @@ describe('DatePicker', () => {
         await click('Clear');
         expect(onchange).toHaveBeenCalledExactlyOnceWith('');
         expect(trigger()).toHaveTextContent('Choose a date');
+    });
+    it('goes back to where it started when its form is reset', async () => {
+        const form = document.body.appendChild(document.createElement('form'));
+        render(DatePicker, {
+            target: form,
+            props: { label: 'Date', name: 'date', value: '2026-12-19' }
+        });
+        await fireEvent.click(trigger());
+        await click('Next month');
+        await click(/Friday,? 1 January 2027/);
+        expect(form.querySelector('input[name=date]')).toHaveValue('2027-01-01');
+        form.reset();
+        await tick();
+        expect(form.querySelector('input[name=date]')).toHaveValue('2026-12-19');
+        form.remove();
     });
 });
