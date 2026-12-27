@@ -4,6 +4,7 @@
 -->
 <script lang="ts">
 	import { createRawSnippet } from 'svelte';
+	import { enhance } from '$app/forms';
 	import {
 		Button,
 		DatePicker,
@@ -14,6 +15,7 @@
 		SegmentedControl,
 		Tabs,
 		Collapsible,
+		ConfirmDialog,
 		RadioGroup,
 		Select,
 		Slider,
@@ -119,3 +121,7 @@
 	optionLabel={(item) => item.label}
 	onselect={(item) => number(item.value)}
 />
+
+<!-- SvelteKit's own `enhance` must fit the prop. -->
+<ConfirmDialog title="Delete?" action="?/delete" {enhance} />
+<ConfirmDialog title="Delete?" onconfirm={async () => text('deleted')} />

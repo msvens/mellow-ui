@@ -12,6 +12,8 @@
 	let clearable = $state(true);
 	let compact = $state(false);
 	let disabled = $state(false);
+	let hint = $state(false);
+	let error = $state(false);
 	let value = $state('2026-12-19');
 
 	let from = $state('2026-06-01');
@@ -24,6 +26,8 @@
 			mode: mode === 'month' ? mode : undefined,
 			locale: locale === 'en-GB' ? undefined : locale,
 			clearable,
+			hint: hint ? 'The first day of the tournament' : undefined,
+			error: error ? 'Choose a later date' : undefined,
 			compact,
 			disabled
 		})
@@ -58,6 +62,8 @@
 	<Checkbox label="clearable" bind:checked={clearable} />
 	<Checkbox label="compact" bind:checked={compact} />
 	<Checkbox label="disabled" bind:checked={disabled} />
+	<Checkbox label="hint" bind:checked={hint} />
+	<Checkbox label="error" bind:checked={error} />
 </div>
 <div class="mt-4 rounded border border-line p-6">
 	<DatePicker
@@ -66,6 +72,8 @@
 		{mode}
 		{locale}
 		{clearable}
+		hint={hint ? 'The first day of the tournament' : undefined}
+		error={error ? 'Choose a later date' : undefined}
 		{compact}
 		{disabled}
 		class="max-w-xs"

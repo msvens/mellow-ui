@@ -7,37 +7,40 @@ The live pages show every component with its settings, at https://msvens.github.
 end with all its props: type, default, whether it is required, and what it does. They follow `main`,
 so they can be a little ahead of the latest release.
 
-| Component          | Use it for                                                        | Live page                                                                            |
-| ------------------ | ----------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
-| `Button`           | A button, or with `href` a link that looks like one               | [button](https://msvens.github.io/mellow-ui/components/button)                       |
-| `Carousel`         | A turning ring of cards, with anything on them                    | [carousel](https://msvens.github.io/mellow-ui/components/carousel)                   |
-| `Checkbox`         | A box to tick                                                     | [checkbox](https://msvens.github.io/mellow-ui/components/checkbox)                   |
-| `Collapsible`      | A row that opens to show more                                     | [collapsible](https://msvens.github.io/mellow-ui/components/collapsible)             |
-| `DatePicker`       | A calendar for choosing a day or a month                          | [date-picker](https://msvens.github.io/mellow-ui/components/date-picker)             |
-| `Dialog`           | A window on top of the page, also as a form                       | [dialog](https://msvens.github.io/mellow-ui/components/dialog)                       |
-| `Footer`           | A row of links for the bottom of the page                         | [footer](https://msvens.github.io/mellow-ui/components/footer)                       |
-| `IconButton`       | A round icon button with a tooltip                                | [icon-button](https://msvens.github.io/mellow-ui/components/icon-button)             |
-| `Link`             | A text link in the theme's colours                                | [link](https://msvens.github.io/mellow-ui/components/link)                           |
-| `Navbar`           | The site bar: brand, links, dropdowns, buttons and a phone menu   | [navbar](https://msvens.github.io/mellow-ui/components/navbar)                       |
-| `Notice`           | A message in the page, or a quiet loading, empty or error line    | [notice](https://msvens.github.io/mellow-ui/components/notice)                       |
-| `PhotoCarousel`    | `Carousel` with photos on the cards                               | [photo-carousel](https://msvens.github.io/mellow-ui/components/photo-carousel)       |
-| `PhotoGrid`        | Thumbnails in a grid, with lazy loading and optional buttons      | [photo-grid](https://msvens.github.io/mellow-ui/components/photo-grid)               |
-| `Popover`          | A panel at a button or at any element, that closes on its own     | [popover](https://msvens.github.io/mellow-ui/components/popover)                     |
-| `RadioGroup`       | One choice out of a few                                           | [radio-group](https://msvens.github.io/mellow-ui/components/radio-group)             |
-| `SearchPicker`     | A field that searches on Enter, then lists results to pick from   | [search-picker](https://msvens.github.io/mellow-ui/components/search-picker)         |
-| `SegmentedControl` | One choice of a few, all in view, as one row or as chips          | [segmented-control](https://msvens.github.io/mellow-ui/components/segmented-control) |
-| `Select`           | A dropdown, with optional search and multiple choice              | [select](https://msvens.github.io/mellow-ui/components/select)                       |
-| `Slider`           | A number in a range, by dragging                                  | [slider](https://msvens.github.io/mellow-ui/components/slider)                       |
-| `Table`            | Rows and columns, with sorting, paging and clickable rows         | [table](https://msvens.github.io/mellow-ui/components/table)                         |
-| `Tabs`             | A strip of tabs, as buttons or as links to pages                  | [tabs](https://msvens.github.io/mellow-ui/components/tabs)                           |
-| `TextField`        | Text, numbers, search and multi-line text, with hint and error    | [text-field](https://msvens.github.io/mellow-ui/components/text-field)               |
-| `Toaster`, `toast` | Short messages in the corner, also on top of a `Dialog`           | [toaster](https://msvens.github.io/mellow-ui/components/toaster)                     |
-| `Toggle`           | An on/off switch                                                  | [toggle](https://msvens.github.io/mellow-ui/components/toggle)                       |
-| `Tooltip`          | Only the bubble, when `IconButton` doesn't fit                    | [tooltip](https://msvens.github.io/mellow-ui/components/tooltip)                     |
-| `theme.css`        | The colour names every component uses, with light/dark values     | [theme](https://msvens.github.io/mellow-ui/theme)                                    |
-| `themes/*.css`     | Crisp, Soft and Brutal: corners, lines, shadows, spacing and font | [themes](https://msvens.github.io/mellow-ui/themes)                                  |
-| `createTheme`      | Light/dark choice: stored, with a fixed default or the OS's       | [theme](https://msvens.github.io/mellow-ui/theme)                                    |
-| `preventFieldZoom` | Stops iPhones from zooming into small fields                      | [text-field](https://msvens.github.io/mellow-ui/components/text-field)               |
+| Component          | Use it for                                                          | Live page                                                                            |
+| ------------------ | ------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| `Badge`            | A short label: a status, a count or a tag, with an optional tooltip | [badge](https://msvens.github.io/mellow-ui/components/badge)                         |
+| `Button`           | A button, or with `href` a link that looks like one                 | [button](https://msvens.github.io/mellow-ui/components/button)                       |
+| `Card`             | A box with the theme's corners and line                             | [card](https://msvens.github.io/mellow-ui/components/card)                           |
+| `Carousel`         | A turning ring of cards, with anything on them                      | [carousel](https://msvens.github.io/mellow-ui/components/carousel)                   |
+| `Checkbox`         | A box to tick                                                       | [checkbox](https://msvens.github.io/mellow-ui/components/checkbox)                   |
+| `Collapsible`      | A row that opens to show more                                       | [collapsible](https://msvens.github.io/mellow-ui/components/collapsible)             |
+| `ConfirmDialog`    | A question before an action: a function, or a SvelteKit form action | [confirm-dialog](https://msvens.github.io/mellow-ui/components/confirm-dialog)       |
+| `DatePicker`       | A calendar for choosing a day or a month                            | [date-picker](https://msvens.github.io/mellow-ui/components/date-picker)             |
+| `Dialog`           | A window on top of the page, also as a form                         | [dialog](https://msvens.github.io/mellow-ui/components/dialog)                       |
+| `Footer`           | A row of links for the bottom of the page                           | [footer](https://msvens.github.io/mellow-ui/components/footer)                       |
+| `IconButton`       | A round icon button with a tooltip                                  | [icon-button](https://msvens.github.io/mellow-ui/components/icon-button)             |
+| `Link`             | A text link in the theme's colours                                  | [link](https://msvens.github.io/mellow-ui/components/link)                           |
+| `Navbar`           | The site bar: brand, links, dropdowns, buttons and a phone menu     | [navbar](https://msvens.github.io/mellow-ui/components/navbar)                       |
+| `Notice`           | A message in the page, or a quiet loading, empty or error line      | [notice](https://msvens.github.io/mellow-ui/components/notice)                       |
+| `PhotoCarousel`    | `Carousel` with photos on the cards                                 | [photo-carousel](https://msvens.github.io/mellow-ui/components/photo-carousel)       |
+| `PhotoGrid`        | Thumbnails in a grid, with lazy loading and optional buttons        | [photo-grid](https://msvens.github.io/mellow-ui/components/photo-grid)               |
+| `Popover`          | A panel at a button or at any element, that closes on its own       | [popover](https://msvens.github.io/mellow-ui/components/popover)                     |
+| `RadioGroup`       | One choice out of a few                                             | [radio-group](https://msvens.github.io/mellow-ui/components/radio-group)             |
+| `SearchPicker`     | A field that searches on Enter, then lists results to pick from     | [search-picker](https://msvens.github.io/mellow-ui/components/search-picker)         |
+| `SegmentedControl` | One choice of a few, all in view, as one row or as chips            | [segmented-control](https://msvens.github.io/mellow-ui/components/segmented-control) |
+| `Select`           | A dropdown, with optional search and multiple choice                | [select](https://msvens.github.io/mellow-ui/components/select)                       |
+| `Slider`           | A number in a range, by dragging                                    | [slider](https://msvens.github.io/mellow-ui/components/slider)                       |
+| `Table`            | Rows and columns, with sorting, paging and clickable rows           | [table](https://msvens.github.io/mellow-ui/components/table)                         |
+| `Tabs`             | A strip of tabs, as buttons or as links to pages                    | [tabs](https://msvens.github.io/mellow-ui/components/tabs)                           |
+| `TextField`        | Text, numbers, search and multi-line text, with hint and error      | [text-field](https://msvens.github.io/mellow-ui/components/text-field)               |
+| `Toaster`, `toast` | Short messages in the corner, also on top of a `Dialog`             | [toaster](https://msvens.github.io/mellow-ui/components/toaster)                     |
+| `Toggle`           | An on/off switch                                                    | [toggle](https://msvens.github.io/mellow-ui/components/toggle)                       |
+| `Tooltip`          | Only the bubble, when `IconButton` doesn't fit                      | [tooltip](https://msvens.github.io/mellow-ui/components/tooltip)                     |
+| `theme.css`        | The colour names every component uses, with light/dark values       | [theme](https://msvens.github.io/mellow-ui/theme)                                    |
+| `themes/*.css`     | Crisp, Soft and Brutal: corners, lines, shadows, spacing and font   | [themes](https://msvens.github.io/mellow-ui/themes)                                  |
+| `createTheme`      | Light/dark choice: stored, with a fixed default or the OS's         | [theme](https://msvens.github.io/mellow-ui/theme)                                    |
+| `preventFieldZoom` | Stops iPhones from zooming into small fields                        | [text-field](https://msvens.github.io/mellow-ui/components/text-field)               |
 
 # Examples
 
@@ -104,7 +107,7 @@ Takes the attributes of `<input>`, such as `type` and `required`. With `rows` it
 With `multiple`, the value is an array. `null` means nothing is chosen. It fills its container;
 `class="w-auto"` makes it as wide as its content. Without a `label` or `aria-label`, the placeholder
 names the list. An option's `title` shows on hover. Any `labels` left out keep their English
-default, here and in DatePicker.
+default, here and in DatePicker. `hint` and `error` work as in TextField, here and in DatePicker.
 
 The button's role differs with `search`, as each pattern has it: without it the button is the
 `combobox`; with it the button is a plain `button`, and the search field inside is the `combobox`.
@@ -121,6 +124,7 @@ In tests, find it by its label: `getByLabelText('Year')`, or the role that appli
 	onchange={(value) => loadYear(value)}
 />
 <Select label="Clubs" options={clubs} bind:value={chosenClubs} multiple search />
+<Select label="Club" options={clubs} bind:value={club} error={clubError} hint="Where you play" />
 ```
 
 ## Slider
@@ -152,7 +156,9 @@ The value is text: `2026-12-19`, or `2026-12` with `mode="month"`.
 
 ## Dialog
 
-With `onclose` the app decides whether it closes. With `onsubmit` it is a form.
+With `onclose` the app decides whether it closes. With `onsubmit` it is a form; its `onsubmit` never
+posts. For a SvelteKit form action, put a real `<form id="rename" method="POST" use:enhance>` inside,
+and a `<Button type="submit" form="rename">` in `actions`. For a plain question, use ConfirmDialog.
 
 ```svelte
 <Dialog bind:open title="Delete album" size="sm">
@@ -163,6 +169,29 @@ With `onclose` the app decides whether it closes. With `onsubmit` it is a form.
 		<Button color="error" onclick={remove}>Delete</Button>
 	{/snippet}
 </Dialog>
+```
+
+## ConfirmDialog
+
+Confirm calls `onconfirm`, or with `action` posts a real form, with any inputs inside. While it works
+the buttons wait, and it closes when it is done; after a failure it stays open. For a form action
+without a reload, pass SvelteKit's `enhance` from `$app/forms`: `{enhance}`. The library can't
+import it.
+
+```svelte
+<ConfirmDialog
+	bind:open
+	title="Delete the album?"
+	confirmLabel="Delete"
+	busyLabel="Deleting…"
+	color="error"
+	onconfirm={remove}
+>
+	The photos themselves are kept.
+</ConfirmDialog>
+<ConfirmDialog bind:open title="Delete the post?" confirmLabel="Delete" action="?/delete">
+	<input type="hidden" name="id" value="7" />
+</ConfirmDialog>
 ```
 
 ## Table
@@ -207,6 +236,22 @@ with rows on screen, `loading` dims them until the new list is there.
 	empty="No players"
 	loading={busy ? 'Loading…' : undefined}
 />
+```
+
+## Badge and Card
+
+`tone`: `muted`, `info`, `success`, `warning` or `error`; `variant`: `tinted`, `solid` or `outlined`.
+Other colours, e.g. per category, go in `class`. `label` is read out in place of a count. With
+`tooltip` the badge can be focused. Card is a box with the theme's corners, line and `p-4`; `as`
+makes it a `section`, `article` or `li`.
+
+```svelte
+<Badge tone="success">Finished</Badge>
+<Badge tone="error" variant="solid" label="2 need attention">2</Badge>
+<Badge tooltip="Games in this group are not rated.">Unrated</Badge>
+<Card>
+	<h2 class="font-medium">Contact</h2>
+</Card>
 ```
 
 ## Tabs

@@ -33,6 +33,10 @@
 		label?: string;
 		/** Shown when nothing is chosen. */
 		placeholder?: string;
+		/** Help below the field. An error takes its place. */
+		hint?: string;
+		/** Says what is wrong, and marks the field as invalid. */
+		error?: string;
 		/** Any left out keep their English default. */
 		labels?: Partial<DatePickerLabels>;
 		/** Name in a form. */
@@ -66,7 +70,13 @@
 		weekday,
 		yearMonths
 	} from './calendar.js';
-	import { dropdownButton, fieldPaddingY, focusOutline, resetWithForm } from './field.js';
+	import {
+		dropdownButton,
+		fieldMessage,
+		fieldPaddingY,
+		focusOutline,
+		resetWithForm
+	} from './field.js';
 
 	let {
 		value = $bindable(''),
@@ -81,6 +91,8 @@
 		placeholder = 'Choose a date',
 		labels: givenLabels,
 		name,
+		hint,
+		error,
 		compact = false,
 		disabled = false,
 		class: cls = '',
@@ -254,13 +266,20 @@
 		bind:this={button}
 		onclick={() => (open ? close() : show())}
 		onkeydown={onbuttonkeydown}
-		class={[dropdownButton, fieldPaddingY(compact)]}
+		{...fieldMessage(uid, hint, error)}
+		class={[dropdownButton(error), fieldPaddingY(compact)]}
 	>
 		<span class={['min-w-0 flex-1 truncate', text ? 'text-fg' : 'text-fg-muted']}>
 			{text || placeholder}
 		</span>
 		<Icon src={Calendar} class="size-4 shrink-0 text-fg-muted md:size-5" aria-hidden="true" />
 	</button>
+
+	{#if error}
+		<p id="{uid}-error" class="mt-1 text-xs text-danger-text">{error}</p>
+	{:else if hint}
+		<p id="{uid}-hint" class="mt-1 text-xs text-fg-muted">{hint}</p>
+	{/if}
 
 	{#if name}<input type="hidden" {name} {value} {disabled} />{/if}
 

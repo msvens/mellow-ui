@@ -197,4 +197,19 @@ describe('Select', () => {
 		expect(form.querySelector('input[name=player]')).toHaveValue('1');
 		form.remove();
 	});
+
+	it('has a hint, and an error that takes its place', async () => {
+		const { rerender } = render(Select<number>, {
+			label: 'Player',
+			options,
+			hint: 'Who plays first'
+		});
+		expect(trigger()).toHaveAccessibleDescription('Who plays first');
+		expect(trigger()).not.toHaveAttribute('aria-invalid');
+		await rerender({ error: 'Choose a player' });
+		expect(trigger()).toHaveAccessibleDescription('Choose a player');
+		expect(trigger()).toHaveAttribute('aria-invalid', 'true');
+		expect(trigger()).toHaveClass('border-danger-line');
+		expect(screen.queryByText('Who plays first')).toBeNull();
+	});
 });

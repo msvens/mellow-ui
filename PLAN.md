@@ -59,6 +59,15 @@ a top offset. For the offset, a fixed `Navbar` could set `--ui-navbar-height` on
 
 A calendar and a line chart, when a second app needs them. chess has both, tied to its own data.
 
+A spinner and a progress bar: mphotos builds a spinner in 3 places (`Guests`, `Login`, the account
+page) and a progress bar in 3 (`GoogleDrive`, `LocalDrive` twice). One app only so far.
+
+A `Divider`, when an app first needs a line that follows the theme (see the decision in memory: a
+component, not a class one-liner).
+
+Left in cv on purpose (no second app): its Markdown editor, admin sidebar, reorder arrows and page
+header.
+
 Maybe, if portrait cards in the `flip` carousel feel too small on phones: base the ring's radius on the
 card's width instead of its height, and let the app set it (`flipRadius`, 1.2 card widths today for square
 cards). It looks fine as it is, so try it with real photos before deciding. Phones differ in width, so

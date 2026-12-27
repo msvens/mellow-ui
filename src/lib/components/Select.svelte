@@ -9,6 +9,10 @@
 		label?: string;
 		/** Shown when nothing is chosen. */
 		placeholder?: string;
+		/** Help below the field. An error takes its place. */
+		hint?: string;
+		/** Says what is wrong, and marks the field as invalid. */
+		error?: string;
 		/** A search field above the options, for long lists. */
 		search?: boolean;
 		/** Any left out keep their English default. */
@@ -48,7 +52,14 @@
 	import { Check, ChevronDown, Icon } from 'svelte-hero-icons';
 	import { anchored } from '../attachments/anchored.js';
 	import { dismiss } from '../attachments/dismiss.js';
-	import { dropdownButton, fieldBorder, fieldPaddingY, fieldText, resetWithForm } from './field.js';
+	import {
+		dropdownButton,
+		fieldMessage,
+		fieldBorder,
+		fieldPaddingY,
+		fieldText,
+		resetWithForm
+	} from './field.js';
 	import { findByTyping, findEnabled, groupOptions, searchOptions } from './select.js';
 
 	let {
@@ -61,6 +72,8 @@
 		search = false,
 		labels: givenLabels,
 		name,
+		hint,
+		error,
 		compact = false,
 		disabled = false,
 		class: cls = '',
@@ -279,7 +292,8 @@
 		{@attach resetWithForm(reset)}
 		onclick={() => (open ? close() : show())}
 		{onkeydown}
-		class={[dropdownButton, fieldPaddingY(compact)]}
+		{...fieldMessage(uid, hint, error)}
+		class={[dropdownButton(error), fieldPaddingY(compact)]}
 	>
 		<span class={['min-w-0 flex-1 truncate', text ? 'text-fg' : 'text-fg-muted']}>
 			{text || placeholder}
@@ -292,6 +306,12 @@
 			aria-hidden="true"
 		/>
 	</button>
+
+	{#if error}
+		<p id="{uid}-error" class="mt-1 text-xs text-danger-text">{error}</p>
+	{:else if hint}
+		<p id="{uid}-hint" class="mt-1 text-xs text-fg-muted">{hint}</p>
+	{/if}
 
 	{#if name}
 		{#each chosen as item (item)}<input type="hidden" {name} value={item} {disabled} />{/each}
