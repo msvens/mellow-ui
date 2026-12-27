@@ -20,4 +20,9 @@ export declare const choiceLabel: string[];
  * The button that opens a list or a calendar. An app can give it a `--ui-dropdown-shadow`. Hover
  * shades it, as it does a button; a text field shows nothing on hover.
  */
-export declare const dropdownButton: string[];
+export declare const dropdownButton: (error?: string) => (string | string[])[];
+/** What a field's `hint` or `error` adds to it. The error takes the hint's place, as in TextField. */
+export declare function fieldMessage(id: string, hint?: string, error?: string): {
+    readonly 'aria-invalid': true | undefined;
+    readonly 'aria-describedby': string | undefined;
+};

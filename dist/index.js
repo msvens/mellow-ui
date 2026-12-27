@@ -3,8 +3,11 @@
 export { default as Button } from './components/Button.svelte';
 export { default as Carousel } from './components/Carousel.svelte';
 export { default as Checkbox } from './components/Checkbox.svelte';
+export { default as Badge } from './components/Badge.svelte';
+export { default as Card } from './components/Card.svelte';
 export { default as Collapsible } from './components/Collapsible.svelte';
 export { default as DatePicker } from './components/DatePicker.svelte';
+export { default as ConfirmDialog } from './components/ConfirmDialog.svelte';
 export { default as Dialog } from './components/Dialog.svelte';
 export { default as Footer } from './components/Footer.svelte';
 export { default as IconButton } from './components/IconButton.svelte';

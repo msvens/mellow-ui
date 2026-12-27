@@ -7,6 +7,10 @@ interface OwnProps<T> {
     label?: string;
     /** Shown when nothing is chosen. */
     placeholder?: string;
+    /** Help below the field. An error takes its place. */
+    hint?: string;
+    /** Says what is wrong, and marks the field as invalid. */
+    error?: string;
     /** A search field above the options, for long lists. */
     search?: boolean;
     /** Any left out keep their English default. */
