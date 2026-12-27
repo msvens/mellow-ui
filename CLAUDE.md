@@ -21,8 +21,8 @@ What's next: PLAN.md. Releases: RELEASE.md.
   the package.
 - Components must render on the server (some apps do): no `window`, `document` or `localStorage`
   outside effects and handlers. The example app is prerendered to catch this.
-- Colours, corners, padding and width on the element that gets `class` take the `soft:` variant
-  (theme.css), last: `hover:soft:bg-accent`. Otherwise an app's class may lose.
+- Colours, corners, padding, width, text size and weight on the element that gets `class` take the
+  `soft:` variant (theme.css), last: `hover:soft:bg-accent`. Otherwise an app's class may lose.
 - Corners, line widths, field padding and shadows come from the theme's `--ui-*` variables
   (theme.css), never fixed classes. New components appear on the Themes page of the example app.
 - Event handlers must keep their types in an app: add new ones to `src/type-checks/Handlers.svelte`.
