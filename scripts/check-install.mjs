@@ -179,7 +179,7 @@ mount(App, { target: document.getElementById('app')! });
 		'--ui-surface:',
 		'.bg-surface',
 		'.text-field-phone',
-		'.soft\\:bg-accent',
+		'.base\\:bg-accent',
 		'data-ui-theme',
 		'Geist Variable'
 	]) {

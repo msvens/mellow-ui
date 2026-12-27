@@ -10,7 +10,7 @@ describe('Card', () => {
 		render(Card, { children });
 		const card = screen.getByText('Inside').parentElement!;
 		expect(card.tagName).toBe('DIV');
-		expect(card).toHaveClass('soft:rounded-(--ui-radius-box)', 'soft:border-line', 'soft:p-4');
+		expect(card).toHaveClass('base:rounded-(--ui-radius-box)', 'base:border-line', 'base:p-4');
 	});
 
 	it("can be another element, and the app's class comes last", () => {

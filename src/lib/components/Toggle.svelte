@@ -27,7 +27,7 @@
 	}: ToggleProps = $props();
 </script>
 
-<label class={[choiceLabel, 'transition-colors soft:text-fg-muted has-checked:soft:text-fg', cls]}>
+<label class={[choiceLabel, 'transition-colors base:text-fg-muted has-checked:base:text-fg', cls]}>
 	{#if labelPosition === 'start'}{label}{/if}
 	<!-- The knob is the input's own `::before`. -->
 	<input

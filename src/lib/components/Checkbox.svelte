@@ -19,7 +19,7 @@
 	let { checked = $bindable(false), label, class: cls = '', ...rest }: CheckboxProps = $props();
 </script>
 
-<label class={[choiceLabel, 'soft:text-fg', cls]}>
+<label class={[choiceLabel, 'base:text-fg', cls]}>
 	<span class="relative size-4 shrink-0">
 		<input
 			{...rest}

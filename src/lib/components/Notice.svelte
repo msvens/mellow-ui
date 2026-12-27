@@ -64,24 +64,24 @@
 
 	// Written out in full so Tailwind finds them. The box is tinted with the tone's line colour.
 	const boxes: Record<NoticeTone, { box: string; icon: string }> = {
-		muted: { box: 'soft:border-line soft:bg-surface-hover', icon: 'text-fg-muted' },
-		info: { box: 'soft:border-link/30 soft:bg-link/5', icon: 'text-link' },
+		muted: { box: 'base:border-line base:bg-surface-hover', icon: 'text-fg-muted' },
+		info: { box: 'base:border-link/30 base:bg-link/5', icon: 'text-link' },
 		success: {
-			box: 'soft:border-success-line/30 soft:bg-success-line/5',
+			box: 'base:border-success-line/30 base:bg-success-line/5',
 			icon: 'text-success-text'
 		},
 		warning: {
-			box: 'soft:border-warning-line/40 soft:bg-warning-line/10',
+			box: 'base:border-warning-line/40 base:bg-warning-line/10',
 			icon: 'text-warning-text'
 		},
-		error: { box: 'soft:border-danger-line/30 soft:bg-danger-line/5', icon: 'text-danger-text' }
+		error: { box: 'base:border-danger-line/30 base:bg-danger-line/5', icon: 'text-danger-text' }
 	};
 	const lines: Record<NoticeTone, string> = {
-		muted: 'soft:text-fg-muted',
-		info: 'soft:text-fg-muted',
-		success: 'soft:text-success-text',
-		warning: 'soft:text-warning-text',
-		error: 'soft:text-danger-text'
+		muted: 'base:text-fg-muted',
+		info: 'base:text-fg-muted',
+		success: 'base:text-success-text',
+		warning: 'base:text-warning-text',
+		error: 'base:text-danger-text'
 	};
 
 	let role = $derived(live ? (tone === 'error' ? 'alert' : 'status') : undefined);
@@ -92,7 +92,7 @@
 		{role}
 		{...rest}
 		class={[
-			'flex items-start gap-3 border-(length:--ui-border-width) text-sm soft:rounded-(--ui-radius-box) soft:p-4 soft:text-fg',
+			'flex items-start gap-3 border-(length:--ui-border-width) text-sm base:rounded-(--ui-radius-box) base:p-4 base:text-fg',
 			boxes[tone].box,
 			cls
 		]}
@@ -106,7 +106,7 @@
 	<div
 		{role}
 		{...rest}
-		class={['soft:py-8', align === 'center' ? 'text-center' : 'text-left', lines[tone], cls]}
+		class={['base:py-8', align === 'center' ? 'text-center' : 'text-left', lines[tone], cls]}
 	>
 		{@render children()}
 	</div>

@@ -110,13 +110,13 @@
 	aria-label={ariaLabel}
 	{@attach position === 'fixed' && measure}
 	class={[
-		'top-0 z-50 border-b soft:border-line soft:[box-shadow:var(--ui-navbar-shadow)]',
-		contentClass === undefined && 'soft:px-2',
+		'top-0 z-50 border-b base:border-line base:[box-shadow:var(--ui-navbar-shadow)]',
+		contentClass === undefined && 'base:px-2',
 		position === 'fixed' ? 'fixed inset-x-0' : 'sticky',
 		translucent
-			? 'soft:bg-[color-mix(in_oklab,var(--ui-surface)_var(--ui-navbar-opacity),transparent)]'
-			: 'soft:bg-surface',
-		dense ? 'soft:py-1' : 'soft:py-2',
+			? 'base:bg-[color-mix(in_oklab,var(--ui-surface)_var(--ui-navbar-opacity),transparent)]'
+			: 'base:bg-surface',
+		dense ? 'base:py-1' : 'base:py-2',
 		cls
 	]}
 >

@@ -39,7 +39,7 @@ describe('Button', () => {
 		render(Button, { children, variant: 'outlined', color: 'error', class: 'mt-4' });
 		expect(screen.getByRole('button')).toHaveClass(
 			'border-(length:--ui-border-width)',
-			'soft:border-[var(--ui-button-border,var(--ui-danger-line))]',
+			'base:border-[var(--ui-button-border,var(--ui-danger-line))]',
 			'mt-4'
 		);
 	});

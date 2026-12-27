@@ -58,7 +58,7 @@
 		class={[
 			'pointer-events-none fixed z-60 flex w-[min(35.5rem,calc(100%-2rem))] flex-col items-end gap-2 overflow-visible bg-transparent',
 			// `soft` gives way to `class`. All four, as browsers set them on a popover.
-			'soft:top-20 soft:right-4 soft:bottom-auto soft:left-auto md:soft:right-6',
+			'base:top-20 base:right-4 base:bottom-auto base:left-auto md:base:right-6',
 			cls
 		]}
 		{@attach raise}

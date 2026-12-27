@@ -38,7 +38,7 @@
 	}
 </script>
 
-<div class={['overflow-hidden soft:rounded-(--ui-radius-box)', cls]}>
+<div class={['overflow-hidden base:rounded-(--ui-radius-box)', cls]}>
 	<button
 		type="button"
 		aria-expanded={open}

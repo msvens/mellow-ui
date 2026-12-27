@@ -71,7 +71,7 @@
 </script>
 
 <!-- `soft` gives way to any width in `class`. -->
-<div class={['soft:w-full', fieldText, cls]}>
+<div class={['base:w-full', fieldText, cls]}>
 	{#if label || text !== undefined}
 		<div class="mb-1 flex items-baseline justify-between gap-2">
 			{#if label}<label for={inputId} class="text-xs text-fg-muted">{label}</label>{/if}
