@@ -16,7 +16,7 @@
 		label?: string;
 		/** More about it, on hover and focus. The badge can then be focused, and shows an ⓘ. */
 		tooltip?: string;
-		/** For the badge. Its colours, corners and padding give way to these. */
+		/** For the badge. Its colours, corners, padding, text size and weight give way to these. */
 		class?: string;
 	}
 
@@ -69,7 +69,7 @@
 	};
 
 	let classes = $derived([
-		'inline-flex items-center gap-1 align-middle text-xs font-medium whitespace-nowrap',
+		'inline-flex items-center gap-1 align-middle whitespace-nowrap soft:text-xs soft:font-medium',
 		'soft:rounded-(--ui-radius-badge) soft:px-2 soft:py-0.5',
 		variant === 'outlined'
 			? 'border-(length:--ui-border-width) soft:bg-transparent'

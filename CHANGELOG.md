@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- Badge: a text size or weight in `class` now wins, e.g. `class="text-sm"` for larger tags.
+- Navbar with `contentClass`: the brand's text lines up with the page's column, not 4px inside it.
+
 ## 0.11.0
 
 ### Added
