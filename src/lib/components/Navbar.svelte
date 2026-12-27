@@ -139,7 +139,11 @@
 			<a
 				{href}
 				aria-label={brandLabel}
-				class="flex items-center gap-2 rounded-sm px-1 text-fg focus-visible:outline-(length:--ui-focus-width) focus-visible:outline-(--ui-focus-color)"
+				class={[
+					'flex items-center gap-2 rounded-sm px-1 text-fg focus-visible:outline-(length:--ui-focus-width) focus-visible:outline-(--ui-focus-color)',
+					// The padding is room for the focus ring; in the page's column, the text lines up with it.
+					contentClass !== undefined && '-ml-1'
+				]}
 			>
 				{@render brand()}
 			</a>
