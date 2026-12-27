@@ -10,7 +10,7 @@ describe('Notice', () => {
         render(Notice, { children, tone: 'error' });
         const text = screen.getByText('Could not load the results');
         const box = text.closest('.items-start');
-        expect(box).toHaveClass('soft:bg-danger-line/5');
+        expect(box).toHaveClass('base:bg-danger-line/5');
         expect(box.querySelector('svg')).not.toBeNull();
         expect(screen.queryByRole('alert')).toBeNull();
         expect(screen.queryByRole('status')).toBeNull();
@@ -28,9 +28,9 @@ describe('Notice', () => {
     });
     it('is a quiet line, muted unless given a tone, centred unless told otherwise', () => {
         const { unmount } = render(Notice, { children, variant: 'line' });
-        expect(screen.getByText('Could not load the results').parentElement).toHaveClass('soft:text-fg-muted', 'text-center');
+        expect(screen.getByText('Could not load the results').parentElement).toHaveClass('base:text-fg-muted', 'text-center');
         unmount();
         render(Notice, { children, variant: 'line', tone: 'error', align: 'start', class: 'mt-2' });
-        expect(screen.getByText('Could not load the results').parentElement).toHaveClass('soft:text-danger-text', 'text-left', 'mt-2');
+        expect(screen.getByText('Could not load the results').parentElement).toHaveClass('base:text-danger-text', 'text-left', 'mt-2');
     });
 });

@@ -8,22 +8,22 @@ describe('Link', () => {
         render(Link, { href: '/results', children });
         const link = screen.getByRole('link', { name: 'Results' });
         expect(link).toHaveAttribute('href', '/results');
-        expect(link).toHaveClass('soft:text-link', 'hover:soft:underline');
+        expect(link).toHaveClass('base:text-link', 'hover:base:underline');
     });
     it('applies the colour, the underline and extra classes', () => {
         render(Link, { href: '/', children, color: 'muted', underline: 'always', class: 'ml-2' });
-        expect(screen.getByRole('link')).toHaveClass('soft:text-fg-muted', 'soft:underline', 'ml-2');
+        expect(screen.getByRole('link')).toHaveClass('base:text-fg-muted', 'base:underline', 'ml-2');
     });
     it('can take the colour of the text around it', () => {
         render(Link, { href: '/', children, color: 'inherit' });
-        expect(screen.getByRole('link')).toHaveClass('soft:text-inherit');
+        expect(screen.getByRole('link')).toHaveClass('base:text-inherit');
     });
     it('is a button that looks the same without an href', async () => {
         const onclick = vi.fn();
         render(Link, { children, onclick, 'aria-pressed': false });
         const button = screen.getByRole('button', { name: 'Results' });
         expect(button).toHaveAttribute('type', 'button');
-        expect(button).toHaveClass('soft:text-link', 'hover:soft:underline');
+        expect(button).toHaveClass('base:text-link', 'hover:base:underline');
         await fireEvent.click(button);
         expect(onclick).toHaveBeenCalledOnce();
     });

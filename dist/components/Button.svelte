@@ -63,47 +63,47 @@
 	// colour as `surface-hover`. Warning and error look the same in every app.
 	const colorClasses: Record<ButtonColor, Record<ButtonVariant, string>> = {
 		default: {
-			text: 'soft:text-fg hover:soft:bg-surface-hover',
+			text: 'base:text-fg hover:base:bg-surface-hover',
 			outlined:
-				'soft:border-[var(--ui-button-border,var(--ui-line))] soft:text-fg hover:soft:bg-surface-hover',
+				'base:border-[var(--ui-button-border,var(--ui-line))] base:text-fg hover:base:bg-surface-hover',
 			contained:
-				'soft:bg-surface-hover soft:text-fg hover:soft:bg-[color-mix(in_oklab,var(--ui-surface-hover),var(--ui-fg)_10%)]'
+				'base:bg-surface-hover base:text-fg hover:base:bg-[color-mix(in_oklab,var(--ui-surface-hover),var(--ui-fg)_10%)]'
 		},
 		primary: {
-			text: 'soft:text-link hover:soft:bg-link/10',
+			text: 'base:text-link hover:base:bg-link/10',
 			outlined:
-				'soft:border-[var(--ui-button-border,var(--ui-link))] soft:text-link hover:soft:bg-link/10',
-			contained: 'soft:bg-accent soft:text-on-accent hover:soft:bg-accent/90'
+				'base:border-[var(--ui-button-border,var(--ui-link))] base:text-link hover:base:bg-link/10',
+			contained: 'base:bg-accent base:text-on-accent hover:base:bg-accent/90'
 		},
 		warning: {
-			text: 'soft:text-warning-text hover:soft:bg-warning-line/10',
+			text: 'base:text-warning-text hover:base:bg-warning-line/10',
 			outlined:
-				'soft:border-[var(--ui-button-border,var(--ui-warning-line))] soft:text-warning-text hover:soft:bg-warning-line/10',
-			contained: 'soft:bg-warning soft:text-on-warning hover:soft:bg-warning-hover'
+				'base:border-[var(--ui-button-border,var(--ui-warning-line))] base:text-warning-text hover:base:bg-warning-line/10',
+			contained: 'base:bg-warning base:text-on-warning hover:base:bg-warning-hover'
 		},
 		error: {
-			text: 'soft:text-danger-text hover:soft:bg-danger-line/10',
+			text: 'base:text-danger-text hover:base:bg-danger-line/10',
 			outlined:
-				'soft:border-[var(--ui-button-border,var(--ui-danger-line))] soft:text-danger-text hover:soft:bg-danger-line/10',
-			contained: 'soft:bg-danger soft:text-on-danger hover:soft:bg-danger-hover'
+				'base:border-[var(--ui-button-border,var(--ui-danger-line))] base:text-danger-text hover:base:bg-danger-line/10',
+			contained: 'base:bg-danger base:text-on-danger hover:base:bg-danger-hover'
 		}
 	};
 
 	let classes = $derived([
-		'inline-flex cursor-pointer items-center justify-center soft:rounded-(--ui-radius-button) border-(length:--ui-border-width) leading-5 transition-[color,background-color,border-color,translate,box-shadow]',
+		'inline-flex cursor-pointer items-center justify-center base:rounded-(--ui-radius-button) border-(length:--ui-border-width) leading-5 transition-[color,background-color,border-color,translate,box-shadow]',
 		'font-(--ui-button-weight) [text-transform:var(--ui-button-case)] [letter-spacing:var(--ui-tracking,inherit)]',
-		'not-disabled:active:soft:translate-(--ui-button-press)',
+		'not-disabled:active:base:translate-(--ui-button-press)',
 		'focus-visible:outline-(length:--ui-focus-width) focus-visible:outline-offset-(--ui-focus-offset) focus-visible:outline-(--ui-focus-color)',
 		'disabled:cursor-not-allowed disabled:opacity-50',
 		// As high as the fields, which have a border too.
 		compact
-			? 'soft:px-[calc(var(--ui-button-px)*0.75)] soft:py-[calc(var(--ui-field-py)*0.75)] soft:text-xs md:soft:text-sm'
-			: 'soft:px-(--ui-button-px) soft:py-(--ui-field-py) soft:text-sm',
-		variant !== 'outlined' && 'soft:border-[var(--ui-button-border,transparent)]',
+			? 'base:px-[calc(var(--ui-button-px)*0.75)] base:py-[calc(var(--ui-field-py)*0.75)] base:text-xs md:base:text-sm'
+			: 'base:px-(--ui-button-px) base:py-(--ui-field-py) base:text-sm',
+		variant !== 'outlined' && 'base:border-[var(--ui-button-border,transparent)]',
 		// Not in the way of a shadow class from the app.
 		variant !== 'text' && [
-			'soft:[box-shadow:var(--ui-button-shadow)]',
-			'not-disabled:active:soft:[box-shadow:var(--ui-button-shadow-pressed)]'
+			'base:[box-shadow:var(--ui-button-shadow)]',
+			'not-disabled:active:base:[box-shadow:var(--ui-button-shadow-pressed)]'
 		],
 		fullWidth && 'w-full',
 		colorClasses[color][variant],

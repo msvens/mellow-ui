@@ -27,7 +27,7 @@ next is in [PLAN.md](PLAN.md).
 Installed from a git tag, not npm:
 
 ```bash
-pnpm add github:msvens/mellow-ui#v0.11.1 svelte-hero-icons
+pnpm add github:msvens/mellow-ui#v0.11.2 svelte-hero-icons
 ```
 
 In the app's stylesheet:

@@ -46,33 +46,33 @@
 	// Written out in full so Tailwind finds them.
 	const looks: Record<BadgeVariant, Record<BadgeTone, string>> = {
 		tinted: {
-			muted: 'soft:bg-surface-hover soft:text-fg-muted',
-			info: 'soft:bg-link/10 soft:text-link',
-			success: 'soft:bg-success-line/10 soft:text-success-text',
-			warning: 'soft:bg-warning-line/15 soft:text-warning-text',
-			error: 'soft:bg-danger-line/10 soft:text-danger-text'
+			muted: 'base:bg-surface-hover base:text-fg-muted',
+			info: 'base:bg-link/10 base:text-link',
+			success: 'base:bg-success-line/10 base:text-success-text',
+			warning: 'base:bg-warning-line/15 base:text-warning-text',
+			error: 'base:bg-danger-line/10 base:text-danger-text'
 		},
 		solid: {
-			muted: 'soft:bg-fg-muted soft:text-surface',
-			info: 'soft:bg-accent soft:text-on-accent',
-			success: 'soft:bg-success soft:text-on-success',
-			warning: 'soft:bg-warning soft:text-on-warning',
-			error: 'soft:bg-danger soft:text-on-danger'
+			muted: 'base:bg-fg-muted base:text-surface',
+			info: 'base:bg-accent base:text-on-accent',
+			success: 'base:bg-success base:text-on-success',
+			warning: 'base:bg-warning base:text-on-warning',
+			error: 'base:bg-danger base:text-on-danger'
 		},
 		outlined: {
-			muted: 'soft:border-line soft:text-fg',
-			info: 'soft:border-link/40 soft:text-link',
-			success: 'soft:border-success-line soft:text-success-text',
-			warning: 'soft:border-warning-line soft:text-warning-text',
-			error: 'soft:border-danger-line soft:text-danger-text'
+			muted: 'base:border-line base:text-fg',
+			info: 'base:border-link/40 base:text-link',
+			success: 'base:border-success-line base:text-success-text',
+			warning: 'base:border-warning-line base:text-warning-text',
+			error: 'base:border-danger-line base:text-danger-text'
 		}
 	};
 
 	let classes = $derived([
-		'inline-flex items-center gap-1 align-middle whitespace-nowrap soft:text-xs soft:font-medium',
-		'soft:rounded-(--ui-radius-badge) soft:px-2 soft:py-0.5',
+		'inline-flex items-center gap-1 align-middle whitespace-nowrap base:text-xs base:font-medium',
+		'base:rounded-(--ui-radius-badge) base:px-2 base:py-0.5',
 		variant === 'outlined'
-			? 'border-(length:--ui-border-width) soft:bg-transparent'
+			? 'border-(length:--ui-border-width) base:bg-transparent'
 			: 'border-(length:--ui-border-width) border-transparent',
 		looks[variant][tone],
 		cls

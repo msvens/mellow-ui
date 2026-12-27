@@ -67,7 +67,7 @@ describe('Navbar', () => {
     });
     it('names the bar and takes classes for it', () => {
         render(Navbar, { ...props, 'aria-label': 'Main', class: 'bg-black' });
-        expect(screen.getByRole('navigation', { name: 'Main' })).toHaveClass('bg-black', 'soft:bg-surface');
+        expect(screen.getByRole('navigation', { name: 'Main' })).toHaveClass('bg-black', 'base:bg-surface');
     });
     it('renders the actions once', () => {
         render(Navbar, { ...props, actions: text('theme button'), leadingActions: text('language') });
@@ -162,7 +162,7 @@ describe('Navbar', () => {
         const blur = () => nav().querySelector('[class*="backdrop-blur-(--ui-navbar-blur)"]');
         it('is solid by default', () => {
             render(Navbar, props);
-            expect(nav()).toHaveClass('soft:bg-surface');
+            expect(nav()).toHaveClass('base:bg-surface');
             expect(blur()).toBeNull();
         });
         // The blur is on a layer of its own, not the bar, so the phone menu's backdrop still blurs.
@@ -212,13 +212,13 @@ describe('Navbar', () => {
         const nav = () => screen.getAllByRole('navigation')[0];
         it('goes on the row inside, and the bar drops its own padding at the sides', () => {
             render(Navbar, { ...props, contentClass: 'max-w-4xl px-6' });
-            expect(nav()).not.toHaveClass('soft:px-2');
+            expect(nav()).not.toHaveClass('base:px-2');
             expect(nav().querySelector('.max-w-4xl')).toHaveClass('mx-auto', 'px-6');
             expect(screen.getByRole('link', { name: 'my app' })).toHaveClass('-ml-1');
         });
         it('leaves the bar its padding without it', () => {
             render(Navbar, props);
-            expect(nav()).toHaveClass('soft:px-2');
+            expect(nav()).toHaveClass('base:px-2');
         });
     });
 });

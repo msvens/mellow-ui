@@ -50,16 +50,16 @@
 	}: LinkProps<H> = $props();
 
 	const colorClasses: Record<LinkColor, string> = {
-		link: 'soft:text-link hover:soft:text-link/80',
-		fg: 'soft:text-fg hover:soft:text-fg/80',
-		muted: 'soft:text-fg-muted hover:soft:text-fg',
-		inherit: 'soft:text-inherit'
+		link: 'base:text-link hover:base:text-link/80',
+		fg: 'base:text-fg hover:base:text-fg/80',
+		muted: 'base:text-fg-muted hover:base:text-fg',
+		inherit: 'base:text-inherit'
 	};
 
 	const underlineClasses: Record<LinkUnderline, string> = {
-		always: 'soft:underline',
-		hover: 'hover:soft:underline',
-		never: 'soft:no-underline'
+		always: 'base:underline',
+		hover: 'hover:base:underline',
+		never: 'base:no-underline'
 	};
 
 	// A plain `rest as …` is too complex for TypeScript.
