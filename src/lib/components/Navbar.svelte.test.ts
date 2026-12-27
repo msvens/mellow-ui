@@ -80,7 +80,7 @@ describe('Navbar', () => {
 		render(Navbar, { ...props, 'aria-label': 'Main', class: 'bg-black' });
 		expect(screen.getByRole('navigation', { name: 'Main' })).toHaveClass(
 			'bg-black',
-			'soft:bg-surface'
+			'base:bg-surface'
 		);
 	});
 
@@ -193,7 +193,7 @@ describe('Navbar', () => {
 
 		it('is solid by default', () => {
 			render(Navbar, props);
-			expect(nav()).toHaveClass('soft:bg-surface');
+			expect(nav()).toHaveClass('base:bg-surface');
 			expect(blur()).toBeNull();
 		});
 
@@ -252,14 +252,14 @@ describe('Navbar', () => {
 
 		it('goes on the row inside, and the bar drops its own padding at the sides', () => {
 			render(Navbar, { ...props, contentClass: 'max-w-4xl px-6' });
-			expect(nav()).not.toHaveClass('soft:px-2');
+			expect(nav()).not.toHaveClass('base:px-2');
 			expect(nav().querySelector('.max-w-4xl')).toHaveClass('mx-auto', 'px-6');
 			expect(screen.getByRole('link', { name: 'my app' })).toHaveClass('-ml-1');
 		});
 
 		it('leaves the bar its padding without it', () => {
 			render(Navbar, props);
-			expect(nav()).toHaveClass('soft:px-2');
+			expect(nav()).toHaveClass('base:px-2');
 		});
 	});
 });

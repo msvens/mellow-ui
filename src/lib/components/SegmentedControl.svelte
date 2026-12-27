@@ -67,7 +67,7 @@
 	const looks: Record<SegmentedVariant, { group: string; option: string }> = {
 		joined: {
 			group:
-				'inline-flex overflow-hidden border-(length:--ui-border-width) border-(--ui-field-border) soft:rounded-(--ui-radius-field)',
+				'inline-flex overflow-hidden border-(length:--ui-border-width) border-(--ui-field-border) base:rounded-(--ui-radius-field)',
 			option: [
 				'not-first:border-l-(length:--ui-border-width) not-first:border-(--ui-field-border)',
 				'px-3 py-1.5 text-fg not-has-checked:hover:bg-surface-hover',

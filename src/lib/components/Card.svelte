@@ -24,7 +24,7 @@
 	this={as}
 	{...rest}
 	class={[
-		'border-(length:--ui-border-width) soft:rounded-(--ui-radius-box) soft:border-line soft:p-4',
+		'border-(length:--ui-border-width) base:rounded-(--ui-radius-box) base:border-line base:p-4',
 		cls
 	]}
 >

@@ -10,21 +10,21 @@ describe('Badge', () => {
 		render(Badge, { children: text('Live'), tone: 'success', variant: 'solid' });
 		const badge = screen.getByText('Live').parentElement!;
 		expect(badge.tagName).toBe('SPAN');
-		expect(badge).toHaveClass('soft:bg-success', 'soft:text-on-success');
+		expect(badge).toHaveClass('base:bg-success', 'base:text-on-success');
 	});
 
 	it("is muted and tinted by default, and the app's class comes last", () => {
 		render(Badge, { children: text('Draft'), class: 'bg-purple-100' });
 		const badge = screen.getByText('Draft').parentElement!;
-		expect(badge).toHaveClass('soft:bg-surface-hover', 'bg-purple-100');
+		expect(badge).toHaveClass('base:bg-surface-hover', 'bg-purple-100');
 		expect(badge.className.endsWith('bg-purple-100')).toBe(true);
 	});
 
-	// An app's plain class must beat the badge's own: these are in `soft:`, which always loses.
+	// An app's plain class must beat the badge's own: these are in `base:`, which always loses.
 	it('leaves its text size and weight to the app', () => {
 		render(Badge, { children: text('Svelte') });
 		const badge = screen.getByText('Svelte').parentElement!;
-		expect(badge).toHaveClass('soft:text-xs', 'soft:font-medium');
+		expect(badge).toHaveClass('base:text-xs', 'base:font-medium');
 		expect(badge).not.toHaveClass('text-xs');
 	});
 

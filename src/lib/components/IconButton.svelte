@@ -74,9 +74,9 @@
 	}: IconButtonProps<H> = $props();
 
 	const sizeClasses: Record<IconButtonSize, { button: string; icon: string }> = {
-		small: { button: 'soft:size-8', icon: 'h-5 w-5' },
-		medium: { button: 'soft:size-10', icon: 'h-6 w-6' },
-		large: { button: 'soft:size-12', icon: 'h-8 w-8' }
+		small: { button: 'base:size-8', icon: 'h-5 w-5' },
+		medium: { button: 'base:size-10', icon: 'h-6 w-6' },
+		large: { button: 'base:size-12', icon: 'h-8 w-8' }
 	};
 
 	// A plain `rest as …` is too complex for TypeScript.
@@ -113,12 +113,12 @@
 		onfocus: show,
 		onblur: hide,
 		class: [
-			'inline-flex shrink-0 cursor-pointer items-center justify-center soft:rounded-(--ui-radius-icon) transition',
+			'inline-flex shrink-0 cursor-pointer items-center justify-center base:rounded-(--ui-radius-icon) transition',
 			'focus-visible:outline-(length:--ui-focus-width) focus-visible:outline-offset-(--ui-focus-offset) focus-visible:outline-(--ui-focus-color)',
 			'not-disabled:active:scale-90 disabled:cursor-not-allowed disabled:opacity-50',
 			background
 				? 'not-disabled:hover:brightness-150'
-				: 'soft:text-fg-muted not-disabled:hover:soft:bg-surface-hover aria-[current]:soft:text-fg',
+				: 'base:text-fg-muted not-disabled:hover:base:bg-surface-hover aria-[current]:base:text-fg',
 			sizeClasses[size].button,
 			cls
 		]

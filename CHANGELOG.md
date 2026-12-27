@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- The library's own low-priority variant is renamed from `soft:` to `base:`, so it can't be read
+  as "only in the Soft theme". Internal: apps never write it, and nothing looks different.
+
 ## 0.11.1
 
 ### Fixed

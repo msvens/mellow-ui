@@ -207,7 +207,7 @@
 	}
 </script>
 
-<div class={['soft:w-full', cls]} {@attach dismiss(close)}>
+<div class={['base:w-full', cls]} {@attach dismiss(close)}>
 	<TextField
 		id={fieldId}
 		bind:value={
