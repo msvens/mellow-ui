@@ -13,7 +13,7 @@ interface OwnProps {
     label?: string;
     /** More about it, on hover and focus. The badge can then be focused, and shows an ⓘ. */
     tooltip?: string;
-    /** For the badge. Its colours, corners and padding give way to these. */
+    /** For the badge. Its colours, corners, padding, text size and weight give way to these. */
     class?: string;
 }
 /** Other attributes go to the badge. */

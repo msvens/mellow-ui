@@ -16,6 +16,13 @@ describe('Badge', () => {
         expect(badge).toHaveClass('soft:bg-surface-hover', 'bg-purple-100');
         expect(badge.className.endsWith('bg-purple-100')).toBe(true);
     });
+    // An app's plain class must beat the badge's own: these are in `soft:`, which always loses.
+    it('leaves its text size and weight to the app', () => {
+        render(Badge, { children: text('Svelte') });
+        const badge = screen.getByText('Svelte').parentElement;
+        expect(badge).toHaveClass('soft:text-xs', 'soft:font-medium');
+        expect(badge).not.toHaveClass('text-xs');
+    });
     it('is read out by its label in place of its text', () => {
         render(Badge, { children: text('2'), label: '2 need attention' });
         expect(screen.getByText('2').closest('[aria-hidden]')).toHaveAttribute('aria-hidden', 'true');
