@@ -1,5 +1,21 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- `Badge`: a short label, a status, a count or a tag. `tone` (muted, info, success, warning, error),
+  `variant` (tinted, solid, outlined), `label` to read out in place of a count, and `tooltip`, which
+  makes it focusable. Corners from a new `--ui-radius-badge`, the icon buttons' by default.
+- `ConfirmDialog`: a question before an action. Confirm calls `onconfirm`, waiting while it runs, or
+  posts a real form to `action`, with SvelteKit's `enhance` passed in by the app.
+- `Card`: a box with the theme's corners, line and padding.
+- `hint` and `error` on Select and DatePicker, as on TextField.
+
+### Changed
+
+- Tooltips wrap long text, at most 20rem wide. Short ones stay on one line.
+
 ## 0.10.0
 
 ### Added

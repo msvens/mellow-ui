@@ -117,4 +117,13 @@ describe('DatePicker', () => {
 		expect(form.querySelector('input[name=date]')).toHaveValue('2026-12-19');
 		form.remove();
 	});
+
+	it('has a hint, and an error that takes its place', async () => {
+		const { rerender } = render(DatePicker, { label: 'Date', hint: 'The first day' });
+		expect(trigger()).toHaveAccessibleDescription('The first day');
+		await rerender({ error: 'Choose a date' });
+		expect(trigger()).toHaveAccessibleDescription('Choose a date');
+		expect(trigger()).toHaveAttribute('aria-invalid', 'true');
+		expect(screen.queryByText('The first day')).toBeNull();
+	});
 });

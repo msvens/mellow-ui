@@ -103,6 +103,8 @@
 	--ui-radius-card: var(--radius-xl);
 	--ui-radius-selector: var(--radius-sm);
 	--ui-radius-icon: calc(infinity * 1px);
+	/* Badges: round where icon buttons are, square where they are. */
+	--ui-radius-badge: var(--ui-radius-icon);
 
 	/* Lines around buttons, fields, dialogs and menus. Table rows and dividers keep 1px. */
 	--ui-border-width: 1px;

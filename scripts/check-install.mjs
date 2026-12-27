@@ -34,7 +34,7 @@ function examples() {
 const script = `<script lang="ts">
 	import { ArrowPath, Cog6Tooth, User } from 'svelte-hero-icons';
 	import {
-		Button, Carousel, Checkbox, Collapsible, createTheme, DatePicker, Dialog, Footer, IconButton,
+		Badge, Button, Card, Carousel, Checkbox, Collapsible, ConfirmDialog, createTheme, DatePicker, Dialog, Footer, IconButton,
 		Link, Navbar, Notice, PhotoCarousel, PhotoGrid, Popover, preventFieldZoom, RadioGroup,
 		SearchPicker, SegmentedControl, Select, Slider, Table, Tabs, TextField, toast, Toaster, Toggle, Tooltip, type Photo, type SelectOption,
 		type TableColumn
@@ -93,6 +93,8 @@ const script = `<script lang="ts">
 	let open = $state(false);
 	let tip = $state(false);
 	let anchor = $state<HTMLElement>();
+	let club = $state('norra');
+	const clubError: string | undefined = undefined;
 </script>
 `;
 

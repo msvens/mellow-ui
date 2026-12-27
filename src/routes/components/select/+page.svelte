@@ -32,12 +32,16 @@
 	let compact = $state(false);
 	let disabled = $state(false);
 	let shadow = $state(false);
+	let hint = $state(false);
+	let error = $state(false);
 
 	let code = $derived(
 		tag('Select', {
 			label: 'District',
 			options: '{districts}',
 			'bind:value': true,
+			hint: hint ? 'Where the club plays' : undefined,
+			error: error ? 'Choose a district' : undefined,
 			compact,
 			disabled
 		})
@@ -64,12 +68,16 @@
 	<Checkbox label="compact" bind:checked={compact} />
 	<Checkbox label="disabled" bind:checked={disabled} />
 	<Checkbox label="shadow" bind:checked={shadow} />
+	<Checkbox label="hint" bind:checked={hint} />
+	<Checkbox label="error" bind:checked={error} />
 </div>
 <div class="mt-4 rounded border border-line p-6">
 	<Select
 		label="District"
 		options={districts}
 		bind:value={district}
+		hint={hint ? 'Where the club plays' : undefined}
+		error={error ? 'Choose a district' : undefined}
 		{compact}
 		{disabled}
 		class={shadow ? 'max-w-xs [--ui-dropdown-shadow:var(--shadow-lg)]' : 'max-w-xs'}

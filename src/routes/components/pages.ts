@@ -3,9 +3,19 @@ import { resolve } from '$app/paths';
 /** Every component's example page. The side menu and the overview are built from this list. */
 export const pages = [
 	{
+		href: resolve('/components/badge'),
+		name: 'Badge',
+		use: 'A short label: a status, a count or a tag'
+	},
+	{
 		href: resolve('/components/button'),
 		name: 'Button',
 		use: 'A button, or a link that looks like one'
+	},
+	{
+		href: resolve('/components/card'),
+		name: 'Card',
+		use: "A box with the theme's corners and line"
 	},
 	{
 		href: resolve('/components/carousel'),
@@ -17,6 +27,11 @@ export const pages = [
 		href: resolve('/components/collapsible'),
 		name: 'Collapsible',
 		use: 'A row that opens to show more'
+	},
+	{
+		href: resolve('/components/confirm-dialog'),
+		name: 'ConfirmDialog',
+		use: 'A question before an action, or a form action'
 	},
 	{
 		href: resolve('/components/date-picker'),

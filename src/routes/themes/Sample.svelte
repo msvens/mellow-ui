@@ -1,11 +1,13 @@
 <script lang="ts">
 	import { Cog6Tooth, Heart, Trash } from 'svelte-hero-icons';
 	import {
+		Badge,
 		Button,
+		Card,
 		Checkbox,
 		Collapsible,
+		ConfirmDialog,
 		DatePicker,
-		Dialog,
 		IconButton,
 		Link,
 		Notice,
@@ -126,6 +128,13 @@
 		<Notice tone="error">Couldn't load the results.</Notice>
 	</div>
 
+	<Card class="mt-5 flex flex-wrap items-center gap-2">
+		<span class="mr-auto text-sm font-medium">Spring Cup</span>
+		<Badge tone="success">Finished</Badge>
+		<Badge tone="error" variant="solid" label="2 need attention">2</Badge>
+		<Badge variant="outlined">Juniors</Badge>
+	</Card>
+
 	<Table
 		class="mt-5"
 		data={players}
@@ -171,11 +180,7 @@
 			<p class="mt-1 text-sm">Green: junior</p>
 		</Popover>
 	</div>
-	<Dialog bind:open title="Delete album" size="sm">
+	<ConfirmDialog bind:open title="Delete album?" confirmLabel="Delete" color="error">
 		The photos themselves are kept.
-		{#snippet actions()}
-			<Button variant="text" onclick={() => (open = false)}>Cancel</Button>
-			<Button color="error" onclick={() => (open = false)}>Delete</Button>
-		{/snippet}
-	</Dialog>
+	</ConfirmDialog>
 </section>
