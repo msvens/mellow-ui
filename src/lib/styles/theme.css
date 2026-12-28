@@ -21,6 +21,11 @@
 /* `inline` makes the utilities read the --ui-* variables directly, so they follow `.dark` and any
    override in the app. */
 @theme inline {
+	/* font-ui and font-ui-mono: the theme's fonts, else the app's own font-sans and font-mono.
+	   Tailwind's font-sans and font-mono stay Tailwind's, fixed in every theme. */
+	--font-ui: var(--ui-font, var(--font-sans));
+	--font-ui-mono: var(--ui-font-mono, var(--font-mono));
+
 	--color-surface: var(--ui-surface);
 	--color-surface-hover: var(--ui-surface-hover);
 	--color-fg: var(--ui-fg);
@@ -45,6 +50,21 @@
 	--color-success-text: var(--ui-success-text);
 	--color-success-line: var(--ui-success-line);
 	--text-field-phone: var(--ui-field-text-phone);
+
+	/* Role classes for what a theme decides, beside Tailwind's own sizes: bg-surface-raised for
+	   menus and panels, border-panel for their edge, rounded-box and the other corners, and
+	   shadow-menu and shadow-dialog. Tailwind's own rounded-lg, shadow-lg and so on stay fixed. */
+	--color-surface-raised: var(--ui-surface-raised);
+	--color-panel: var(--ui-panel-border);
+	--radius-box: var(--ui-radius-box);
+	--radius-card: var(--ui-radius-card);
+	--radius-field: var(--ui-radius-field);
+	--radius-button: var(--ui-radius-button);
+	--radius-selector: var(--ui-radius-selector);
+	--radius-badge: var(--ui-radius-badge);
+	--radius-icon: var(--ui-radius-icon);
+	--shadow-menu: var(--ui-shadow-menu);
+	--shadow-dialog: var(--ui-shadow-dialog);
 }
 
 /* Not in a cascade layer on purpose: an app that overrides only the light value must keep the
@@ -135,9 +155,11 @@
 	--ui-button-press: 0px;
 	--ui-button-shadow-pressed: var(--ui-button-shadow);
 
-	/* Unset: the app's font. A theme names its own. Numbers: right-aligned table cells. Tracking:
-	   letter spacing of buttons and dialog titles. */
+	/* Unset: the app's font (Tailwind's font-sans and font-mono). A theme names its own: text,
+	   monospace (the font-ui and font-ui-mono classes), and numbers in right-aligned table cells.
+	   Tracking: letter spacing of buttons and dialog titles. */
 	--ui-font: initial;
+	--ui-font-mono: initial;
 	--ui-font-numbers: initial;
 	--ui-tracking: initial;
 	--ui-button-border: initial;
@@ -166,7 +188,7 @@
 	--ui-backdrop-blur: 0px;
 }
 
-/* A theme's font, for the page or for the part of it that has the theme. Without one, Tailwind's. */
+/* A theme's font, for the page or for the part of it that has the theme. Without one, the app's. */
 :where([data-ui-theme]) {
 	font-family: var(--ui-font, var(--default-font-family, inherit));
 }

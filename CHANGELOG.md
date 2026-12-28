@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- Theme classes for corners, shadows and fonts, as the colours have: `rounded-box`, `rounded-card`,
+  `rounded-field`, `rounded-button`, `rounded-selector`, `rounded-badge`, `rounded-icon`,
+  `shadow-menu`, `shadow-dialog`, `bg-surface-raised`, `border-panel`, `font-ui` and `font-ui-mono`.
+  Tailwind's own `rounded-lg`, `shadow-lg`, `font-sans` and `font-mono` are unchanged.
+- A theme can name a monospace font, `--ui-font-mono` (Crisp: Geist Mono).
+- README: the theme classes, and how an app can tie `--font-sans` and `--font-mono` to the theme.
+
 ## 0.11.2
 
 ### Changed

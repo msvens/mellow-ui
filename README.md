@@ -123,6 +123,40 @@ and name it on `<html>` in `app.html`: `<html lang="en" data-ui-theme="crisp">`.
 falls back to the system's. Light and dark work as before, and your own `--ui-*` values still win over
 the theme's. `data-ui-theme` also works on part of a page, and `mellow` there resets it to the default.
 
+### Theme classes
+
+Use these for anything the theme should decide. Tailwind's own `gray-500`, `rounded-lg`, `shadow-lg`,
+`font-sans` and `font-mono` stay fixed, the same in every theme: keep them for where that is the point.
+
+| What       | Classes                                                                                                                                                                                                                                                                      |
+| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Colours    | `bg-surface`, `bg-surface-hover`, `bg-surface-raised` (menus, panels), `text-fg`, `text-fg-muted`, `border-line`, `border-panel`, `bg-accent`, `text-on-accent`, `text-link`, and for `danger`, `warning` and `success`: `bg-…`, `text-on-…`, `text-…-text`, `border-…-line` |
+| Corners    | `rounded-box`, `rounded-card`, `rounded-field`, `rounded-button`, `rounded-selector`, `rounded-badge`, `rounded-icon`                                                                                                                                                        |
+| Shadows    | `shadow-menu`, `shadow-dialog`                                                                                                                                                                                                                                               |
+| Fonts      | `font-ui`, `font-ui-mono`                                                                                                                                                                                                                                                    |
+| Line width | `border-(length:--ui-border-width)`                                                                                                                                                                                                                                          |
+
+The page's text already takes the theme's font, or the app's `--font-sans` where the theme names
+none (Mellow). Crisp also has a monospace font, Geist Mono, for `font-ui-mono`.
+
+```svelte
+<div class="rounded-box border border-line bg-surface-raised p-4 shadow-menu">
+	<pre class="font-ui-mono text-fg-muted">1–0  ½–½  0–1</pre>
+</div>
+```
+
+To have Tailwind's own `font-sans` and `font-mono` follow the theme instead, point them at the theme's
+fonts in the app's CSS. `inline` makes it work for part of a page in another theme too:
+
+```css
+@theme inline {
+	--font-sans: var(--ui-font, 'Geist Variable', sans-serif);
+	--font-mono: var(--ui-font-mono, 'Geist Mono Variable', monospace);
+}
+```
+
+That is the app's choice. Its own font goes last, for where a theme names none.
+
 ### Shadows
 
 `Select`, `DatePicker` and `Button` are flat. To give them a shadow, in the whole app or inside one
