@@ -54,6 +54,7 @@
 		{ name: '--ui-button-weight, --ui-button-case', use: 'Button text: weight, upper case' },
 		{ name: '--ui-button-press', use: 'How far a pressed button moves' },
 		{ name: '--ui-font', use: 'The font, for a theme (unset)' },
+		{ name: '--ui-font-mono', use: 'The monospace font (font-ui-mono), for a theme (unset)' },
 		{ name: '--ui-font-numbers', use: 'Font of right-aligned table cells (unset)' },
 		{ name: '--ui-tracking', use: 'Letter spacing of buttons and dialog titles (unset)' },
 		{

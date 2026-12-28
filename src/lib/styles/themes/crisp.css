@@ -5,7 +5,8 @@
 :root:where([data-ui-theme='crisp']),
 :where([data-ui-theme='crisp']) {
 	--ui-font: 'Geist Variable', 'Geist', ui-sans-serif, system-ui, sans-serif;
-	--ui-font-numbers: 'Geist Mono Variable', 'Geist Mono', ui-monospace, monospace;
+	--ui-font-mono: 'Geist Mono Variable', 'Geist Mono', ui-monospace, monospace;
+	--ui-font-numbers: var(--ui-font-mono);
 	--ui-tracking: -0.01em;
 
 	--ui-surface: var(--color-white);
