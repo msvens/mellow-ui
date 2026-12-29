@@ -24,7 +24,7 @@
 	this={as}
 	{...rest}
 	class={[
-		'border-(length:--ui-border-width) base:rounded-(--ui-radius-box) base:border-line base:p-4',
+		'border-(length:--ui-border-width) [backdrop-filter:var(--ui-card-backdrop)] base:rounded-(--ui-radius-box) base:border-line base:bg-(--ui-card-bg) base:p-4',
 		cls
 	]}
 >

@@ -112,7 +112,7 @@
 	<dialog
 		aria-labelledby="{uid}-title"
 		class={[
-			'mellow-dialog m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] overflow-hidden rounded-(--ui-radius-box) border-(length:--ui-border-width) border-(--ui-panel-border) bg-(--ui-surface-raised) text-fg [box-shadow:var(--ui-shadow-dialog)] backdrop:bg-[var(--ui-backdrop,rgb(0_0_0/0.5))] backdrop:backdrop-blur-[var(--ui-backdrop-blur,0px)] open:flex',
+			'mellow-dialog m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] overflow-hidden rounded-(--ui-radius-box) border-(length:--ui-border-width) border-(--ui-panel-border) bg-(--ui-surface-raised) text-fg [box-shadow:var(--ui-shadow-dialog)] [backdrop-filter:var(--ui-panel-backdrop)] backdrop:bg-[var(--ui-backdrop,rgb(0_0_0/0.5))] backdrop:backdrop-blur-[var(--ui-backdrop-blur,0px)] open:flex',
 			widths[size],
 			cls
 		]}

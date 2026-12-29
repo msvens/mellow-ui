@@ -54,7 +54,9 @@
 					{ value: 'mellow', label: 'Mellow' },
 					{ value: 'crisp', label: 'Crisp' },
 					{ value: 'soft', label: 'Soft' },
-					{ value: 'brutal', label: 'Brutal' }
+					{ value: 'brutal', label: 'Brutal' },
+					{ value: 'glass', label: 'Glass' },
+					{ value: 'expressive', label: 'Expressive' }
 				]}
 				bind:value={uiTheme}
 				compact

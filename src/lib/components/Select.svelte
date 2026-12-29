@@ -254,7 +254,7 @@
 			<span
 				class={[
 					'grid size-4 shrink-0 place-content-center rounded-sm border',
-					selected ? 'border-accent bg-accent text-on-accent' : fieldBorder
+					selected ? 'border-accent bg-accent/(--ui-fill) text-on-accent' : fieldBorder
 				]}
 			>
 				{#if selected}<Icon src={Check} class="size-3 stroke-3" aria-hidden="true" />{/if}
@@ -320,7 +320,7 @@
 	{#if open}
 		<div
 			class={[
-				'flex w-max flex-col overflow-hidden rounded-(--ui-radius-box) border-(length:--ui-border-width) border-(--ui-panel-border) bg-(--ui-surface-raised) text-fg [box-shadow:var(--ui-shadow-menu)]',
+				'flex w-max flex-col overflow-hidden rounded-(--ui-radius-box) border-(length:--ui-border-width) border-(--ui-panel-border) bg-(--ui-surface-raised) text-fg [box-shadow:var(--ui-shadow-menu)] [backdrop-filter:var(--ui-panel-backdrop)]',
 				fieldText
 			]}
 			{@attach anchored(() => button)}

@@ -17,7 +17,13 @@ const themes = readdirSync(path.join(dir, 'themes')).filter((file) => file.endsW
 
 describe('themes', () => {
 	it('are all there', () => {
-		expect(themes.sort()).toEqual(['brutal.css', 'crisp.css', 'soft.css']);
+		expect(themes.sort()).toEqual([
+			'brutal.css',
+			'crisp.css',
+			'expressive.css',
+			'glass.css',
+			'soft.css'
+		]);
 	});
 
 	it.each(themes)('%s sets only variables that theme.css declares', (file) => {

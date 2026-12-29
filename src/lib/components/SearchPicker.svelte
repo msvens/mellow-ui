@@ -254,7 +254,7 @@
 			aria-label={label ?? labels.search}
 			tabindex="-1"
 			onmousedown={(event) => event.preventDefault()}
-			class="flex max-h-80 w-max [scrollbar-width:thin] [scrollbar-color:var(--ui-line)_transparent] flex-col overflow-y-auto rounded-(--ui-radius-box) border-(length:--ui-border-width) border-(--ui-panel-border) bg-(--ui-surface-raised) p-1 text-sm text-fg [box-shadow:var(--ui-shadow-menu)]"
+			class="flex max-h-80 w-max [scrollbar-width:thin] [scrollbar-color:var(--ui-line)_transparent] flex-col overflow-y-auto rounded-(--ui-radius-box) border-(length:--ui-border-width) border-(--ui-panel-border) bg-(--ui-surface-raised) p-1 text-sm text-fg [box-shadow:var(--ui-shadow-menu)] [backdrop-filter:var(--ui-panel-backdrop)]"
 			{@attach anchored(field)}
 		>
 			{#each results as item, index (getKey(item))}

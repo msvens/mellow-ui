@@ -67,6 +67,29 @@
 		{
 			name: '--ui-navbar-opacity, --ui-navbar-blur',
 			use: 'A translucent site bar: how much of the surface it keeps, and the blur behind it'
+		},
+		{
+			name: '--ui-navbar-fill, --ui-navbar-backdrop',
+			use: 'The same for a bar without translucent: solid by default'
+		},
+		{
+			name: '--ui-panel-backdrop',
+			use: 'Behind dialogs, menus, lists, toasts and tooltips, e.g. a blur (none)'
+		},
+		{ name: '--ui-card-bg, --ui-card-backdrop', use: 'A card’s fill and what is behind it (none)' },
+		{ name: '--ui-fill', use: 'How much of their colour filled parts keep (100%)' },
+		{ name: '--ui-page-bg', use: 'The page background, over the surface (none)' },
+		{
+			name: '--ui-ease-spring, --ui-duration-spring',
+			use: 'Movement and shape, never colours: the same as the rest by default'
+		},
+		{
+			name: '--ui-radius-chosen, --ui-radius-chosen-joined',
+			use: 'Corners of a chosen chip, and of a chosen joined segment'
+		},
+		{
+			name: '--ui-button-press-scale, --ui-toggle-knob-off',
+			use: 'How much a pressed button shrinks; a Toggle’s knob when off (1)'
 		}
 	];
 

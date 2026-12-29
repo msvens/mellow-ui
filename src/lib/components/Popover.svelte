@@ -117,7 +117,7 @@
 				tabindex="-1"
 				class={[
 					'overflow-y-auto border-(length:--ui-border-width) text-sm text-fg [box-shadow:var(--ui-shadow-menu)] outline-none',
-					'base:w-64 base:rounded-(--ui-radius-box) base:border-(--ui-panel-border) base:bg-(--ui-surface-raised) base:p-3',
+					'[backdrop-filter:var(--ui-panel-backdrop)] base:w-64 base:rounded-(--ui-radius-box) base:border-(--ui-panel-border) base:bg-(--ui-surface-raised) base:p-3',
 					cls
 				]}
 				{@attach anchored(() => at, { matchWidth: false, align })}

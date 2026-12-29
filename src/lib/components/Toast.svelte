@@ -21,11 +21,14 @@
 	let { item, paused, closeLabel, onclose }: Props = $props();
 
 	const looks: Record<ToastSeverity, { icon: IconSource; colors: string }> = {
-		success: { icon: CheckCircle, colors: 'bg-accent text-on-accent' },
-		info: { icon: InformationCircle, colors: 'bg-accent text-on-accent' },
+		success: { icon: CheckCircle, colors: 'bg-accent/(--ui-fill) text-on-accent' },
+		info: { icon: InformationCircle, colors: 'bg-accent/(--ui-fill) text-on-accent' },
 		// As on `Button`.
-		warning: { icon: ExclamationTriangle, colors: 'bg-warning text-on-warning' },
-		error: { icon: ExclamationCircle, colors: 'bg-danger text-on-danger' }
+		warning: {
+			icon: ExclamationTriangle,
+			colors: 'bg-warning/(--ui-fill) text-on-warning'
+		},
+		error: { icon: ExclamationCircle, colors: 'bg-danger/(--ui-fill) text-on-danger' }
 	};
 	let look = $derived(looks[item.severity]);
 
@@ -59,7 +62,7 @@
 	role={item.severity === 'error' ? 'alert' : undefined}
 	{@attach slideIn}
 	class={[
-		'pointer-events-auto flex w-fit max-w-full min-w-[min(18rem,100%)] items-center gap-3 rounded-(--ui-radius-field) px-4 py-3 [box-shadow:var(--ui-shadow-dialog)]',
+		'pointer-events-auto flex w-fit max-w-full min-w-[min(18rem,100%)] items-center gap-3 rounded-(--ui-radius-field) px-4 py-3 [box-shadow:var(--ui-shadow-dialog)] [backdrop-filter:var(--ui-panel-backdrop)]',
 		look.colors
 	]}
 >

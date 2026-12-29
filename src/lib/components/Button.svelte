@@ -73,26 +73,31 @@
 			text: 'base:text-link hover:base:bg-link/10',
 			outlined:
 				'base:border-[var(--ui-button-border,var(--ui-link))] base:text-link hover:base:bg-link/10',
-			contained: 'base:bg-accent base:text-on-accent hover:base:bg-accent/90'
+			contained:
+				'base:bg-accent/(--ui-fill) base:text-on-accent hover:base:bg-accent/[calc(var(--ui-fill)*0.9)]'
 		},
 		warning: {
 			text: 'base:text-warning-text hover:base:bg-warning-line/10',
 			outlined:
 				'base:border-[var(--ui-button-border,var(--ui-warning-line))] base:text-warning-text hover:base:bg-warning-line/10',
-			contained: 'base:bg-warning base:text-on-warning hover:base:bg-warning-hover'
+			contained:
+				'base:bg-warning/(--ui-fill) base:text-on-warning hover:base:bg-warning-hover/(--ui-fill)'
 		},
 		error: {
 			text: 'base:text-danger-text hover:base:bg-danger-line/10',
 			outlined:
 				'base:border-[var(--ui-button-border,var(--ui-danger-line))] base:text-danger-text hover:base:bg-danger-line/10',
-			contained: 'base:bg-danger base:text-on-danger hover:base:bg-danger-hover'
+			contained:
+				'base:bg-danger/(--ui-fill) base:text-on-danger hover:base:bg-danger-hover/(--ui-fill)'
 		}
 	};
 
 	let classes = $derived([
-		'inline-flex cursor-pointer items-center justify-center base:rounded-(--ui-radius-button) border-(length:--ui-border-width) leading-5 transition-[color,background-color,border-color,translate,box-shadow]',
+		'inline-flex cursor-pointer items-center justify-center base:rounded-(--ui-radius-button) border-(length:--ui-border-width) leading-5 transition-[color,background-color,border-color,translate,scale,box-shadow]',
+		// Springs move it, never colour it: see --ui-ease-spring.
+		'duration-[var(--ui-duration),var(--ui-duration),var(--ui-duration),var(--ui-duration-spring),var(--ui-duration-spring),var(--ui-duration)] ease-[var(--ui-ease),var(--ui-ease),var(--ui-ease),var(--ui-ease-spring),var(--ui-ease-spring),var(--ui-ease)]',
 		'font-(--ui-button-weight) [text-transform:var(--ui-button-case)] [letter-spacing:var(--ui-tracking,inherit)]',
-		'not-disabled:active:base:translate-(--ui-button-press)',
+		'not-disabled:active:base:translate-(--ui-button-press) not-disabled:active:scale-(--ui-button-press-scale)',
 		'focus-visible:outline-(length:--ui-focus-width) focus-visible:outline-offset-(--ui-focus-offset) focus-visible:outline-(--ui-focus-color)',
 		'disabled:cursor-not-allowed disabled:opacity-50',
 		// As high as the fields, which have a border too.

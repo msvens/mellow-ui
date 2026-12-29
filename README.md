@@ -106,22 +106,29 @@ A colour also replaces the component's hover colour, so add your own `hover:` as
 
 ### Themes
 
-Besides the default, Mellow, there are three themes that change corners, lines, shadows, spacing, font
+Besides the default, Mellow, there are five themes that change corners, lines, shadows, spacing, font
 and colours: **Crisp** (black and white, with colour only where it means something), **Soft** (rounded
-and warm) and **Brutal** (thick lines and hard shadows). Compare them at
+and warm), **Brutal** (thick lines and hard shadows), **Glass** (everything see-through, with frosted
+panels over a wash of colour or your photos) and **Expressive** (springy motion and shapes that change
+with what is chosen, after Material 3 Expressive). Compare them at
 https://msvens.github.io/mellow-ui/themes.
 
 Import one after `theme.css`, with its font:
 
 ```css
 @import '@msvens/mellow-ui/themes/crisp.css';
-@import '@fontsource-variable/geist'; /* Soft: figtree, Brutal: space-grotesk */
+@import '@fontsource-variable/geist'; /* Soft: figtree, Brutal: space-grotesk, Expressive:
+                                         google-sans-flex, Glass: none (the system's) */
 @import '@fontsource-variable/geist-mono'; /* Crisp's numbers in tables */
 ```
 
 and name it on `<html>` in `app.html`: `<html lang="en" data-ui-theme="crisp">`. Without the font it
 falls back to the system's. Light and dark work as before, and your own `--ui-*` values still win over
 the theme's. `data-ui-theme` also works on part of a page, and `mellow` there resets it to the default.
+
+Glass brings its own page background and frosted bar: with the theme on `<html>` and `bg-surface` on
+`<body>`, as in the setup above, nothing else is needed. To show it on part of a page, add `bg-page`
+there for the background.
 
 ### Theme classes
 
@@ -217,10 +224,20 @@ The keyboard focus ring, how fast things change, and what is behind a dialog are
 ```
 
 `--ui-duration` and `--ui-ease` are also Tailwind's default for every transition without its own
-duration, your app's included.
+duration, your app's included. `--ui-ease-spring` and `--ui-duration-spring` (the same by default) are
+for movement and shape only: a button's squash, a Toggle's knob, a chosen chip's corners. Expressive
+makes them a spring that overshoots and settles. Never give a spring to colours: they flicker.
 
 The site bar has three of its own: `--ui-navbar-shadow` (none by default) for a shadow under it, and
-`--ui-navbar-opacity` (80%) and `--ui-navbar-blur` (8px) for a `translucent` one.
+`--ui-navbar-opacity` (80%) and `--ui-navbar-blur` (8px) for a `translucent` one. `--ui-navbar-fill`
+(100%) and `--ui-navbar-backdrop` (none) do the same for a bar without `translucent`, so a theme can
+make every bar glass.
+
+See-through, as in Glass: `--ui-panel-backdrop` is a `backdrop-filter` (e.g. `blur(40px)
+saturate(200%)`) behind dialogs, menus, lists, popovers, toasts and tooltips, with a see-through
+`--ui-surface-raised`. `--ui-card-bg` and `--ui-card-backdrop` do it for cards, `--ui-fill` (100%) is
+how much of their colour filled buttons, badges, chosen options, toasts and tooltips keep, and
+`--ui-page-bg` is the page background behind it all.
 
 ## Developing
 

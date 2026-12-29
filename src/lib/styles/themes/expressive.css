@@ -1,0 +1,85 @@
+/* Import after theme.css, and set data-ui-theme="expressive" on <html> (or on part of a page).
+   The font is named, not included: the app loads it (@fontsource-variable/google-sans-flex). */
+
+/* Expressive: after Material 3 Expressive. Springy motion that overshoots and settles, buttons
+   that change shape while pressed, a chosen chip that turns squarer, big soft corners, and
+   Material's tonal purple. */
+:root:where([data-ui-theme='expressive']),
+:where([data-ui-theme='expressive']) {
+	--ui-font: 'Google Sans Flex Variable', 'Google Sans Flex', ui-sans-serif, system-ui, sans-serif;
+
+	--ui-surface: #fef7ff;
+	--ui-surface-raised: #f3edf7;
+	--ui-surface-hover: #ece6f0;
+	--ui-fg: #1d1b20;
+	--ui-fg-muted: #49454f;
+	--ui-line: #cac4d0;
+	--ui-field-bg: #f3edf7;
+	--ui-field-border: transparent;
+	--ui-panel-border: transparent;
+	--ui-link: #6750a4;
+	--ui-accent: #6750a4;
+	--ui-on-accent: #ffffff;
+
+	/* Shape follows state: a chosen chip turns nearly square, a chosen joined segment turns into a
+	   pill, a Toggle's knob grows when on. A pressed button only squashes a little. */
+	--ui-radius-field: 1rem;
+	--ui-radius-button: calc(infinity * 1px);
+	--ui-button-press-scale: 0.94;
+	--ui-radius-chosen: 0.25rem;
+	--ui-radius-chosen-joined: calc(infinity * 1px);
+	--ui-toggle-knob-off: 0.6;
+	--ui-radius-box: 1.75rem;
+	--ui-radius-card: 1.75rem;
+	--ui-radius-selector: 0.5rem;
+	--ui-radius-icon: calc(infinity * 1px);
+
+	--ui-field-py: 0.625rem;
+	--ui-field-px: 1rem;
+	--ui-button-px: 1.5rem;
+	--ui-button-weight: 600;
+	--ui-tracking: 0.01em;
+
+	--ui-button-shadow: none;
+	--ui-button-shadow-pressed: none;
+	--ui-shadow-menu: 0 1px 2px rgb(0 0 0 / 0.2), 0 4px 12px 2px rgb(0 0 0 / 0.1);
+	--ui-shadow-dialog: 0 2px 4px rgb(0 0 0 / 0.2), 0 12px 32px 6px rgb(0 0 0 / 0.14);
+
+	/* Colours change quickly and plainly. Movement and shape spring: they overshoot a little and
+	   settle, over a longer time so it can be seen. */
+	--ui-duration: 200ms;
+	--ui-ease: cubic-bezier(0.2, 0, 0, 1);
+	--ui-duration-spring: 450ms;
+	--ui-ease-spring: linear(
+		0,
+		0.18 6%,
+		0.6 15%,
+		0.95 24%,
+		1.08 31%,
+		1.1 35%,
+		1.07 41%,
+		1.01 52%,
+		0.99 60%,
+		1
+	);
+	--ui-focus-offset: 3px;
+	--ui-backdrop: rgb(0 0 0 / 0.32);
+}
+
+:root.dark:where([data-ui-theme='expressive']),
+:where(.dark [data-ui-theme='expressive']) {
+	--ui-surface: #141218;
+	--ui-surface-raised: #211f26;
+	--ui-surface-hover: #2b2930;
+	--ui-fg: #e6e0e9;
+	--ui-fg-muted: #cac4d0;
+	--ui-line: #49454f;
+	--ui-field-bg: #211f26;
+	--ui-panel-border: transparent;
+	--ui-link: #d0bcff;
+	--ui-accent: #d0bcff;
+	--ui-on-accent: #381e72;
+
+	--ui-shadow-menu: 0 1px 2px rgb(0 0 0 / 0.4), 0 4px 12px 2px rgb(0 0 0 / 0.3);
+	--ui-shadow-dialog: 0 2px 4px rgb(0 0 0 / 0.4), 0 12px 32px 6px rgb(0 0 0 / 0.4);
+}

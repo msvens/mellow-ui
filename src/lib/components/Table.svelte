@@ -124,8 +124,10 @@
 	// The cell takes its row's background, which is solid, to cover what scrolls under it. The line
 	// is a shadow because a border doesn't move with the cell when borders are collapsed.
 	const pinned = {
-		left: 'sticky left-0 z-10 bg-inherit shadow-[inset_-1px_0_0_var(--ui-line)]',
-		right: 'sticky right-0 z-10 bg-inherit shadow-[inset_1px_0_0_var(--ui-line)]'
+		// Frosted in a theme with a see-through page colour, so rows scrolling under don't show through.
+		left: 'sticky left-0 z-10 bg-inherit shadow-[inset_-1px_0_0_var(--ui-line)] [backdrop-filter:var(--ui-panel-backdrop)]',
+		right:
+			'sticky right-0 z-10 bg-inherit shadow-[inset_1px_0_0_var(--ui-line)] [backdrop-filter:var(--ui-panel-backdrop)]'
 	};
 
 	function cellClasses(column: TableColumn<T>) {

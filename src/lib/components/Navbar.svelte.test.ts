@@ -78,10 +78,9 @@ describe('Navbar', () => {
 
 	it('names the bar and takes classes for it', () => {
 		render(Navbar, { ...props, 'aria-label': 'Main', class: 'bg-black' });
-		expect(screen.getByRole('navigation', { name: 'Main' })).toHaveClass(
-			'bg-black',
-			'base:bg-surface'
-		);
+		const bar = screen.getByRole('navigation', { name: 'Main' });
+		expect(bar).toHaveClass('bg-black');
+		expect(bar.className).toContain('base:bg-');
 	});
 
 	it('renders the actions once', () => {
@@ -191,10 +190,14 @@ describe('Navbar', () => {
 		const nav = () => screen.getAllByRole('navigation')[0];
 		const blur = () => nav().querySelector('[class*="backdrop-blur-(--ui-navbar-blur)"]');
 
-		it('is solid by default', () => {
+		// Solid unless a theme sets --ui-navbar-fill and --ui-navbar-backdrop (Glass).
+		it('is solid by default, as far as the theme lets it', () => {
 			render(Navbar, props);
-			expect(nav()).toHaveClass('base:bg-surface');
+			expect(nav().className).toContain('var(--ui-navbar-fill)');
 			expect(blur()).toBeNull();
+			expect(nav().querySelector('[aria-hidden="true"]')?.className).toContain(
+				'var(--ui-navbar-backdrop)'
+			);
 		});
 
 		// The blur is on a layer of its own, not the bar, so the phone menu's backdrop still blurs.

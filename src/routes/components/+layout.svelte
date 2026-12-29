@@ -22,7 +22,11 @@
 {:else}
 	<div class="gap-12 md:flex">
 		<nav aria-label="Components" class="mb-10 shrink-0 md:mb-0 md:w-36">
-			<ul class="flex flex-wrap gap-x-4 gap-y-2 text-sm md:sticky md:top-28 md:flex-col">
+			<!-- From md up it stays in view and scrolls by itself, so the whole list can be reached
+			     without scrolling the page. The padding keeps focus rings inside the scroll area. -->
+			<ul
+				class="flex flex-wrap gap-x-4 gap-y-2 text-sm md:sticky md:top-28 md:max-h-[calc(100dvh-9rem)] md:[scrollbar-width:thin] md:[scrollbar-color:var(--ui-line)_transparent] md:flex-col md:flex-nowrap md:overflow-y-auto md:p-1"
+			>
 				{#each menu as { href, name, use }, i (href)}
 					{@const active = page.url.pathname === href}
 					<li class={i === 0 ? 'md:mb-3' : ''}>
