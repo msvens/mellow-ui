@@ -90,7 +90,7 @@
 	<div
 		bind:this={bubble}
 		role="tooltip"
-		class="pointer-events-none fixed z-[9999] w-max max-w-[min(20rem,calc(100vw-16px))] rounded-(--ui-radius-field) bg-[#616161] px-2 py-1 text-xs text-white [box-shadow:var(--ui-shadow-menu)] transition-opacity duration-[calc(var(--ui-duration)/2)] {pos
+		class="pointer-events-none fixed z-[9999] w-max max-w-[min(20rem,calc(100vw-16px))] rounded-(--ui-radius-field) bg-[#616161]/(--ui-fill) px-2 py-1 text-xs text-white [box-shadow:var(--ui-shadow-menu)] [backdrop-filter:var(--ui-panel-backdrop)] transition-opacity duration-[calc(var(--ui-duration)/2)] {pos
 			? 'opacity-100'
 			: 'opacity-0'}"
 		{style}

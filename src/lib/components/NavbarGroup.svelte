@@ -60,7 +60,7 @@
 		{id}
 		inert={!open}
 		class={[
-			'absolute right-0 mt-2 w-52 rounded-(--ui-radius-box) border-(length:--ui-border-width) border-(--ui-panel-border) bg-(--ui-surface-raised) py-1 [box-shadow:var(--ui-shadow-menu)] transition-all duration-(--ui-duration) motion-reduce:transition-none',
+			'absolute right-0 mt-2 w-52 rounded-(--ui-radius-box) border-(length:--ui-border-width) border-(--ui-panel-border) bg-(--ui-surface-raised) py-1 [box-shadow:var(--ui-shadow-menu)] [backdrop-filter:var(--ui-panel-backdrop)] transition-all duration-(--ui-duration) motion-reduce:transition-none',
 			open ? 'translate-y-0 opacity-100' : 'pointer-events-none -translate-y-2 opacity-0'
 		]}
 	>

@@ -27,7 +27,7 @@
 			bind:checked
 			class={[
 				'peer block size-4 cursor-[inherit] appearance-none rounded-[min(var(--ui-radius-selector),0.375rem)] border-(length:--ui-border-width) bg-(--ui-field-bg,transparent)',
-				'checked:border-accent checked:bg-accent',
+				'checked:border-accent checked:bg-accent/(--ui-fill)',
 				fieldBorder,
 				focusOutline
 			]}

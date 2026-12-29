@@ -18,6 +18,18 @@
    Without it, the order in the generated CSS decides. Goes last, as in `hover:base:bg-accent`. */
 @custom-variant base (:where(&));
 
+/* The theme's page background, over bg-surface: nothing, unless a theme sets one (Glass: a wash of
+   colour, so its glass has something to frost). The page gets it by itself when the theme is set on
+   <html>; bg-page is for a theme on part of a page. */
+@utility bg-page {
+	background-image: var(--ui-page-bg);
+}
+
+:where([data-ui-theme] > body) {
+	background-image: var(--ui-page-bg);
+	background-attachment: fixed;
+}
+
 /* `inline` makes the utilities read the --ui-* variables directly, so they follow `.dark` and any
    override in the app. */
 @theme inline {
@@ -153,6 +165,26 @@
 	--ui-button-case: none;
 	/* How far a button moves down and to the right while pressed, and its shadow meanwhile. */
 	--ui-button-press: 0px;
+	/* Corners of the chosen chip in a SegmentedControl: the same as the others unless a theme makes
+	   them change shape (Expressive). */
+	--ui-radius-chosen: var(--ui-radius-field);
+	/* The chosen segment of a joined SegmentedControl, square by default. */
+	--ui-radius-chosen-joined: 0px;
+	/* How much a pressed button shrinks (1: not at all), and the size of a Toggle's knob when off
+	   (1: as when on). */
+	--ui-button-press-scale: 1;
+	--ui-toggle-knob-off: 1;
+	/* Behind floating panels (dialogs, menus, popovers): none, or e.g. blur(24px) saturate(180%)
+	   with a see-through --ui-surface-raised for frosted glass. */
+	--ui-panel-backdrop: none;
+	/* How much of their colour filled parts keep: filled buttons, solid badges, what is chosen or
+	   checked, toasts and tooltips. Solid, unless a theme makes them see-through (Glass). */
+	--ui-fill: 100%;
+	/* A Card's fill and what is behind it: none by default, frosted glass in Glass. */
+	--ui-card-bg: transparent;
+	/* Painted by bg-page: e.g. a gradient, or an image with url(). */
+	--ui-page-bg: none;
+	--ui-card-backdrop: none;
 	--ui-button-shadow-pressed: var(--ui-button-shadow);
 
 	/* Unset: the app's font (Tailwind's font-sans and font-mono). A theme names its own: text,
@@ -177,12 +209,19 @@
 	--ui-ease: cubic-bezier(0.4, 0, 0.2, 1);
 	--default-transition-duration: var(--ui-duration);
 	--default-transition-timing-function: var(--ui-ease);
+	/* For movement and shape only (a button's squash, a Toggle's knob, a chosen chip's corners), never
+	   colours: a spring that overshoots makes a colour flicker. The same as the rest by default. */
+	--ui-ease-spring: var(--ui-ease);
+	--ui-duration-spring: var(--ui-duration);
 
 	/* Under the site bar: none, or a shadow such as 0 1px 2px rgb(0 0 0 / 0.05). */
 	--ui-navbar-shadow: none;
 	/* A translucent site bar: how much of the surface colour it keeps, and the blur behind it. */
 	--ui-navbar-opacity: 80%;
 	--ui-navbar-blur: 8px;
+	/* The same for a bar without translucent: solid, unless a theme makes every bar glass. */
+	--ui-navbar-fill: 100%;
+	--ui-navbar-backdrop: none;
 	/* Behind a dialog and the phone menu. */
 	--ui-backdrop: rgb(0 0 0 / 0.5);
 	--ui-backdrop-blur: 0px;

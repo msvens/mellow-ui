@@ -38,6 +38,7 @@
 	let open = $state(false);
 	let tab = $state('games');
 	let size = $state('m');
+	let sort = $state('rating');
 	let match = $state(false);
 
 	const clubs = [
@@ -56,7 +57,7 @@
 		.map((p) => ({ ...p, href: resolve('/components/photo-carousel') }));
 </script>
 
-<section data-ui-theme={theme} class="rounded-(--ui-radius-box) bg-surface p-5 text-fg">
+<section data-ui-theme={theme} class="rounded-(--ui-radius-box) bg-surface bg-page p-5 text-fg">
 	<h2 class="text-lg font-medium">{name}</h2>
 	<p class="mt-1 text-sm text-fg-muted">{about}</p>
 
@@ -103,6 +104,16 @@
 					{ value: 'l', label: 'Large' }
 				]}
 				bind:value={size}
+			/>
+			<SegmentedControl
+				label="Sort by"
+				variant="chips"
+				options={[
+					{ value: 'rating', label: 'Rating' },
+					{ value: 'name', label: 'Name' },
+					{ value: 'club', label: 'Club' }
+				]}
+				bind:value={sort}
 			/>
 			<Checkbox label="Remember me" bind:checked={remember} />
 			<Toggle label="Notify me" bind:checked={notify} />

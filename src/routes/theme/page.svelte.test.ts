@@ -7,5 +7,5 @@ it('lists the colours and the other variables', () => {
 	expect(screen.getByRole('heading', { name: 'Theme' })).toBeInTheDocument();
 	const [colours, shapes] = screen.getAllByRole('list');
 	expect(colours.querySelectorAll('li')).toHaveLength(14);
-	expect(shapes.querySelectorAll('li')).toHaveLength(27);
+	expect(shapes.querySelectorAll('li')).toHaveLength(35);
 });

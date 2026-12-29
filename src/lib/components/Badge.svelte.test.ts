@@ -10,7 +10,7 @@ describe('Badge', () => {
 		render(Badge, { children: text('Live'), tone: 'success', variant: 'solid' });
 		const badge = screen.getByText('Live').parentElement!;
 		expect(badge.tagName).toBe('SPAN');
-		expect(badge).toHaveClass('base:bg-success', 'base:text-on-success');
+		expect(badge).toHaveClass('base:bg-success/(--ui-fill)', 'base:text-on-success');
 	});
 
 	it("is muted and tinted by default, and the app's class comes last", () => {

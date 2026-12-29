@@ -1,5 +1,23 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- Two themes. **Glass**: everything is see-through, with frosted dialogs, menus, lists, toasts,
+  tooltips and bar, and a wash of colour behind the page (or the app's photos). **Expressive**, after
+  Material 3 Expressive: springy motion, shapes that change with what is chosen, Material's purple
+  and Google Sans Flex.
+- Theme values for them, each the same look as before by default:
+  - see-through: `--ui-panel-backdrop` (dialogs, menus, lists, popovers, toasts, tooltips, the phone
+    menu, pinned table columns), `--ui-card-bg` and `--ui-card-backdrop`, `--ui-fill` (how much of
+    their colour filled parts keep), `--ui-page-bg` (a page background that a theme on `<html>`
+    paints on `<body>` by itself; `bg-page` for part of a page), and `--ui-navbar-fill` and
+    `--ui-navbar-backdrop` (a theme can make a bar without `translucent` glass);
+  - motion: `--ui-ease-spring` and `--ui-duration-spring`, for movement and shape only, never colours;
+  - shape: `--ui-radius-chosen` (a chosen chip), `--ui-radius-chosen-joined` (a chosen joined
+    segment), `--ui-button-press-scale` and `--ui-toggle-knob-off`.
+
 ## 0.12.0
 
 ### Added

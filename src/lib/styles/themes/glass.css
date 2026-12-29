@@ -1,0 +1,121 @@
+/* Import after theme.css, and set data-ui-theme="glass" on <html> (or on part of a page).
+   No font to load: it uses the system's (SF Pro on Apple devices). */
+
+/* Glass: everything is see-through. The page itself, fields, cards, tables and filled buttons let
+   the page's wash of colour (or the app's photos) show; what floats over them (dialogs, menus,
+   lists, toasts, tooltips, the bar) is frosted glass with a light edge. Rounded, with Apple's softer status
+   colours. */
+:root:where([data-ui-theme='glass']),
+:where([data-ui-theme='glass']) {
+	--ui-font:
+		-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, ui-sans-serif, system-ui, sans-serif;
+
+	--ui-surface: rgb(244 246 250 / 0.45);
+	--ui-surface-raised: rgb(255 255 255 / 0.22);
+	--ui-surface-hover: rgb(0 0 0 / 0.05);
+	--ui-fg: #1d1d1f;
+	--ui-fg-muted: #6e6e73;
+	--ui-line: rgb(0 0 0 / 0.1);
+	--ui-field-bg: rgb(255 255 255 / 0.3);
+	--ui-field-border: rgb(0 0 0 / 0.08);
+	--ui-panel-border: rgb(255 255 255 / 0.8);
+	--ui-link: #0071e3;
+	--ui-accent: #0071e3;
+	--ui-on-accent: #ffffff;
+
+	--ui-danger: #ff3b30;
+	--ui-danger-hover: #e0332a;
+	--ui-danger-text: #d70015;
+	--ui-danger-line: #ff3b30;
+	--ui-warning: #ff9f0a;
+	--ui-on-warning: #ffffff;
+	--ui-warning-hover: #e68f09;
+	--ui-warning-text: #b25000;
+	--ui-warning-line: #ff9f0a;
+	--ui-success: #34c759;
+	--ui-success-hover: #2eb04f;
+	--ui-success-text: #248a3d;
+	--ui-success-line: #34c759;
+
+	--ui-radius-field: 0.75rem;
+	--ui-radius-button: calc(infinity * 1px);
+	--ui-radius-box: 1.5rem;
+	--ui-radius-card: 1.5rem;
+	--ui-radius-selector: 0.375rem;
+	--ui-radius-icon: calc(infinity * 1px);
+
+	--ui-field-py: 0.5rem;
+	--ui-button-px: 1.125rem;
+	--ui-button-weight: 500;
+
+	/* The frost, and light catching the top edge and the bottom inside. Cards are lighter glass. */
+	--ui-panel-backdrop: blur(40px) saturate(200%) brightness(1.05);
+	/* Filled buttons, badges and toasts let the page through too. */
+	--ui-fill: 70%;
+	--ui-shadow-menu:
+		inset 0 1px 0 rgb(255 255 255 / 0.9), inset 0 -1px 0 rgb(255 255 255 / 0.35),
+		0 8px 32px -8px rgb(30 40 80 / 0.3);
+	--ui-shadow-dialog:
+		inset 0 1px 0 rgb(255 255 255 / 0.9), inset 0 -1px 0 rgb(255 255 255 / 0.35),
+		0 24px 64px -16px rgb(30 40 80 / 0.4);
+	--ui-card-bg: rgb(255 255 255 / 0.16);
+	/* Something to frost when there are no photos: soft blots of colour. */
+	--ui-page-bg:
+		radial-gradient(at 15% 10%, rgb(255 140 90 / 0.45), transparent 45%),
+		radial-gradient(at 85% 35%, rgb(90 140 255 / 0.45), transparent 50%),
+		radial-gradient(at 30% 80%, rgb(170 100 255 / 0.4), transparent 50%);
+	--ui-card-backdrop: blur(20px) saturate(180%);
+	/* Every bar is glass, translucent or not. The page colour is see-through already. */
+	--ui-navbar-opacity: 100%;
+	--ui-navbar-blur: 24px;
+	--ui-navbar-fill: 100%;
+	--ui-navbar-backdrop: blur(24px) saturate(180%);
+
+	--ui-duration: 200ms;
+	--ui-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+	--ui-backdrop: rgb(0 0 0 / 0.15);
+	--ui-backdrop-blur: 6px;
+}
+
+:root.dark:where([data-ui-theme='glass']),
+:where(.dark [data-ui-theme='glass']) {
+	/* Glass in the dark is a faint light tint, not a dark grey, and the wash is stronger: on
+	   near-black, colour must be bright to show through at all. */
+	--ui-surface: rgb(12 13 18 / 0.4);
+	--ui-surface-raised: rgb(255 255 255 / 0.08);
+	--ui-surface-hover: rgb(255 255 255 / 0.08);
+	--ui-fg: #f5f5f7;
+	--ui-fg-muted: #a1a1a6;
+	--ui-line: rgb(255 255 255 / 0.14);
+	--ui-field-bg: rgb(255 255 255 / 0.07);
+	--ui-field-border: rgb(255 255 255 / 0.14);
+	--ui-panel-border: rgb(255 255 255 / 0.22);
+	--ui-link: #2997ff;
+	--ui-accent: #0a84ff;
+	--ui-on-accent: #ffffff;
+	/* Apple's dark-mode colours, brighter so that they hold up over a dark page. Filled parts keep
+	   more of their colour too: what shows through them here is near-black. */
+	--ui-danger: #ff453a;
+	--ui-danger-hover: #e63e34;
+	--ui-danger-text: #ff6961;
+	--ui-danger-line: #ff453a;
+	--ui-warning-text: #ffb340;
+	--ui-success: #30d158;
+	--ui-success-hover: #2bbc4f;
+	--ui-success-text: #30d158;
+	--ui-success-line: #30d158;
+	--ui-fill: 80%;
+
+	--ui-shadow-menu:
+		inset 0 1px 0 rgb(255 255 255 / 0.3), inset 0 -1px 0 rgb(255 255 255 / 0.08),
+		0 8px 32px -8px rgb(0 0 0 / 0.6);
+	--ui-shadow-dialog:
+		inset 0 1px 0 rgb(255 255 255 / 0.3), inset 0 -1px 0 rgb(255 255 255 / 0.08),
+		0 24px 64px -16px rgb(0 0 0 / 0.7);
+	--ui-card-bg: rgb(255 255 255 / 0.06);
+	--ui-page-bg:
+		radial-gradient(at 15% 10%, rgb(255 120 60 / 0.6), transparent 45%),
+		radial-gradient(at 85% 35%, rgb(60 120 255 / 0.65), transparent 50%),
+		radial-gradient(at 30% 80%, rgb(170 80 255 / 0.6), transparent 50%);
+	--ui-backdrop: rgb(0 0 0 / 0.35);
+}

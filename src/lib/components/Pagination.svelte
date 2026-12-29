@@ -32,7 +32,7 @@
 				class={[
 					'min-w-8 cursor-pointer rounded-(--ui-radius-field) px-1.5 py-1 text-sm tabular-nums transition-colors',
 					'focus-visible:outline-(length:--ui-focus-width) focus-visible:outline-offset-(--ui-focus-offset) focus-visible:outline-(--ui-focus-color)',
-					token === page ? 'bg-accent text-on-accent' : 'text-fg hover:bg-surface-hover'
+					token === page ? 'bg-accent/(--ui-fill) text-on-accent' : 'text-fg hover:bg-surface-hover'
 				]}
 			>
 				{token}

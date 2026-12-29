@@ -54,10 +54,10 @@
 		},
 		solid: {
 			muted: 'base:bg-fg-muted base:text-surface',
-			info: 'base:bg-accent base:text-on-accent',
-			success: 'base:bg-success base:text-on-success',
-			warning: 'base:bg-warning base:text-on-warning',
-			error: 'base:bg-danger base:text-on-danger'
+			info: 'base:bg-accent/(--ui-fill) base:text-on-accent',
+			success: 'base:bg-success/(--ui-fill) base:text-on-success',
+			warning: 'base:bg-warning/(--ui-fill) base:text-on-warning',
+			error: 'base:bg-danger/(--ui-fill) base:text-on-danger'
 		},
 		outlined: {
 			muted: 'base:border-line base:text-fg',

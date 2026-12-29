@@ -10,7 +10,17 @@
 			about: 'Black and white, with colour only where it means something.'
 		},
 		{ theme: 'soft', name: 'Soft', about: 'Rounded, warm and roomy.' },
-		{ theme: 'brutal', name: 'Brutal', about: 'Thick lines, hard shadows, a loud accent.' }
+		{ theme: 'brutal', name: 'Brutal', about: 'Thick lines, hard shadows, a loud accent.' },
+		{
+			theme: 'glass',
+			name: 'Glass',
+			about: 'Frosted, see-through panels and cards with a light edge. Best over photos or colour.'
+		},
+		{
+			theme: 'expressive',
+			name: 'Expressive',
+			about: 'Springy motion, shapes that change with what is chosen, Material’s purple.'
+		}
 	];
 
 	const css = `@import 'tailwindcss';

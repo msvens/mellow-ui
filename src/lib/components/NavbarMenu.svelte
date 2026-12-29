@@ -80,7 +80,7 @@
 		{id}
 		inert={!open}
 		class={[
-			'absolute top-[calc(100%+1px)] right-0 h-[calc(100dvh-100%-1px)] w-56 overflow-y-auto border-l border-line bg-surface py-2 [box-shadow:var(--ui-shadow-menu)] transition-opacity duration-[calc(var(--ui-duration)*4/3)] motion-reduce:transition-none',
+			'absolute top-[calc(100%+1px)] right-0 h-[calc(100dvh-100%-1px)] w-56 overflow-y-auto border-l border-line bg-surface py-2 [box-shadow:var(--ui-shadow-menu)] [backdrop-filter:var(--ui-panel-backdrop)] transition-opacity duration-[calc(var(--ui-duration)*4/3)] motion-reduce:transition-none',
 			open ? 'opacity-100' : 'pointer-events-none opacity-0'
 		]}
 	>

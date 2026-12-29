@@ -243,7 +243,7 @@
 		'cursor-pointer text-sm disabled:pointer-events-none disabled:opacity-30',
 		focusOutline,
 		chosen && cellOf(chosen) === date
-			? 'bg-accent text-on-accent'
+			? 'bg-accent/(--ui-fill) text-on-accent'
 			: ['hover:bg-surface-hover', quiet ? 'text-fg-muted opacity-60' : 'text-fg'],
 		cellOf(today()) === date && 'ring-1 ring-accent ring-inset'
 	];
@@ -290,7 +290,7 @@
 			aria-label={label ?? rest['aria-label'] ?? placeholder}
 			tabindex="-1"
 			onkeydown={onpanelkeydown}
-			class="w-70 overflow-y-auto rounded-(--ui-radius-box) border-(length:--ui-border-width) border-(--ui-panel-border) bg-(--ui-surface-raised) p-3 text-fg [box-shadow:var(--ui-shadow-menu)]"
+			class="w-70 overflow-y-auto rounded-(--ui-radius-box) border-(length:--ui-border-width) border-(--ui-panel-border) bg-(--ui-surface-raised) p-3 text-fg [box-shadow:var(--ui-shadow-menu)] [backdrop-filter:var(--ui-panel-backdrop)]"
 			{@attach anchored(() => button, { matchWidth: false, shrink: false })}
 		>
 			<div class="mb-2 flex items-center justify-between">

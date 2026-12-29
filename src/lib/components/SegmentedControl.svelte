@@ -71,13 +71,13 @@
 			option: [
 				'not-first:border-l-(length:--ui-border-width) not-first:border-(--ui-field-border)',
 				'px-3 py-1.5 text-fg not-has-checked:hover:bg-surface-hover',
-				'has-checked:bg-accent has-checked:text-on-accent'
+				'has-checked:bg-accent/(--ui-fill) has-checked:text-on-accent has-checked:rounded-(--ui-radius-chosen-joined)'
 			].join(' ')
 		},
 		chips: {
 			group: 'flex flex-wrap gap-1',
 			option: [
-				'rounded-(--ui-radius-field) px-2.5 py-1 text-fg-muted not-has-checked:hover:bg-surface-hover hover:text-fg',
+				'rounded-(--ui-radius-field) has-checked:rounded-(--ui-radius-chosen) px-2.5 py-1 text-fg-muted not-has-checked:hover:bg-surface-hover hover:text-fg',
 				'has-checked:bg-surface-hover has-checked:font-medium has-checked:text-fg'
 			].join(' ')
 		}
@@ -89,7 +89,7 @@
 		<label
 			title={option.title}
 			class={[
-				'relative flex cursor-pointer items-center justify-center gap-1.5 text-xs leading-5 transition-colors select-none md:text-sm',
+				'relative flex cursor-pointer items-center justify-center gap-1.5 text-xs leading-5 transition-[color,background-color,border-radius] duration-[var(--ui-duration),var(--ui-duration),var(--ui-duration-spring)] ease-[var(--ui-ease),var(--ui-ease),var(--ui-ease-spring)] select-none md:text-sm',
 				'has-focus-visible:z-10 has-focus-visible:outline-(length:--ui-focus-width) has-focus-visible:-outline-offset-(--ui-focus-width) has-focus-visible:outline-(--ui-focus-color)',
 				'has-disabled:cursor-not-allowed has-disabled:opacity-50',
 				looks[variant].option

@@ -89,11 +89,15 @@ look, colour roles, and (since the themes work) focus ring, motion and backdrop.
 - **Reduced motion**: make `--ui-duration` 0s under `prefers-reduced-motion`. Mantine has it as
   `respectReducedMotion`, off by default. Our moving parts (spin, carousel) already use
   `motion-safe`. Watch the order against a theme's own `--ui-duration`.
-- **See-through panels** (Radix `panelBackground: translucent`): menus and dialogs with a blurred,
-  partly see-through background. Would be `--ui-surface-raised` with alpha plus a backdrop blur.
+- **See-through panels** (Radix `panelBackground: translucent`): done, as the Glass theme.
 - **Disabled look**: opacity 50% everywhere today. A `--ui-disabled-opacity` if a theme wants it.
 - **Selection and native accent** (`::selection`, `accent-color`): text selection and native controls
   in the theme's accent.
+- **Long text** (Radix Themes and Chakra have `Text`, `Heading`, `Code`): a `Prose` wrapper that
+  styles rendered Markdown, guides or terms with the theme's roles (text, links, lines, code in
+  `font-ui-mono`), in place of Tailwind Typography's `prose`, whose greys ignore the theme. Build when
+  an app renders long text. `Heading` pays off once a theme has a heading font; `Code` is a
+  convenience over `font-ui-mono`.
 - **Icon stroke width**: heroicons at 1.5; a heavier theme (Brutal) might want 2.
 - **Texture** (daisyUI `--noise`), **cursor** (Mantine `cursorType`; we already use pointer), **chart
   colours** (shadcn `--chart-1…5`; no charts here), **z-index scale** (our panels use the top layer):

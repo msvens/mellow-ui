@@ -115,19 +115,23 @@
 		position === 'fixed' ? 'fixed inset-x-0' : 'sticky',
 		translucent
 			? 'base:bg-[color-mix(in_oklab,var(--ui-surface)_var(--ui-navbar-opacity),transparent)]'
-			: 'base:bg-surface',
+			: 'base:bg-[color-mix(in_oklab,var(--ui-surface)_var(--ui-navbar-fill),transparent)]',
 		dense ? 'base:py-1' : 'base:py-2',
 		cls
 	]}
 >
-	{#if translucent}
-		<!-- The blur is on a layer of its own: on the bar itself, it would stop the phone menu's
-		     backdrop, which is inside the bar, from blurring the page. -->
-		<div
-			aria-hidden="true"
-			class="pointer-events-none absolute inset-0 -z-10 backdrop-blur-(--ui-navbar-blur)"
-		></div>
-	{/if}
+	<!-- The blur is on a layer of its own: on the bar itself, it would stop the phone menu's
+	     backdrop, which is inside the bar, from blurring the page. Without translucent, the theme
+	     decides (none by default). -->
+	<div
+		aria-hidden="true"
+		class={[
+			'pointer-events-none absolute inset-0 -z-10',
+			translucent
+				? 'backdrop-blur-(--ui-navbar-blur)'
+				: '[backdrop-filter:var(--ui-navbar-backdrop)]'
+		]}
+	></div>
 	<div
 		class={[
 			'mx-auto flex w-full items-center justify-between gap-2 md:grid md:grid-cols-[1fr_auto_1fr]',

@@ -3,11 +3,14 @@
 @import '../lib/styles/themes/crisp.css';
 @import '../lib/styles/themes/soft.css';
 @import '../lib/styles/themes/brutal.css';
+@import '../lib/styles/themes/glass.css';
+@import '../lib/styles/themes/expressive.css';
 /* The themes' fonts. An app loads only its own. */
 @import '@fontsource-variable/geist';
 @import '@fontsource-variable/geist-mono';
 @import '@fontsource-variable/figtree';
 @import '@fontsource-variable/space-grotesk';
+@import '@fontsource-variable/google-sans-flex';
 
 body {
 	@apply bg-surface text-fg antialiased;
